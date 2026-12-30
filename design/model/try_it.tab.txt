@@ -7,7 +7,7 @@
  "place": "living_room",
  "let": {
   "duct_area": "port_shelf.xsize * (port_shelf.zmin - bottom.zmax)",
-  "duct_long": "port_shelf.ysize - main.duct_lip / 2 + 1.84 * sqrt(duct_area / 3.1416)",
+  "duct_long": "port_shelf.ysize + baffle.ysize / 2 + 1.84 * sqrt(duct_area / 3.1416)",
   "air": "(right_side.xmin - left_side.xmax) * (back.ymin - baffle.ymax) * (top.zmin - bottom.zmax) - port_shelf.xsize * port_shelf.ysize * (port_shelf.zmax - bottom.zmax) - front_brace.volume - back_brace.volume - woofer.volume - network.volume",
   "fb": "343 m/s / 6.2832 * sqrt(duct_area / (air * duct_long))"
  },

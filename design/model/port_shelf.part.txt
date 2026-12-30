@@ -2,25 +2,21 @@ partdown 3
 part "덕트 판" {
   material "MDF" (density: 750 kg/m3)
   color "#cf9f63"
-  made by saw then router then coat
+  made by saw then coat
   or made by cnc_router then coat
-  or made by saw then router then coat, material "Birch plywood" (density: 680 kg/m3)
+  or made by saw then coat, material "Birch plywood" (density: 680 kg/m3)
 
   param width = 174 mm in 150..260 mm "안쪽 폭"
   // why: 이 길이가 저음 공진 주파수를 정한다. 길수록 낮아진다.
   param length = 180 mm in 110..190 mm "덕트 길이"
   param t = 18 mm in 15..21 mm "판재 두께"
-  param lip = 14 mm in 4..15 mm "앞 아래 사선 폭"
 
   sketch plan on xy { outline = rect(width, length, center: [0, length / 2]) }
   // 아랫판과 이 판 사이의 틈이 저음 덕트가 된다.
   panel = extrude(plan, t)
 
-  // 앞판의 사선과 이어져 덕트 입구를 나팔처럼 벌린다.
-  lip_cut = chamfer(edges(panel.bottom, panel.front), lip)
   // 덕트 안쪽 면은 앞판과 같은 색으로 칠한다.
   color panel.bottom "#22342d"
-  color lip_cut "#22342d"
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

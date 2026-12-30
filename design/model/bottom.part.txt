@@ -2,14 +2,13 @@ partdown 3
 part "아랫판" {
   material "MDF" (density: 750 kg/m3)
   color "#cf9f63"
-  made by saw then router then drill then coat
+  made by saw then drill then coat
   or made by cnc_router then coat
-  or made by saw then router then drill then coat, material "Birch plywood" (density: 680 kg/m3)
+  or made by saw then drill then coat, material "Birch plywood" (density: 680 kg/m3)
 
   param width = 174 mm in 150..260 mm "안쪽 폭"
   param depth = 222 mm in 180..300 mm "안쪽 깊이"
   param t = 18 mm in 15..21 mm "판재 두께"
-  param lip = 10 mm in 3..12 mm "앞 위 사선 폭"
   param screw_front = 40 mm in 20..90 mm "앞쪽 나사 위치"
   param screw_back = 182 mm in 120..280 mm "뒤쪽 나사 위치"
 
@@ -19,11 +18,8 @@ part "아랫판" {
   // 받침대에서 올라오는 나사의 밑구멍.
   pilots = hole(panel.bottom, at: [[-60 mm, -screw_front], [60 mm, -screw_front], [-60 mm, -screw_back], [60 mm, -screw_back]], d: 3.6 mm, depth: 14 mm)
 
-  // 덕트 입구의 바닥도 앞으로 벌린다.
-  lip_cut = chamfer(edges(panel.top, panel.front), lip)
   // 덕트 안쪽 면은 앞판과 같은 색으로 칠한다.
   color panel.top "#22342d"
-  color lip_cut "#22342d"
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

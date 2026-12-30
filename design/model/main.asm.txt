@@ -4,10 +4,9 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   param width = 210 mm in 190..280 mm "통 폭"
   param side_depth = 240 mm in 220..320 mm "옆판 깊이"
   param t = 18 mm in 15..21 mm "판재 두께"
-  // why: 진공관 앰프는 출력 저항이 커서 60~80 Hz를 부풀린다. 덕트를 낮춰 저음 공진을 약 42 Hz로 내려 그 부풀음을 줄인다. 통 부피와 덕트 높이, 길이가 함께 이 값을 정한다.
+  // why: 진공관 앰프는 출력 저항이 커서 60~80 Hz를 부풀린다. 덕트를 낮춰 저음 공진을 약 41 Hz로 내려 그 부풀음을 줄인다. 통 부피와 덕트 높이, 길이가 함께 이 값을 정한다.
   param duct_h = 28 mm in 20..45 mm "덕트 높이"
   param duct_l = 180 mm in 110..190 mm "덕트 길이"
-  param duct_lip = 14 mm in 4..15 mm "덕트 판 사선 폭"
   param woofer_z = 812 mm in 600..1000 mm "바닥에서 우퍼 중심"
   param tweeter_z = 930 mm in 700..1150 mm "바닥에서 트위터 중심"
   // why: 넓고 무거운 철판이 키 큰 통이 넘어지는 것을 막는 쪽으로 돕는다. 셋 다 줄이지 않는 것이 좋다.
@@ -23,8 +22,8 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   let y0 = -(side_depth + t) / 2 + t
   let y_back = y0 + side_depth
   let shelf_z = z0 + t + duct_h
-  // 앞판은 덕트 판의 사선이 끝나는 높이에서 시작해, 두 사선이 하나로 이어진다.
-  let face_z = shelf_z + duct_lip
+  // 앞판은 덕트 천장 높이에서 시작해 덕트 판의 앞 끝면까지 덮는다.
+  let face_z = shelf_z
   let face_h = z0 + height - face_z
   let screw_y = side_depth / 2 - 49 mm
   // 단자 구멍의 크기. 단자판과 패킹이 이 값을 따라간다.
@@ -39,7 +38,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   // why: 단자 구멍은 네트워크 판이 눕힌 채 빠져나오도록 덕트 판 바로 위에 있다.
   use back = part("back.part", height: height, width: inner, t: t, open_w: open_w, open_h: open_h, open_z: 92 mm - z0)
   use top = part("top.part", width: inner, depth: inner_d, t: t)
-  use port_shelf = part("port_shelf.part", width: inner, length: duct_l, t: t, lip: duct_lip)
+  use port_shelf = part("port_shelf.part", width: inner, length: duct_l, t: t)
   use front_brace = part("brace.part", width: inner, t: t)
   use back_brace = part("brace.part", width: inner, t: t)
   use baffle = part("baffle.part", height: face_h, width: width, t: t, woofer_z: woofer_z - face_z, tweeter_z: tweeter_z - face_z)
