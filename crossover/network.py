@@ -9,7 +9,11 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 부품값: mH, uF, ohm
-P = dict(L1=0.82, C1=10, R1=3.3, C2=15, C3=3.9, L2=0.22, C4=22, R2=2.2, R3=6.8)
+P = dict(L1=0.82, C1=10, R1=3.3, C2=15, C3=3.9, L2=0.22, C4=22, R2=4.7, R3=6.8)
+# 고음 스위치: (R2, R3)로 나타낸 세 위치. 밝게는 R2를 건너뛰고, 중간은 R2만, 부드럽게는 R2와 R3
+OPEN = 1e6
+SWITCH = dict(bright=(1e-3, OPEN), mid=(P["R2"], OPEN), soft=(P["R2"], P["R3"]))
+MID = {**P, "R3": OPEN}
 # 앰프 출력 저항(ohm). 6V6 푸시풀의 4옴 단자를 1옴으로 가정, 반도체 앰프는 0.05 정도
 AMP = 1.0
 ORDER = ["L1", "C1", "R1", "C2", "C3", "L2", "C4", "R2", "R3"]
@@ -54,7 +58,7 @@ def tweeter(level, fst):
     x = s / (2 * np.pi * fst); return 10 ** (level / 20) * x * x / (x * x + x / .8 + 1)
 
 # 가정: le 우퍼 코일, bump 4 kHz대 봉우리, re/fst/level 트위터 저항/공진/감도
-def run(p=P, le=.12e-3, bump=0, re=3.7, fst=1500, level=91):
+def run(p=MID, le=.12e-3, bump=0, re=3.7, fst=1500, level=91):
     lw, zw = low(p, le); ht, zt = high(p, re, fst)
     return woofer(bump) * lw, tweeter(level, fst) * ht, par(zw, zt), ht
 
@@ -67,20 +71,20 @@ if __name__ == "__main__":
     W, T = W * amp(zc), T * amp(zc); Y = db(W + T); at = lambda q: np.argmin(abs(f - q))
     rng = np.random.default_rng(3); many = []; zmin = []
     for _ in range(300):
-        q = {n: P[n] * (1 + rng.normal(0, .03)) for n in ORDER}
+        q = {n: MID[n] * (1 + rng.normal(0, .03)) for n in ORDER}
         a, b, z, _h = run(q, rng.uniform(.1, .35) * 1e-3, rng.uniform(0, 5), rng.uniform(3.3, 4.2), rng.uniform(1100, 2000), rng.uniform(89, 93))
         many.append(db((a + b) * amp(z, rng.uniform(.4, 1.8)))); zmin.append(np.abs(z).min())
     lo, hi = np.quantile(many, [.1, .9], axis=0)
-    pads = []
-    for r2, r3 in ((1.0, 15), (1.5, 10), (2.2, 6.8), (2.7, 5.6), (3.3, 4.7)):
-        _, t, z, _ = run({**P, "R2": r2, "R3": r3}); t = t * amp(z); b = (f > 5000) & (f < 12000)
-        pads.append([r2, r3, round(float(np.mean(db(t)[b] - db(T)[b])), 1)])
+    pos = {}; b = (f > 5000) & (f < 12000); band = (f > 250) & (f < 10000)
+    for n, (r2, r3) in SWITCH.items():
+        w, t, z, _ = run({**P, "R2": r2, "R3": r3}); t = t * amp(z); y = db(w * amp(z) + t)
+        pos[n] = dict(sum=y.tolist(), treble=round(float(np.mean(db(t)[b] - db(T)[b])), 1), zmin=round(float(np.abs(z).min()), 2), range=[round(float(y[band].min()), 1), round(float(y[band].max()), 1)])
     x = (f > 1800) & (f < 4500)
-    out = dict(parts=P, f=f.tolist(), woofer=db(W).tolist(), tweeter=db(T).tolist(), sum=Y.tolist(), lo=lo.tolist(), hi=hi.tolist(), z=Z.tolist(), pads=pads,
+    out = dict(parts=P, f=f.tolist(), woofer=db(W).tolist(), tweeter=db(T).tolist(), sum=Y.tolist(), lo=lo.tolist(), hi=hi.tolist(), z=Z.tolist(), pos=pos,
                zmin=[round(float(Z.min()), 2), round(float(min(zmin)), 2)], cross=round(float(f[x][np.argmin(abs(db(W) - db(T))[x])])),
                null=round(float(null[x].max())), solid=solid.tolist(), tweeter_at_1k=round(float(db(H)[at(1000)])))
     json.dump(out, open(os.path.join(HERE, "result.json"), "w"))
-    band = (f > 250) & (f < 10000)
-    print({n: out[n] for n in ("zmin", "cross", "null", "tweeter_at_1k", "pads")})
+    print({n: out[n] for n in ("zmin", "cross", "null", "tweeter_at_1k")})
+    print({n: {a: b for a, b in v.items() if a != "sum"} for n, v in pos.items()})
     print("250-10k: tube %.1f..%.1f dB, solid state %.1f..%.1f, band %.1f..%.1f" % (Y[band].min(), Y[band].max(), solid[band].min(), solid[band].max(), lo[band].min(), hi[band].max()))
     print("Z max %.1f" % Z.max())
