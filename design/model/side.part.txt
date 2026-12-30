@@ -1,9 +1,10 @@
 partdown 3
 part "옆판" {
-  material "Birch plywood" (density: 680 kg/m3)
+  material "MDF" (density: 750 kg/m3)
   color "#cf9f63"
-  made by saw then coat
-  or made by cnc_router then coat
+  made by saw then "veneering" then coat
+  or made by cnc_router then "veneering" then coat
+  or made by saw then coat, material "Birch plywood" (density: 680 kg/m3)
 
   param height = 980 mm in 700..1200 mm "통 높이"
   param depth = 240 mm in 200..320 mm "옆판 깊이"

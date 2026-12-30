@@ -1,7 +1,7 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "4.162",
+ "format": "4.163",
  "physics": 8,
  "result": "fb",
  "place": "living_room",
@@ -114,7 +114,7 @@
         "(left_side.zmin + left_side.zmax) / 2"
        ],
        "color": "#cf9f63",
-       "material": "plywood"
+       "material": "MDF"
       },
       {
        "box": [
@@ -129,7 +129,7 @@
        ],
        "round": "6 mm",
        "color": "#2f4a40",
-       "material": "plywood",
+       "material": "MDF",
        "finish": "matte"
       },
       {
@@ -144,7 +144,7 @@
         "(port_shelf.zmin + bottom.zmax) / 2"
        ],
        "color": "#0d0d0e",
-       "material": "plywood",
+       "material": "MDF",
        "finish": "matte",
        "ghost": true
       },
@@ -301,7 +301,7 @@
       0,
       0
      ],
-     "mass": "29 kg"
+     "mass": "all.mass"
     },
     "twin_cone": {
      "on": "twin",

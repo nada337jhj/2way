@@ -1,9 +1,10 @@
 partdown 3
 part "덕트 판" {
-  material "Birch plywood" (density: 680 kg/m3)
+  material "MDF" (density: 750 kg/m3)
   color "#cf9f63"
   made by saw then router then coat
   or made by cnc_router then coat
+  or made by saw then router then coat, material "Birch plywood" (density: 680 kg/m3)
 
   param width = 174 mm in 150..260 mm "안쪽 폭"
   // why: 이 길이가 저음 공진 주파수를 정한다. 길수록 낮아진다.
