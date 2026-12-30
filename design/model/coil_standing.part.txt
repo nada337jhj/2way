@@ -6,9 +6,9 @@ part "공심 코일 L2" {
   bought
   designation "L2 공심 코일 {mh} mH, 직류 저항 0.4 Ω 이하"
 
-  param mh: ratio = 0.33 in 0.2..0.6 "인덕턴스 (mH)"
-  param d = 45 mm in 35..50 mm "지름 (실측)"
-  param h = 25 mm in 15..30 mm "두께 (실측)"
+  param mh: ratio = 0.22 in 0.1..0.6 "인덕턴스 (mH)"
+  param d = 40 mm in 35..50 mm "지름 (실측)"
+  param h = 22 mm in 15..30 mm "두께 (실측)"
   param bore = 25 mm in 15..30 mm "안지름 (실측)"
   param board_t = 6 mm in 5..9 mm "판 두께"
 

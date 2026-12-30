@@ -4,8 +4,8 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   param width = 210 mm in 190..280 mm "통 폭"
   param side_depth = 240 mm in 220..320 mm "옆판 깊이"
   param t = 18 mm in 15..21 mm "판재 두께"
-  // why: 사용자가 저음 덕트를 조금 더 공격적으로 해 달라고 했다. 통 부피와 덕트 높이, 길이가 함께 저음 공진을 약 46 Hz로 맞춘다.
-  param duct_h = 34 mm in 20..45 mm "덕트 높이"
+  // why: 진공관 앰프는 출력 저항이 커서 60~80 Hz를 부풀린다. 덕트를 낮춰 저음 공진을 약 42 Hz로 내려 그 부풀음을 줄인다. 통 부피와 덕트 높이, 길이가 함께 이 값을 정한다.
+  param duct_h = 28 mm in 20..45 mm "덕트 높이"
   param duct_l = 180 mm in 110..190 mm "덕트 길이"
   param duct_lip = 14 mm in 4..15 mm "덕트 판 사선 폭"
   param woofer_z = 812 mm in 600..1000 mm "바닥에서 우퍼 중심"

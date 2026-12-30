@@ -4,15 +4,15 @@ assembly "네트워크 (직접 제작)" {
   param l1_d = 60 mm in 45..64 mm "L1 지름 (실측)"
   param l1_h = 30 mm in 15..40 mm "L1 두께 (실측)"
   param l1_bore = 25 mm in 15..35 mm "L1 안지름 (실측)"
-  param l2_d = 45 mm in 35..50 mm "L2 지름 (실측)"
-  param l2_h = 25 mm in 15..30 mm "L2 두께 (실측)"
+  param l2_d = 40 mm in 35..50 mm "L2 지름 (실측)"
+  param l2_h = 22 mm in 15..30 mm "L2 두께 (실측)"
   param l2_bore = 25 mm in 15..30 mm "L2 안지름 (실측)"
-  param c1_d = 26 mm in 14..30 mm "C1 지름 (실측)"
-  param c1_l = 48 mm in 25..52 mm "C1 길이 (실측)"
-  param c2_d = 22 mm in 14..28 mm "C2 지름 (실측)"
-  param c2_l = 45 mm in 25..52 mm "C2 길이 (실측)"
-  param c3_d = 18 mm in 10..24 mm "C3 지름 (실측)"
-  param c3_l = 38 mm in 20..52 mm "C3 길이 (실측)"
+  param c1_d = 22 mm in 14..30 mm "C1 지름 (실측)"
+  param c1_l = 45 mm in 25..52 mm "C1 길이 (실측)"
+  param c2_d = 26 mm in 14..28 mm "C2 지름 (실측)"
+  param c2_l = 48 mm in 25..52 mm "C2 길이 (실측)"
+  param c3_d = 17 mm in 10..24 mm "C3 지름 (실측)"
+  param c3_l = 36 mm in 20..52 mm "C3 길이 (실측)"
   param c4_d = 28 mm in 14..32 mm "C4 지름 (실측)"
   param c4_l = 50 mm in 25..52 mm "C4 길이 (실측)"
   param r_l = 48 mm in 40..50 mm "저항 길이 (실측)"
@@ -23,14 +23,14 @@ assembly "네트워크 (직접 제작)" {
   let l2_tie_h = l2_d / 2 - sqrt(l2_bore * l2_bore / 4 - 53 mm2)
 
   use board = part("network_board.part", t: board_t, standoff: standoff, l1_d: l1_d, l1_bore: l1_bore, l2_h: l2_h, l2_d: l2_d, c1_d: c1_d, c1_l: c1_l, c2_d: c2_d, c2_l: c2_l, c3_d: c3_d, c3_l: c3_l, c4_d: c4_d, c4_l: c4_l, r_l: r_l)
-  // 우퍼 쪽: L1 0.82 mH, C1 15 µF, R1 3.9 Ω과 C2 10 µF.
+  // 우퍼 쪽: L1 0.82 mH, C1 10 µF, R1 3.3 Ω과 C2 15 µF.
   use l1 = part("coil_flat.part", d: l1_d, h: l1_h, bore: l1_bore, board_t: board_t)
-  use c1 = part("film_cap.part", uf: 15, d: c1_d, length: c1_l, board_t: board_t)
-  use r1 = part("resistor.part", ohm: 3.9, length: r_l, board_t: board_t)
-  use c2 = part("film_cap.part", uf: 10, d: c2_d, length: c2_l, board_t: board_t)
-  // 트위터 쪽: C3 4.7 µF, L2 0.33 mH, C4 22 µF, R2 2.2 Ω, R3 6.8 Ω.
-  use c3 = part("film_cap.part", uf: 4.7, d: c3_d, length: c3_l, board_t: board_t)
-  use l2 = part("coil_standing.part", d: l2_d, h: l2_h, bore: l2_bore, board_t: board_t)
+  use c1 = part("film_cap.part", uf: 10, d: c1_d, length: c1_l, board_t: board_t)
+  use r1 = part("resistor.part", ohm: 3.3, length: r_l, board_t: board_t)
+  use c2 = part("film_cap.part", uf: 15, d: c2_d, length: c2_l, board_t: board_t)
+  // 트위터 쪽: C3 3.9 µF, L2 0.22 mH, C4 22 µF, R2 2.2 Ω, R3 6.8 Ω.
+  use c3 = part("film_cap.part", uf: 3.9, d: c3_d, length: c3_l, board_t: board_t)
+  use l2 = part("coil_standing.part", mh: 0.22, d: l2_d, h: l2_h, bore: l2_bore, board_t: board_t)
   use c4 = part("film_cap.part", uf: 22, d: c4_d, length: c4_l, board_t: board_t)
   use r2 = part("resistor.part", ohm: 2.2, length: r_l, board_t: board_t)
   use r3 = part("resistor.part", ohm: 6.8, length: r_l, board_t: board_t)
