@@ -1,0 +1,23 @@
+partdown 3
+part "나비 나사" {
+  // why: 네트워크 판을 꺼낼 때 좁은 통 안에서 드라이버 없이 손가락으로 풀 수 있다.
+  material "Stainless steel"
+  color "#b9bdc2"
+  bought
+  designation "나비 나사 (나비 볼트) M4 x {length:mm}"
+
+  param length = 16 mm in 12..20 mm "길이"
+  param span = 20 mm in 16..22 mm "날개 폭 (실측)"
+
+  sketch hub_plan on xy { hub = circle(d: 8 mm) }
+  // 손으로 돌리는 가운데 몸통.
+  hub = extrude(hub_plan, 4.5 mm)
+  sketch wing_plan on xz(-1 mm) { wings = polygon([[-3 mm, 1 mm], [3 mm, 1 mm], [span / 2, 7 mm], [span / 2, 10.5 mm], [span / 2 - 2.5 mm, 10.5 mm], [3 mm, 4.5 mm], [-3 mm, 4.5 mm], [2.5 mm - span / 2, 10.5 mm], [-span / 2, 10.5 mm], [-span / 2, 7 mm]]) }
+  // 양쪽 날개.
+  wings = extrude(wing_plan, 2 mm)
+  sketch shank_plan on xy { shank = circle(d: 4 mm) }
+  // 나사산은 그리지 않은 겉모양.
+  shank = extrude(shank_plan, length, down: true)
+
+  frame head_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

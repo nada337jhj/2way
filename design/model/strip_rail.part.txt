@@ -1,0 +1,26 @@
+partdown 3
+part "단자대 세움 토막" {
+  // why: 단자대를 세워 나사가 뒤쪽 구멍을 바라보게 한다. 그래야 드라이버가 곧게 닿고 이름이 읽힌다.
+  material "MDF" (density: 750 kg/m3)
+  color "#cf9f63"
+  made by saw then drill
+
+  param width = 98 mm in 90..104 mm "폭"
+  param height = 30 mm in 28..34 mm "높이"
+  param t = 18 mm in 15..21 mm "두께 (판재 두께)"
+  param pole = 9.8 mm in 8..12 mm "단자대 극 간격 (실측)"
+  param six_x = 20.6 mm in 18..24 mm "6극 단자대 자리"
+  param four_x = -30.4 mm in -34..-28 mm "4극 단자대 자리"
+
+  sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
+  // 네트워크 판 위에 세워 붙이는 MDF 자투리. 앞면(+y)에 단자대가 붙는다.
+  block = extrude(plan, t)
+  // 단자대를 고정하는 나사의 밑구멍.
+  strip_pilots = hole(block.back, at: [[-six_x - 2 * pole, height / 2], [-six_x + 2 * pole, height / 2], [-four_x - pole, height / 2], [-four_x + pole, height / 2]], d: 2 mm, depth: 11 mm)
+  // 네트워크 판 밑에서 올라오는 나사의 밑구멍.
+  board_pilots = hole(block.bottom, at: [[-35 mm, t / 2], [35 mm, t / 2]], d: 2.5 mm, depth: 16 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame six_seat = place(origin: [six_x, 0, height / 2], z: [0, 1, 0], x: [-1, 0, 0])
+  frame four_seat = place(origin: [four_x, 0, height / 2], z: [0, 1, 0], x: [-1, 0, 0])
+}

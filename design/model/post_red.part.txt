@@ -1,0 +1,32 @@
+partdown 3
+part "바인딩 포스트 (빨강, +)" {
+  // rough: 흔한 절연 바인딩 포스트의 모양이다. 산 제품을 재서 맞춘다.
+  material "Brass"
+  color "#c0392b"
+  bought
+  designation "절연 바인딩 포스트 빨강, 나사 기둥 M6, 판 겉면부터 안쪽 끝까지 24 mm 이하"
+
+  param knob_d = 14 mm in 10..18 mm "손잡이 지름 (실측)"
+  param reach = 26 mm in 18..36 mm "바깥으로 나오는 길이 (실측)"
+  param stud_d = 6 mm in 4..8 mm "나사 기둥 지름 (실측)"
+  // why: 안쪽 끝이 뒤판 두께 안에 머물러야 덕트의 공기 길을 막지 않고 네트워크 판과도 닿지 않는다.
+  param tail = 22 mm in 14..24 mm "겉면부터 안쪽 끝까지 (실측)"
+
+  sketch foot_plan on xy { foot = circle(d: knob_d + 2 mm) }
+  // 단자판 겉면에 닿는 절연 받침.
+  foot = extrude(foot_plan, 4 mm)
+  sketch neck_plan on xy(4 mm) { neck = circle(d: stud_d) }
+  // 앰프 선을 무는 틈.
+  neck = extrude(neck_plan, 4 mm)
+  sketch knob_plan on xy(8 mm) { knob = circle(d: knob_d) - circle(d: 4 mm) }
+  // 손으로 조이는 손잡이. 가운데는 바나나 플러그 구멍이다.
+  knob = extrude(knob_plan, reach - 8 mm)
+  sketch stud_plan on xy { stud = circle(d: stud_d) }
+  // 단자판을 지나는 나사 기둥.
+  stud = extrude(stud_plan, tail, down: true)
+  color stud.sides "#c9a24a"
+  color stud.end "#c9a24a"
+  color neck.sides "#c9a24a"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

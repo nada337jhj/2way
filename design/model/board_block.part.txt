@@ -1,0 +1,21 @@
+partdown 3
+part "네트워크 받침 토막" {
+  // why: 나사가 이 토막 안에서 끝나므로 덕트 판에는 구멍이 하나도 나지 않는다. 덕트 판에 구멍이 나면 덕트로 공기가 샌다.
+  material "MDF" (density: 750 kg/m3)
+  color "#cf9f63"
+  made by saw then drill
+
+  param width = 18 mm in 16..20 mm "폭"
+  param depth = 24 mm in 20..28 mm "길이"
+  param t = 18 mm in 15..21 mm "높이 (판재 두께)"
+  param bore = 6.5 mm in 2.5..6.5 mm "구멍 지름"
+  param bore_l = 12 mm in 11..15 mm "구멍 깊이"
+
+  sketch plan on xy { outline = rect(width, depth) }
+  // 덕트 판 윗면에 본드로 붙이는 토막.
+  body = extrude(plan, t, down: true)
+  // 인서트나 나사가 들어가는 구멍.
+  socket = hole(body.top, at: [0, 0], d: bore, depth: bore_l)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

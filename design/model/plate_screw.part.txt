@@ -1,0 +1,20 @@
+partdown 3
+part "단자판 나사" {
+  material "Stainless steel"
+  color "#b9bdc2"
+  bought
+  designation "둥근머리 기계 나사 M4 x {length:mm} (스테인리스)"
+
+  param length = 16 mm in 10..20 mm "길이"
+
+  sketch head_plan on xy { head = circle(d: 7.6 mm) }
+  head = extrude(head_plan, 2.8 mm)
+  sketch shank_plan on xy { shank = circle(d: 4 mm) }
+  // 나사산은 그리지 않은 겉모양.
+  shank = extrude(shank_plan, length, down: true)
+  sketch drive_plan on head.top { cross = rect(4 mm, 1 mm) + rect(1 mm, 4 mm) }
+  // 십자 홈.
+  drive = cut(drive_plan, depth: 1.7 mm)
+
+  frame head_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

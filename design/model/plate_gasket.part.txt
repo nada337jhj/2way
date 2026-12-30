@@ -1,0 +1,25 @@
+partdown 3
+part "단자판 패킹" {
+  // why: 단자판 쪽에만 붙어 있어, 판을 떼었다 달아도 매번 다시 눌리며 공기 새는 틈을 막는다.
+  material "EPDM sponge" (density: 150 kg/m3)
+  color "#3a3d42"
+  made by cut
+
+  param width = 172 mm in 168..180 mm "폭"
+  param height = 140 mm in 130..160 mm "높이"
+  param open_w = 147 mm in 146..150 mm "안쪽 폭"
+  param open_h = 96 mm in 88..112 mm "안쪽 높이"
+  param screw_x = 68 mm in 60..70 mm "바깥 나사 좌우 거리"
+  param screw_y = 59.5 mm in 54..70 mm "나사 위아래 거리"
+  // 2 mm 시트가 나사에 눌린 뒤의 두께다.
+  param t = 1 mm in 0.5..3 mm "눌린 두께"
+
+  sketch plan on xy { outline = rect(width, height, corner: 8 mm) - rect(open_w, open_h, corner: 3 mm) }
+  // 단자판 안쪽 둘레에 붙는 네모난 고리.
+  ring = extrude(plan, t)
+  // 단자판 나사가 지나는 구멍.
+  screws = hole(ring.top, at: [[-screw_x, screw_y], [0, screw_y], [screw_x, screw_y], [-screw_x, -screw_y], [0, -screw_y], [screw_x, -screw_y]], d: 4.6 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -6,7 +6,7 @@
  "buy": [
   {
    "name": "MDF {main.t / 1 mm:0} mm, 1220 × 2440 mm",
-   "note": "이 재단도는 스피커 두 통(한 쌍)과 앞판 여벌 두 장 분량입니다. 가벼운 LDF 말고 MDF로, 포름알데히드가 적은 E0 등급을 고르세요. 받침 철판, 나사, 고무발, 단자 컵과 그 인서트와 나사, 코일, 콘덴서, 저항, 스페이서, 타이의 개수는 한 통 기준이니 한 쌍이면 두 배로 준비하세요. 우퍼와 트위터는 가지고 있는 것을 씁니다.",
+   "note": "이 재단도는 스피커 두 통(한 쌍)과 앞판 여벌 두 장 분량입니다. 가벼운 LDF 말고 MDF로, 포름알데히드가 적은 E0 등급을 고르세요. 받침 철판, 나사, 고무발, 바인딩 포스트, 인서트, 코일, 콘덴서, 저항, 단자대, 타이의 개수는 한 통 기준이니 한 쌍이면 두 배로 준비하세요. 우퍼와 트위터는 가지고 있는 것을 씁니다.",
    "size": [
     "2440 mm",
     "1220 mm",
@@ -90,6 +90,14 @@
       "{main.duct_h}"
      ],
      "count": 2
+    },
+    {
+     "name": "토막용 자투리",
+     "size": [
+      "300 mm",
+      "60 mm"
+     ],
+     "count": 1
     }
    ],
    "step": {
@@ -111,11 +119,11 @@
    "note": "한 장이 약 {plinth.mass as mass}입니다. 일반 구조용 강판이면 됩니다. 금속 레이저 가공 업체에 절단, M5 탭, 접시 구멍, 모서리 갈기, 녹색 분체도장까지 한 번에 맡깁니다."
   },
   {
-   "name": "얇은 자작합판 {network_board.t as length (mm)}, 300 × 210 mm",
-   "note": "네트워크 판 두 장(한 쌍) 분량입니다.",
+   "name": "얇은 자작합판 {network_board.t as length (mm)}, 400 × 300 mm",
+   "note": "네트워크 판 두 장과 네모난 단자판 두 장, 한 쌍 분량입니다. 단자판은 + 와 − 가 통하지 않도록 꼭 나무나 플라스틱으로 만듭니다. 금속판은 안 됩니다.",
    "size": [
+    "400 mm",
     "300 mm",
-    "210 mm",
     "{network_board.t}"
    ],
    "color": "#dcbc8a",
@@ -133,15 +141,23 @@
       "{network_board.width}"
      ],
      "count": 2
+    },
+    {
+     "part": "terminal_plate.part",
+     "size": [
+      "{terminal_plate.width}",
+      "{terminal_plate.height}"
+     ],
+     "count": 2
     }
    ],
    "step": {
     "mark": {
-     "title": "네트워크 판을 자를 선 긋기",
-     "note": "직각자로 {network_board.width as length (mm)} × {network_board.length as length (mm)} 두 장을 그립니다. 이보다 크면 우퍼 구멍으로 들어가지 않습니다.",
+     "title": "네트워크 판과 단자판을 자를 선 긋기",
+     "note": "직각자로 네트워크 판 {network_board.width as length (mm)} × {network_board.length as length (mm)} 두 장, 단자판 {terminal_plate.width as length (mm)} × {terminal_plate.height as length (mm)} 두 장을 그립니다.\n네트워크 판은 폭이 {back.open_w as length (mm)} 단자 구멍을 지나야 하니 선보다 크게 자르지 않습니다.",
      "do": "square"
     },
-    "title": "네트워크 판 자르기",
+    "title": "네트워크 판과 단자판 자르기",
     "note": "탁자 끝에 클램프로 고정하고 톱으로 자릅니다. 잘린 끝은 120방 사포로 문지릅니다.",
     "do": {
      "tool": "pull_saw",
@@ -150,11 +166,58 @@
    }
   },
   {
-   "name": "접착식 EPDM 스펀지 시트 2 mm, 100 × 200 mm",
-   "note": "단자 컵 패킹 두 장(한 쌍) 분량입니다. 구멍이 숭숭 뚫린 것 말고, 물이 스미지 않는 촘촘한(독립기포) 것으로 삽니다.",
+   "name": "MDF 자투리 {main.t / 1 mm:0} mm, 300 × 60 mm (사지 않음)",
+   "note": "위 재단에서 '토막용 자투리'로 받은 조각입니다. 한 쌍 분량입니다.",
    "size": [
+    "300 mm",
+    "60 mm",
+    "{main.t}"
+   ],
+   "color": "#b5936a",
+   "kerf": "2 mm",
+   "holdable": [
+    "60 mm",
+    "18 mm"
+   ],
+   "turn": true,
+   "pieces": [
+    {
+     "part": "strip_rail.part",
+     "size": [
+      "{strip_rail.width}",
+      "{strip_rail.height}"
+     ],
+     "count": 2
+    },
+    {
+     "part": "board_block.part",
+     "size": [
+      "{board_block.depth}",
+      "{board_block.width}"
+     ],
+     "count": 8
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "토막을 자를 선 긋기",
+     "note": "단자대 세움 토막 {strip_rail.width as length (mm)} × {strip_rail.height as length (mm)} 두 개, 받침 토막 {board_block.depth as length (mm)} × {board_block.width as length (mm)} 여덟 개입니다.",
+     "do": "square"
+    },
+    "title": "토막 자르기",
+    "note": "길게 남은 쪽을 클램프로 고정하고 끝에서부터 하나씩 자릅니다. 작은 토막을 손으로 잡고 자르지 않습니다. 마스크를 씁니다.",
+    "do": {
+     "tool": "pull_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "접착식 EPDM 스펀지 시트 2 mm, 300 × 200 mm",
+   "note": "단자판 패킹 두 장과 와셔 여덟 개, 한 쌍 분량입니다. 구멍이 숭숭 뚫린 것 말고, 물이 스미지 않는 촘촘한(독립기포) 것으로 삽니다.",
+   "size": [
+    "300 mm",
     "200 mm",
-    "100 mm",
     "2 mm"
    ],
    "color": "#3a3d42",
@@ -162,18 +225,26 @@
    "turn": true,
    "pieces": [
     {
-     "part": "cup_gasket.part",
+     "part": "plate_gasket.part",
      "size": [
-      "{cup_gasket.d + 4 mm}",
-      "{cup_gasket.d + 4 mm}"
+      "{plate_gasket.width}",
+      "{plate_gasket.height}"
      ],
      "count": 2
+    },
+    {
+     "part": "soft_washer.part",
+     "size": [
+      "{soft_washer.d + 2 mm}",
+      "{soft_washer.d + 2 mm}"
+     ],
+     "count": 8
     }
    ],
    "step": {
     "mark": {
      "title": "패킹을 자를 선 긋기",
-     "note": "뒷면 종이에 컵 테두리보다 조금 큰 네모 두 개를 그립니다.",
+     "note": "뒷면 종이에 단자판 크기의 네모 두 개와, 옆에 남는 데에 작은 네모 여덟 개를 그립니다.",
      "do": {
       "tool": "ruler"
      }
@@ -322,7 +393,7 @@
   },
   {
    "name": "수성 페인트, 짙은 녹색 500 ml",
-   "note": "앞판과 덕트 안쪽에 바릅니다. 받침 철판의 도장 색과 맞추세요."
+   "note": "앞판, 덕트 안쪽, 단자판에 바릅니다. 받침 철판의 도장 색과 맞추세요."
   },
   {
    "name": "수성 프라이머 (젯소) 500 ml",
@@ -343,11 +414,11 @@
   },
   {
    "name": "스피커 선 2심, 1.5 mm², 8 m",
-   "note": "한 쌍 분량입니다. 시험용으로 쓴 선을 잘라 통 안 배선과 네트워크 배선에 다시 씁니다. 빨강과 검정으로 구분되는 것이 편합니다."
+   "note": "한 쌍 분량입니다. 시험용으로 쓴 선을 잘라 통 안 배선, 단자판 선, 네트워크 배선, 짧은 고음 선에 다시 씁니다. 빨강과 검정으로 구분되는 것이 편합니다."
   },
   {
    "name": "암 스페이드 압착 단자",
-   "note": "우퍼와 단자 컵의 단자 폭을 재서 맞는 것으로 삽니다. 우퍼는 + 와 − 단자 폭이 서로 다릅니다."
+   "note": "우퍼의 단자 폭을 재서 맞는 것으로 삽니다. 우퍼는 + 와 − 단자 폭이 서로 다릅니다."
   },
   {
    "name": "집게 전선 (양끝 악어 클립)",
@@ -355,17 +426,18 @@
    "note": "납땜하기 전에 네트워크를 시험할 때 씁니다. 반도체 앰프에만 씁니다."
   },
   {
-   "name": "3심 전선 0.75 mm², 2.5 m",
-   "note": "네트워크와 단자 컵 뒤의 고음 조절 단자대를 잇는 선 두 통 분량입니다. 한 통에 1.1 m를 쓰고, 남은 데서 짧은 선 7 cm씩을 얻습니다. 세 가닥의 색이 서로 달라야 헷갈리지 않습니다."
+   "name": "링 단자, 1.5 mm² 선용, 구멍이 바인딩 포스트 기둥에 맞는 것",
+   "count": 4,
+   "note": "단자판 안쪽에서 앰프 선을 바인딩 포스트에 무는 데 씁니다. 한 쌍 분량입니다."
   },
   {
-   "name": "핀 단자(페룰) 0.75 mm²용",
+   "name": "핀 단자(페룰) 1.5 mm²용",
    "count": 20,
-   "note": "고음 조절 단자대에 물리는 선 끝에 씌웁니다. 여러 번 풀고 조여도 가닥이 끊어지지 않습니다."
+   "note": "단자대에 물리는 선 끝에 씌웁니다. 여러 번 풀고 조여도 가닥이 끊어지지 않습니다."
   },
   {
    "name": "2액형 에폭시 접착제, 5분 넘게 굳는 것",
-   "note": "단자 컵 나사가 물리는 황동 인서트를 붙입니다. 아주 조금만 씁니다."
+   "note": "단자판 나사와 나비 나사가 물리는 황동 인서트를 붙입니다. 아주 조금만 씁니다."
   },
   {
    "name": "전자용 실납 (로진 심) 1 mm, 50 g"
@@ -384,10 +456,11 @@
  ],
  "tools": [
   "버니어 캘리퍼스, 줄자, 직각자, 연필",
-  "충전 드릴, 비트 2.5 / 3 / 3.5 / 4 / 5.5 mm",
+  "충전 드릴, 비트 2 / 2.5 / 3 / 3.5 / 4.5 / 6.5 mm",
   "트리머와 집진 노즐, 6 mm 초경 일자 비트 (날 길이 20 mm 이상)",
   "클램프 400 mm 이상 6개",
-  "십자 드라이버, 날 길이 250 mm 이상인 자석 십자 드라이버, 압착기, 가위",
+  "십자 드라이버 (굵은 것, 가는 것), 압착기, 가위",
+  "단자대 나사에 맞는 드라이버, 날 길이 100 mm 이상",
   "당김톱, 니퍼, 유성펜, 글루건, 송곳, 핀셋",
   "멀티미터",
   "시험용 반도체 앰프 (4 Ω 지원, 작은 것이면 됨)",
@@ -407,7 +480,9 @@
   "36 mm <= baffle.tweeter_cut <= 50 mm",
   "38 mm <= baffle.tweeter_rim <= 55 mm",
   "1 mm <= baffle.tweeter_recess <= 5 mm",
-  "55 mm <= back.terminal_cut <= 60 mm",
+  "146 mm <= back.open_w <= 148 mm",
+  "88 mm <= back.open_h <= 110 mm",
+  "62 mm <= back.open_z <= 90 mm",
   "side.material = MDF",
   "baffle.material = MDF",
   "back.material = MDF",
@@ -416,18 +491,22 @@
   "port_shelf.material = MDF",
   "brace.material = MDF",
   "plinth.material = 1018 steel",
-  "115 mm <= network_board.width <= 122 mm",
-  "190 mm <= network_board.length <= 204 mm",
+  "136 mm <= network_board.width <= 141 mm",
+  "166 mm <= network_board.length <= 171 mm",
   "network_board.t = 6 mm",
-  "network_board.standoff = 10 mm",
+  "17 mm <= network_board.standoff <= 19 mm",
   "network_board.material = Birch plywood",
-  "75 mm <= cup_gasket.d <= 90 mm",
-  "50 mm <= back.treble_x <= 55 mm"
+  "168 mm <= terminal_plate.width <= 174 mm",
+  "130 mm <= terminal_plate.height <= 155 mm",
+  "terminal_plate.t = 6 mm",
+  "terminal_plate.material = Birch plywood",
+  "strip_rail.material = MDF",
+  "board_block.material = MDF"
  ],
  "before": [
   {
-   "title": "트위터와 단자 컵을 실제로 재기",
-   "note": "트위터 치수는 제조사 자료에 없어 사진으로 어림한 값입니다. 꼭 먼저 재세요.\n트위터: 테두리 지름과 두께, 몸통 지름. 단자 컵: 테두리 지름과 두께, 뒤쪽 컵 지름, 나사 구멍 사이 거리와 M3 나사가 들어가는지.\n지금 값은 트위터 구멍 {baffle.tweeter_cut as length (mm)}, 홈 {baffle.tweeter_rim as length (mm)}, 단자 구멍 {back.terminal_cut as length (mm)}입니다. 다르면 설계의 '(실측)' 값을 바꾼 뒤 시작합니다.",
+   "title": "트위터와 바인딩 포스트를 실제로 재기",
+   "note": "트위터 치수는 제조사 자료에 없어 사진으로 어림한 값입니다. 꼭 먼저 재세요.\n트위터: 테두리 지름과 두께, 몸통 지름.\n바인딩 포스트: 나사 기둥 지름, 그리고 단자판 겉면부터 안쪽 끝까지의 길이. {post_red.tail + 2 mm as length (mm)}보다 길면 덕트의 공기 길로 튀어나오니 짧은 것을 고르거나 기둥을 자릅니다.\n지금 값은 트위터 구멍 {baffle.tweeter_cut as length (mm)}, 홈 {baffle.tweeter_rim as length (mm)}, 포스트 구멍 {terminal_plate.post_d as length (mm)}입니다. 다르면 설계의 '(실측)' 값을 바꾼 뒤 시작합니다.",
    "do": {
     "tool": "calipers",
     "scrap": [
@@ -442,7 +521,7 @@
   },
   {
    "title": "네트워크 부품을 사서 재기",
-   "note": "코일과 콘덴서는 제품마다 크기가 다릅니다. 지금 치수는 어림한 값입니다.\n지름과 길이를 재서 '네트워크'의 '(실측)' 값에 넣으면 판의 구멍이 따라 움직입니다.\n지금 값: L1 지름 {network_board.l1_d as length (mm)}, L2 지름 {network_board.l2_d as length (mm)}, 가장 굵은 콘덴서 C4 {network_board.c4_d as length (mm)}. L1이 64 mm, 콘덴서 길이가 52 mm를 넘으면 더 작은 제품을 고릅니다.\n단자 컵 나사 인서트의 바깥지름도 잽니다. {cup_insert.d as length (mm)}보다 굵으면 구멍 벽이 얇아져 깨지기 쉬우니 가는 것으로 바꿉니다. 단자대는 한 극 폭이 {treble_block.pole as length (mm)}쯤인 것이 맞습니다.",
+   "note": "코일과 콘덴서는 제품마다 크기가 다릅니다. 지금 치수는 어림한 값입니다.\n지름과 길이를 재서 '네트워크'의 '(실측)' 값에 넣으면 판의 구멍이 따라 움직입니다.\n지금 값: L1 지름 {network_board.l1_d as length (mm)}, L2 지름 {network_board.l2_d as length (mm)}, 가장 굵은 콘덴서 C4 {network_board.c4_d as length (mm)}. L1이 62 mm, L2가 44 mm, 콘덴서 길이가 52 mm(C3는 40 mm)를 넘으면 더 작은 제품을 고릅니다.\n인서트의 바깥지름은 {insert_m4.d as length (mm)}쯤이어야 합니다. 더 굵으면 구멍 둘레의 MDF가 깨지기 쉽습니다. 단자대는 한 극 폭이 {treble_block.pole as length (mm)}쯤인 것이 맞습니다.",
    "do": {
     "tool": "calipers",
     "scrap": [
@@ -471,7 +550,7 @@
   },
   {
    "title": "트리머 원형 지그 만들기",
-   "note": "MDF 가루는 아주 곱고 접착제가 섞여 있어 들이마시면 해롭습니다. 트리머와 사포는 되도록 밖에서, 청소기를 연결하고, 1급 마스크와 보안경, 귀마개를 쓰고 씁니다.\n얇은 합판을 트리머 바닥에 양면테이프와 나사로 붙이고, 6 mm 비트로 뚫어 비트 구멍을 냅니다.\n비트 중심에서 아래 거리마다 3 mm 핀 구멍을 뚫습니다.\n우퍼 홈 {(baffle.woofer_rim - 6 mm) / 2 as length (mm):1}, 우퍼 중간 {(baffle.woofer_rim + baffle.woofer_cut - 12 mm) / 4 as length (mm):1}, 우퍼 관통 {(baffle.woofer_cut - 6 mm) / 2 as length (mm):1}\n트위터 뒤 27 mm와 {(48 mm + baffle.tweeter_cut) / 4 as length (mm):1}, 트위터 홈 {(baffle.tweeter_rim - 6 mm) / 2 as length (mm):1}, 트위터 관통 {(baffle.tweeter_cut - 6 mm) / 2 as length (mm):1}, 단자 {(back.terminal_cut - 6 mm) / 2 as length (mm):1}\n판을 받으면 MDF 자투리에 먼저 원을 파서 지름을 확인합니다.",
+   "note": "MDF 가루는 아주 곱고 접착제가 섞여 있어 들이마시면 해롭습니다. 트리머와 사포는 되도록 밖에서, 청소기를 연결하고, 1급 마스크와 보안경, 귀마개를 쓰고 씁니다.\n얇은 합판을 트리머 바닥에 양면테이프와 나사로 붙이고, 6 mm 비트로 뚫어 비트 구멍을 냅니다.\n비트 중심에서 아래 거리마다 3 mm 핀 구멍을 뚫습니다.\n우퍼 홈 {(baffle.woofer_rim - 6 mm) / 2 as length (mm):1}, 우퍼 중간 {(baffle.woofer_rim + baffle.woofer_cut - 12 mm) / 4 as length (mm):1}, 우퍼 관통 {(baffle.woofer_cut - 6 mm) / 2 as length (mm):1}\n트위터 뒤 27 mm와 {(48 mm + baffle.tweeter_cut) / 4 as length (mm):1}, 트위터 홈 {(baffle.tweeter_rim - 6 mm) / 2 as length (mm):1}, 트위터 관통 {(baffle.tweeter_cut - 6 mm) / 2 as length (mm):1}\n판을 받으면 MDF 자투리에 먼저 원을 파서 지름을 확인합니다.",
    "do": {
     "tool": "drill",
     "scrap": [
@@ -622,16 +701,16 @@
    ],
    "steps": [
     {
-     "title": "뒤판에 단자 구멍과 나사 자리 표시하기",
-     "note": "단자 구멍은 아래 끝에서 {back.terminal_z as length (mm)}, 좌우 가운데입니다. 가운데에 3 mm 핀 구멍을 뚫습니다.\n산 단자 컵의 테두리를 거기에 맞춰 대고, 나사 구멍 4곳을 연필로 옮겨 그립니다.",
+     "title": "뒤판에 네모 구멍과 나사 자리 표시하기",
+     "note": "아래 끝에서 {back.open_z as length (mm)} 위에 구멍의 아랫선을 긋습니다. 폭 {back.open_w as length (mm)}, 높이 {back.open_h as length (mm)}의 네모를 좌우 가운데에 그립니다. 양옆에 {(back.width - back.open_w) / 2 as length (mm)}씩 남아야 합니다.\n나사 자리는 여섯 곳입니다. 구멍 위아래 선에서 {back.insert_edge as length (mm)} 밖, 좌우 가운데와 거기서 양쪽으로 {back.insert_x as length (mm)}입니다.",
      "do": {
-      "tool": "ruler",
-      "on": "terminal_hole + insert_holes"
+      "tool": "square",
+      "on": "opening + insert_holes"
      }
     },
     {
-     "title": "인서트 구멍 네 개 뚫기",
-     "note": "고음을 바꿀 때마다 컵을 떼게 됩니다. MDF에 바로 박은 나사는 몇 번이면 헛돌아서, 황동 인서트를 붙일 구멍을 냅니다.\n큰 구멍을 자르기 전에 뚫어야 얇은 벽이 깨지지 않습니다. 5.5 mm 비트 끝에서 13 mm에 테이프를 감아 깊이를 표시하고, 곧게 세워 거기까지만 뚫습니다.\n마스크와 보안경을 쓰고, 가루를 빨아들입니다.",
+     "title": "인서트 구멍 여섯 개 뚫기",
+     "note": "고음을 바꿀 때마다 단자판을 떼게 됩니다. MDF에 바로 박은 나사는 몇 번이면 헛돌아서, 황동 인서트를 붙일 구멍을 냅니다.\n큰 구멍을 자르기 전에 뚫어야 벽이 깨지지 않습니다. 6.5 mm 비트 끝에서 12 mm에 테이프를 감아 깊이를 표시하고, 곧게 세워 거기까지만 뚫습니다.\n마스크와 보안경을 쓰고, 가루를 빨아들입니다.",
      "do": {
       "tool": "drill",
       "in": "scrap_board",
@@ -640,14 +719,14 @@
      }
     },
     {
-     "title": "단자 구멍 뚫기",
-     "note": "지그로 지름 {back.terminal_cut as length (mm)} 구멍을 여러 번에 나눠 자릅니다. 아래에 버릴 판을 깝니다.\n마스크를 쓰고 청소기를 연결합니다. 다 자르면 큰 구멍과 인서트 구멍의 벽에 본드 물(본드 1 : 물 1)을 발라 말립니다.",
+     "title": "네모난 단자 구멍 자르기",
+     "note": "아래에 버릴 판을 깔고, 떨어져 나올 가운데 조각을 양면테이프로 붙여 둡니다.\n곧은 자를 클램프로 고정하고 트리머 바닥을 자에 붙여, 한 번에 3 mm씩 깊게 하며 네 변을 자릅니다. 모서리는 비트 모양대로 둥글게 두어도 됩니다.\n청소기를 연결하고 1급 마스크, 보안경, 귀마개를 씁니다. 다 자르면 구멍과 인서트 구멍의 벽에 본드 물(본드 1 : 물 1)을 발라 말립니다.",
      "do": {
       "tool": "router",
       "in": "scrap_board",
       "up": "+y",
-      "on": "terminal_hole",
-      "using": "no straightedge"
+      "on": "opening",
+      "using": "straightedge"
      }
     }
    ]
@@ -769,15 +848,15 @@
   },
   {
    "parts": [
-    "cup_gasket.part"
+    "plate_gasket.part"
    ],
    "inputs": [
     "method = Cut"
    ],
    "steps": [
     {
-     "title": "패킹에 컵 모양 옮겨 그리기",
-     "note": "단자 컵을 종이 면에 대고 테두리, 몸통, 나사 구멍 4곳을 따라 그립니다.",
+     "title": "패킹에 단자판 옮겨 그리기",
+     "note": "구멍을 뚫은 단자판을 종이 면에 대고 둘레와 나사 구멍 6곳을 따라 그립니다.\n안쪽에는 폭 {plate_gasket.open_w as length (mm)}, 높이 {plate_gasket.open_h as length (mm)}의 네모를 가운데에 그립니다.",
      "do": {
       "tool": "pencil",
       "on": "through"
@@ -785,7 +864,7 @@
     },
     {
      "title": "패킹 오려 내기",
-     "note": "바깥 둘레는 가위로, 안쪽 둥근 구멍은 고무판이나 자투리 합판 위에서 커터칼로 자릅니다. 칼은 손 반대쪽으로 긋습니다.",
+     "note": "바깥 모서리는 가위로 둥글리고, 안쪽 네모는 고무판이나 자투리 합판 위에서 쇠자를 대고 커터칼로 자릅니다. 손가락은 자 안쪽에 둡니다.",
      "do": [
       {
        "tool": "scissors",
@@ -794,13 +873,14 @@
       {
        "tool": "utility_knife",
        "in": "mat",
-       "on": "through - outline - screws"
+       "on": "through - outline - screws",
+       "using": "straightedge"
       }
      ]
     },
     {
      "title": "나사 구멍 찌르기",
-     "note": "송곳으로 4곳을 찔러 나사가 지나갈 만큼만 넓힙니다.",
+     "note": "송곳으로 6곳을 찔러 나사가 지나갈 만큼만 넓힙니다.",
      "do": {
       "tool": "awl",
       "in": "scrap_board",
@@ -827,24 +907,166 @@
      }
     },
     {
-     "title": "구멍 52개 뚫기",
-     "note": "아래에 버릴 판을 깔고 클램프로 누릅니다.\n부품 다리 18곳은 2.5 mm, 타이와 선 30곳은 3.5 mm, 고정 나사 4곳은 4 mm입니다.\n종이를 떼고 뒷면 거스러미를 사포로 없앱니다.",
+     "title": "구멍 51개 뚫기",
+     "note": "아래에 버릴 판을 깔고 클램프로 누릅니다.\n부품 다리 18곳은 2.5 mm, 타이와 선 27곳과 가운데 뒤쪽 나사 2곳은 3.5 mm, 네 귀의 고정 자리 4곳은 4.5 mm입니다.\n종이를 떼고 뒷면 거스러미를 사포로 없앱니다.",
      "do": {
       "tool": "drill",
       "in": "scrap_board",
       "up": "+z",
-      "on": "screw_holes + coil_leads + cap_leads + resistor_leads + strip_leads + cap_ties + coil_ties + strip_ties"
+      "on": "wing_holes + slot_holes + rail_holes + coil_leads + cap_leads + resistor_leads + strip_leads + cap_ties + coil_ties"
+     }
+    },
+    {
+     "title": "앞쪽 두 구멍을 홈으로 트기",
+     "note": "L1 쪽 끝의 4.5 mm 구멍 두 개에서 판 끝까지 톱으로 나란히 두 번 잘라, 끝이 열린 홈을 만듭니다. 이 홈이 통 안에서 나사 밑으로 미끄러져 들어갑니다. 걸리지 않게 사포로 문지릅니다.",
+     "do": {
+      "tool": "pull_saw",
+      "in": "clamps",
+      "on": "slots"
      }
     },
     {
      "title": "부품 이름 적기",
-     "note": "유성펜으로 L1, C1, R1 같은 이름과 단자대 자리의 W, A, T, S1, S2를 적습니다. W는 우퍼, A는 앰프, T는 트위터, S1과 S2는 고음 조절입니다.\n뒷면의 다리 구멍 옆에도 같은 이름을 적어 두면 배선할 때 헷갈리지 않습니다.",
+     "note": "유성펜으로 L1, C1, R1 같은 이름을 적습니다.\n뒷면의 다리 구멍 옆에도 같은 이름을 적어 두면 배선할 때 헷갈리지 않습니다.",
      "do": {
       "tool": "marker",
       "does": "engrave",
       "up": "+z",
       "on": "labels.floor"
      }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "terminal_plate.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "단자판에 구멍 자리 표시하기",
+     "note": "다운로드의 본을 100 % 크기로 인쇄해 붙이거나 자로 그립니다. 나사 자리 6곳과, 가운데 줄에 {terminal_plate.post_gap as length (mm)} 떨어진 포스트 자리 2곳입니다.",
+     "do": {
+      "tool": "glued_template",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "나사 구멍과 포스트 구멍 뚫기",
+     "note": "아래에 버릴 판을 깔고 클램프로 누릅니다. 나사 구멍 6곳은 4.5 mm, 포스트 구멍 2곳은 {terminal_plate.post_d as length (mm)}입니다.\n뒤판에 대 보아 여섯 구멍이 모두 맞는지 봅니다.",
+     "do": {
+      "tool": "drill",
+      "in": "scrap_board",
+      "up": "+z",
+      "on": "screw_holes + post_holes"
+     }
+    },
+    {
+     "title": "둘레를 둥글게 갈기",
+     "note": "네 귀는 반지름 8 mm쯤, 겉쪽 모서리는 살짝 둥글게 사포로 갑니다. 120방 다음에 220방입니다.",
+     "do": {
+      "tool": "sanding_block",
+      "in": "clamps",
+      "up": "+z",
+      "on": "outline + edge"
+     }
+    },
+    {
+     "title": "단자판을 녹색으로 칠하기",
+     "note": "프라이머 1번, 페인트 2번을 앞뒤와 옆면에 바릅니다. 구멍 안에는 두껍게 바르지 않습니다.",
+     "do": {
+      "tool": "brush",
+      "does": "coat",
+      "in": "clamps",
+      "up": "+z",
+      "on": "all"
+     }
+    },
+    {
+     "title": "+ 와 − 적기",
+     "note": "마르면 흰 유성펜으로 겉에서 볼 때 왼쪽 포스트 위에 +, 오른쪽 위에 − 를 적습니다.",
+     "do": {
+      "tool": "marker",
+      "does": "engrave",
+      "up": "+z",
+      "on": "labels.floor"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "board_block.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "받침 토막에 구멍 뚫기",
+     "note": "토막을 바이스나 클램프에 물립니다. 손으로 잡고 뚫지 않습니다.\n한 통에 네 개입니다. 두 개는 가운데에 6.5 mm(인서트 자리), 두 개는 2.5 mm(나사 밑구멍)를 뚫습니다. 모두 깊이 12 mm에서 멈춥니다. 아래로 뚫고 나가면 덕트 판에 구멍이 나는 셈이 됩니다.",
+     "do": {
+      "tool": "drill",
+      "in": "vise",
+      "up": "+z",
+      "on": "socket"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "strip_rail.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "단자대 세움 토막에 밑구멍 뚫기",
+     "note": "단자대를 6극과 4극으로 잘라 앞면에 대고, 극 사이의 고정 구멍 자리 네 곳을 표시해 2 mm로 11 mm 깊이까지 뚫습니다.\n밑면의 두 곳은 네트워크 판의 구멍을 대고 표시해 2.5 mm로 16 mm까지 뚫습니다. MDF의 옆면은 갈라지기 쉬우니 꼭 먼저 뚫습니다.",
+     "do": [
+      {
+       "tool": "drill",
+       "in": "vise",
+       "up": "+y",
+       "on": "strip_pilots"
+      },
+      {
+       "tool": "drill",
+       "in": "vise",
+       "up": "-z",
+       "on": "board_pilots"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "soft_washer.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "와셔 오리기",
+     "note": "송곳으로 가운데를 찔러 넓히고, 가위로 지름 {soft_washer.d as length (mm)}로 둥글게 오립니다. 한 통에 네 개입니다. 뒷면 종이는 아직 떼지 않습니다.",
+     "do": [
+      {
+       "tool": "awl",
+       "in": "scrap_board",
+       "up": "+z",
+       "on": "through - outline"
+      },
+      {
+       "tool": "scissors",
+       "on": "outline"
+      }
+     ]
     }
    ]
   }
@@ -868,6 +1090,65 @@
    }
   },
   {
+   "title": "뒤쪽 받침 토막에 인서트 붙이기",
+   "note": "6.5 mm 구멍을 낸 토막 두 개에 M4 인서트를 붙입니다.\nM4 나사에 양초를 문지르고 인서트에 끝까지 돌려 넣어 손잡이로 씁니다. 장갑을 끼고 구멍 벽에 에폭시를 얇게 바른 뒤, 인서트를 토막 윗면과 같은 높이까지 밀어 넣습니다.\n넘친 것은 바로 닦고, 포장에 적힌 시간만큼 굳힌 다음 나사를 풉니다.",
+   "moves": [
+    {
+     "on": "rear_blocks",
+     "up": "+z"
+    },
+    {
+     "add": "board_inserts",
+     "on": "rear_blocks",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "덕트 판에 받침 토막 네 개 붙이기",
+   "note": "네트워크 판이 앉을 자리입니다. 통에 넣기 전, 덕트 판이 탁자에 있을 때 붙입니다. 칠한 면이 아래입니다.\n부품을 달기 전의 네트워크 판을 본으로 씁니다. 인서트 토막은 나비 나사로 판의 둥근 구멍 밑에, 나머지 둘은 3.5 × 16 mm 나사로 홈 밑에 물립니다.\n토막 밑에 본드를 바르고 판을 내려놓습니다. 판의 단자대 쪽 끝이 덕트 판 뒤 끝에서 {port_shelf.ymax - network.board.ymax as length (mm)} 안쪽, 좌우는 가운데입니다. 뒤 끝을 넘으면 공기 길을 막습니다.\n덕트 판에는 나사도 구멍도 내지 않습니다. 구멍이 나면 덕트로 공기가 샙니다. 무거운 것을 올려 하루 말립니다.",
+   "moves": [
+    {
+     "on": "port_shelf",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "rear_blocks",
+      "front_blocks"
+     ],
+     "on": "port_shelf",
+     "from": "+z",
+     "glue": true
+    }
+   ],
+   "do": {
+    "tool": "dry_fit",
+    "on": [
+     "port_shelf",
+     "network.board"
+    ]
+   }
+  },
+  {
+   "title": "앞쪽 나사 높이 맞추고 판 빼 보기",
+   "note": "앞쪽 나사 두 개를 풀어 와셔를 끼웁니다. 와셔의 끈끈한 면을 나사 머리 쪽에 붙입니다. 판을 그대로 둔 채, 와셔가 절반쯤 눌릴 때까지 다시 조입니다.\n나비 나사를 풀고 판을 뒤로 15 mm 당기면 홈이 나사에서 빠집니다. 다시 밀어 넣어 뻑뻑하지만 손으로 들어가는지 봅니다.\n앞쪽 나사는 이제 풀지 않습니다. 통을 닫으면 드라이버가 닿지 않습니다. 판은 빼 둡니다.",
+   "moves": [
+    {
+     "add": "slot_washers",
+     "on": "front_blocks",
+     "from": "+z"
+    },
+    {
+     "add": "slot_screws",
+     "on": "front_blocks",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
    "title": "왼쪽 옆판에 판 자리 긋기",
    "note": "안쪽 면을 위로 눕힙니다. 아래 끝에서 잰 선입니다.\n덕트 판 아래쪽 {port_shelf.zmin - left_side.zmin as length (mm)}\n뒤 보강대 아래쪽 {back_brace.zmin - left_side.zmin as length (mm)}\n앞 보강대 아래쪽 {front_brace.zmin - left_side.zmin as length (mm)}\n오른쪽 옆판에도 거울처럼 똑같이 긋습니다.",
    "moves": [
@@ -888,7 +1169,7 @@
   },
   {
    "title": "뒤판, 아랫판, 윗판 붙이기",
-   "note": "뒤판은 옆판의 뒤 끝에, 아랫판과 윗판은 양 끝에 가장자리를 맞춥니다. 뒤판의 단자 구멍이 아래쪽입니다.\nMDF의 끝면은 본드를 빨아들입니다. 끝면에 얇게 한 번 바르고 5분 뒤 한 번 더 바른 다음 붙입니다. 뒤의 판들도 같습니다.\n직각자로 확인합니다. 끝면에는 나사를 박지 마세요. 갈라집니다.",
+   "note": "뒤판은 옆판의 뒤 끝에, 아랫판과 윗판은 양 끝에 가장자리를 맞춥니다. 뒤판의 네모 구멍이 아래쪽입니다.\nMDF의 끝면은 본드를 빨아들입니다. 끝면에 얇게 한 번 바르고 5분 뒤 한 번 더 바른 다음 붙입니다. 뒤의 판들도 같습니다.\n직각자로 확인합니다. 끝면에는 나사를 박지 마세요. 갈라집니다.",
    "moves": [
     {
      "add": "back",
@@ -909,7 +1190,7 @@
   },
   {
    "title": "덕트 판 붙이기",
-   "note": "간격재 두 개를 {port_shelf.zmin - bottom.zmax as length (mm)} 폭이 서게 아랫판에 대고 덕트 판을 올립니다. 이 틈이 저음을 정하니 정확해야 합니다.\n칠한 면이 덕트 안쪽, 사선이 앞쪽입니다. 앞쪽 끝을 옆판 앞 끝에 맞추고, 굳기 전에 간격재를 빼냅니다.",
+   "note": "간격재 두 개를 {port_shelf.zmin - bottom.zmax as length (mm)} 폭이 서게 아랫판에 대고 덕트 판을 올립니다. 이 틈이 저음을 정하니 정확해야 합니다.\n칠한 면이 덕트 안쪽, 사선이 앞쪽입니다. 앞쪽 끝을 옆판 앞 끝에 맞추고, 굳기 전에 간격재를 빼냅니다.\n받침 토막은 위쪽, 인서트가 든 토막이 뒤쪽입니다.",
    "moves": [
     {
      "add": "port_shelf",
@@ -1004,25 +1285,8 @@
    }
   },
   {
-   "title": "네트워크 나사 자리 미리 뚫기",
-   "note": "앞이 열린 지금 뚫어 둡니다. 부품을 달기 전의 네트워크 판을 본으로 씁니다.\nL1 글자가 위로 가게 하고, 판 가운데를 뒤판 아래 끝에서 {back.crossover_z as length (mm)}, 좌우 가운데에 맞춥니다.\n판의 나사 구멍 4곳으로 2.5 mm 비트를 넣어 뒤판에 14 mm만 뚫습니다. 비트 끝에서 {network_board.t + 14 mm as length (mm)}에 테이프를 감아 깊이를 표시하세요. 다 뚫으면 판은 빼고, 가루를 청소기로 빨아들입니다.",
-   "do": [
-    {
-     "tool": "dry_fit",
-     "on": [
-      "back",
-      "network.board"
-     ]
-    },
-    {
-     "tool": "drill",
-     "on": "back.crossover_pilots"
-    }
-   ]
-  },
-  {
    "title": "흡음재 붙이기",
-   "note": "뒤판에 두 장, 윗판 아래에 한 장을 붙입니다. 가루를 닦고 목공 본드를 몇 점 찍은 뒤 양면테이프로 눌러 둡니다. MDF에는 테이프만으로는 떨어지기 쉽습니다. 긴 것은 앞 보강대 뒤로 구부려 넣습니다.\n가운데 장은 뒤판 아래 끝에서 {mid_wool.zmax - back.zmin as length (mm)}까지만 옵니다. 그 위는 네트워크 자리이고, 저항이 뜨거워질 수 있어 흡음재가 닿으면 안 됩니다.\n덕트 안쪽 입구와 단자 구멍 둘레도 덮지 않습니다.",
+   "note": "뒤판에 두 장, 윗판 아래에 한 장을 붙입니다. 가루를 닦고 목공 본드를 몇 점 찍은 뒤 양면테이프로 눌러 둡니다. MDF에는 테이프만으로는 떨어지기 쉽습니다. 긴 것은 앞 보강대 뒤로 구부려 넣습니다.\n아래 장은 네모 구멍 위 끝에서 {low_wool.zmin - (back.zmin + back.open_z + back.open_h) as length (mm)} 위에서 시작합니다. 그보다 내려오면 손과 네트워크 판이 드나들 때 걸리고, 뜨거워질 수 있는 저항에 가까워집니다.\n덕트 안쪽 입구도 덮지 않습니다.",
    "moves": [
     {
      "add": [
@@ -1035,17 +1299,6 @@
     {
      "add": "top_wool",
      "on": "top",
-     "from": "-y"
-    }
-   ]
-  },
-  {
-   "title": "단자 구멍 옆에 벨크로 붙이기",
-   "note": "고음 조절 단자대가 앉을 자리입니다. 앞이 열린 지금 붙입니다.\n뒤판 안쪽, 단자 구멍과 같은 높이에서 가운데로부터 {back.treble_x as length (mm)} 떨어진 곳입니다. 통 뒤에서 볼 때 구멍의 왼쪽입니다.\nMDF에 본드 물을 발라 완전히 말리고, 까칠한(수) 쪽을 세로로 붙여 1분쯤 꾹 누릅니다. 부드러운(암) 쪽은 남겨 둡니다.",
-   "moves": [
-    {
-     "add": "treble_pad",
-     "on": "back",
      "from": "-y"
     }
    ]
@@ -1093,7 +1346,7 @@
   },
   {
    "title": "무늬목 붙이기: 뒷면과 덕트 둘레",
-   "note": "종이를 위에서 10 cm만 벗겨 자리를 잡고, 헤라로 밀면서 조금씩 벗겨 내려갑니다. 한꺼번에 벗기면 공기가 갇힙니다.\n남는 가장자리는 뒤에서 커터칼로 잘라 내고 220방으로 밉니다. 단자 구멍을 도려내고, 인서트 구멍 네 곳은 손끝으로 찾아 송곳으로 뚫어 둡니다.\n덕트 양옆과 아래의 좁은 앞 끝면에는 작은 조각을 붙입니다.",
+   "note": "종이를 위에서 10 cm만 벗겨 자리를 잡고, 헤라로 밀면서 조금씩 벗겨 내려갑니다. 한꺼번에 벗기면 공기가 갇힙니다.\n남는 가장자리는 뒤에서 커터칼로 잘라 내고 220방으로 밉니다. 네모 구멍을 도려내고, 인서트 구멍 여섯 곳은 손끝으로 찾아 송곳으로 뚫어 둡니다.\n덕트 양옆과 아래의 좁은 앞 끝면에는 작은 조각을 붙입니다.",
    "moves": [
     {
      "on": "back",
@@ -1146,15 +1399,15 @@
    }
   },
   {
-   "title": "단자 컵 나사 인서트 붙이기",
-   "note": "마감이 마르면 통을 천 위에 엎어 뒤판이 위로 오게 합니다.\nM3 나사에 양초를 문지르고 인서트에 끝까지 돌려 넣어 손잡이로 씁니다. 양초가 에폭시가 나사산에 붙는 것을 막습니다.\n장갑을 끼고 구멍 벽에 에폭시를 얇게 바른 뒤, 인서트를 뒤판 면과 같은 높이까지 밀어 넣습니다. 넘친 것은 바로 닦습니다.\n단자 컵을 대 보아 네 나사가 모두 맞는지 확인하고 컵을 치웁니다. 포장에 적힌 시간만큼 굳힌 다음 나사를 풉니다.",
+   "title": "뒤판에 단자판 인서트 붙이기",
+   "note": "마감이 마르면 통을 천 위에 엎어 뒤판이 위로 오게 합니다.\n토막에 붙일 때처럼 양초를 문지른 M4 나사를 손잡이로 쓰고, 에폭시를 얇게 발라 인서트 여섯 개를 뒤판 면과 같은 높이까지 밀어 넣습니다. 넘친 것은 바로 닦습니다.\n단자판을 대 보아 여섯 나사가 모두 맞는지 확인하고 판을 치웁니다. 포장에 적힌 시간만큼 굳힌 다음 나사를 풉니다.",
    "moves": [
     {
      "on": "back",
      "up": "+y"
     },
     {
-     "add": "cup_inserts",
+     "add": "plate_inserts",
      "on": "back",
      "from": "+y"
     }
@@ -1219,7 +1472,7 @@
   },
   {
    "title": "트위터를 끼우고 시험 선 빼기",
-   "note": "둘이서 통을 바로 세웁니다. 이제 한 통이 약 {all.mass as mass}입니다.\n2심 선 1.8 m를 트위터의 +에 빨강, −에 검정으로 연결하고 '트위터'라고 적습니다.\n앞에서 끼우고, 우퍼 구멍으로 손을 넣어 키트에 든 고정 부품으로 뒤에서 잡아 줍니다. 돔은 누르지 마세요.\n선 끝은 통 뒤의 단자 구멍으로 뺍니다.",
+   "note": "둘이서 통을 바로 세웁니다. 이제 한 통이 약 {all.mass as mass}입니다.\n2심 선 1.8 m를 트위터의 +에 빨강, −에 검정으로 연결하고 '트위터'라고 적습니다.\n앞에서 끼우고, 우퍼 구멍으로 손을 넣어 키트에 든 고정 부품으로 뒤에서 잡아 줍니다. 돔은 누르지 마세요.\n선 끝은 통 뒤의 네모 구멍으로 뺍니다.",
    "moves": [
     {
      "add": "tweeter",
@@ -1229,8 +1482,8 @@
    ]
   },
   {
-   "title": "우퍼를 시험용으로 끼워 보기",
-   "note": "2심 선 1.8 m를 우퍼의 +에 빨강, −에 검정으로 끼우고 '우퍼'라고 적어 단자 구멍으로 뺍니다.\n우퍼를 앉혀 나사 구멍 4곳을 연필로 표시하고 다시 뺍니다. 가루가 유닛에 들어가지 않게 치워 둡니다.\n2.5 mm 밑구멍을 10 mm 깊이로 곧게 뚫습니다. 턱이 좁아 기울면 갈라집니다. 가루를 빨아들입니다.\n우퍼를 다시 앉히고 나사 4개를 손으로 가볍게 조입니다. 네트워크를 넣을 때 다시 뺍니다.",
+   "title": "우퍼 나사 자리 뚫기",
+   "note": "우퍼를 앉혀 나사 구멍 4곳을 연필로 표시하고 다시 뺍니다. 가루가 유닛에 들어가지 않게 치워 둡니다.\n2.5 mm 밑구멍을 10 mm 깊이로 곧게 뚫습니다. 턱이 좁아 기울면 갈라집니다. 가루를 빨아들입니다.",
    "do": [
     {
      "tool": "dry_fit",
@@ -1246,96 +1499,75 @@
    ]
   },
   {
-   "title": "코일 두 개를 직각으로 묶기",
-   "note": "L1은 눕히고 L2는 세웁니다. 방향을 바꾸면 두 코일이 서로 간섭합니다.\n바닥에 글루건을 조금 바르고, 타이로 L1은 세 곳, L2는 두 곳을 묶습니다. 타이 머리는 판 뒷면에 둡니다.\n선 끝을 구멍으로 빼고, 뒷면에 나온 부분의 에나멜을 사포로 20 mm쯤 벗겨 구리를 드러냅니다.",
+   "title": "우퍼 연결하고 조이기",
+   "note": "2심 선 1.8 m의 한쪽 끝에 암 단자를 물려 우퍼의 + 에 빨강, − 에 검정으로 끼웁니다. '우퍼'라고 적어 통 뒤의 네모 구멍으로 뺍니다.\n트위터 선과 함께 옆벽을 따라 테이프로 두세 곳 붙이고, 벽에 닿는 곳에 폼 테이프를 감습니다. 선이 자석, 콘, 덕트 입구에 닿으면 안 됩니다. 우퍼를 끼우고 나면 여기로는 손을 넣지 않습니다.\n홈 바닥에 폼 테이프를 두르고 우퍼를 앉힙니다. 나사 4개를 대각선 순서로 조금씩, 폼 테이프가 눌릴 만큼만 조입니다.\n나중에 다시 끼울 때는 나사를 먼저 왼쪽으로 돌려 \"딸깍\" 내려앉는 곳을 찾은 뒤 오른쪽으로 돌립니다. 그래야 MDF의 나사산이 살아 있습니다.",
    "moves": [
     {
-     "on": "network.board",
-     "up": "-y"
-    },
-    {
-     "add": [
-      "network.l1",
-      "network.l2"
-     ],
-     "on": "network.board",
+     "add": "woofer",
+     "on": "baffle",
      "from": "-y"
     },
     {
-     "add": [
-      "network.tie_l1_a",
-      "network.tie_l1_b",
-      "network.tie_l1_c",
-      "network.tie_l2_a",
-      "network.tie_l2_b"
-     ],
-     "on": "network.board",
-     "from": "-y"
+     "add": "woofer_screws",
+     "on": "woofer",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
   {
-   "title": "콘덴서 네 개 묶기",
-   "note": "왼쪽부터 C1 {network.c1.uf} µF, C2 {network.c2.uf} µF, C4 {network.c4.uf} µF, C3 {network.c3.uf} µF입니다. 몸통의 숫자를 꼭 확인하세요.\n필름 콘덴서는 앞뒤 방향이 없습니다.\n다리를 몸통에서 4 mm 떨어진 곳에서 구부려 구멍에 넣고, 바닥에 글루건을 조금 바른 뒤 타이로 묶습니다.",
+   "title": "단자대 세움 토막 달기",
+   "note": "단자대를 세워 두면 나사가 뒤쪽 구멍을 똑바로 바라봅니다. 그래서 통 안에 넣은 뒤에도 드라이버가 곧게 닿습니다.\n네트워크 판의 둥근 구멍 두 개가 있는 쪽이 단자대 쪽입니다. 토막 밑에 목공 본드를 바르고, 판 뒷면에서 3.5 × 20 mm 나사 두 개로 조입니다. 헛돌기 전에 멈춥니다.",
    "moves": [
     {
-     "add": [
-      "network.c1",
-      "network.c2",
-      "network.c4",
-      "network.c3"
-     ],
      "on": "network.board",
-     "from": "-y"
+     "up": "+z"
     },
     {
-     "add": [
-      "network.tie_c1",
-      "network.tie_c2",
-      "network.tie_c4",
-      "network.tie_c3"
-     ],
+     "add": "network.rail",
      "on": "network.board",
-     "from": "-y"
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "on": "network.board",
+     "up": "-z"
+    },
+    {
+     "add": "network.rail_screws",
+     "on": "network.board",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
   {
-   "title": "저항 세 개를 띄워 끼우기",
-   "note": "저항은 뜨거워질 수 있어 판에서 {resistor.lift as length (mm)} 띄웁니다. 자투리 나무를 밑에 끼우면 높이가 맞습니다.\nR1 {network.r1.ohm} Ω, R2 {network.r2.ohm} Ω, R3 {network.r3.ohm} Ω입니다.\n다리를 뒷면에서 살짝 벌려 빠지지 않게만 합니다. 고음은 단자 컵 뒤에서 짧은 선을 옮겨 고르니 저항을 바꿔 끼울 일은 없습니다.",
+   "title": "단자대를 나눠 달고 선 물리기",
+   "note": "12극 단자대를 칼로 6극과 4극으로 나눕니다. 두 극은 남습니다. 2.5 × 16 mm 나사 두 개씩으로 조입니다.\n6극에는 왼쪽부터 W+, W−, A+, A−, T+, T−라고 유성펜으로 적습니다. W는 우퍼, A는 앰프, T는 트위터입니다.\n4극에는 왼쪽부터 +, 0, −, T라고 적습니다. +는 밝게, 0은 중간, −는 부드럽게이고, T는 트위터로 갑니다.\n선 한 가닥을 6 cm씩 아홉 개 잘라 아래쪽 구멍에 조이고, 반대쪽 끝은 판의 구멍으로 뒷면에 빼 둡니다. 0에는 아무것도 물리지 않습니다.",
    "moves": [
     {
-     "add": [
-      "network.r1",
-      "network.r2",
-      "network.r3"
-     ],
      "on": "network.board",
-     "from": "-y"
-    }
-   ]
-  },
-  {
-   "title": "단자대와 스페이서 달기",
-   "note": "12극 단자대를 칼로 8극과 4극으로 나눕니다. 8극을 타이 두 개로 묶고, 4극은 다음 단계에 씁니다.\n선 한 가닥을 6 cm씩 여덟 개 잘라 단자대의 위쪽 구멍에 조이고, 반대쪽 끝은 판의 구멍으로 뒷면에 빼 둡니다.\n스페이서 네 개는 뒷면의 나사 구멍에 맞추고 둘레에 글루건을 조금 발라 붙입니다.",
-   "moves": [
-    {
-     "add": "network.strip",
-     "on": "network.board",
-     "from": "-y"
+     "up": "+y"
     },
     {
      "add": [
-      "network.tie_strip_a",
-      "network.tie_strip_b"
+      "network.strip",
+      "network.treble_block"
      ],
-     "on": "network.board",
-     "from": "-y"
-    },
-    {
-     "add": "network.spacers",
-     "on": "network.board",
+     "on": "network.rail",
      "from": "+y"
+    },
+    {
+     "add": [
+      "network.strip_screws",
+      "network.treble_screws"
+     ],
+     "on": "network.rail",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
     }
    ],
    "wires": [
@@ -1344,15 +1576,15 @@
      "d": "2.4 mm",
      "from": [
       "network.strip",
-      "{(-3.5) * network.strip.pole}",
-      "9 mm",
+      "{(-2.5) * network.strip.pole}",
+      "{-network.strip.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (-3.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "45.1 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1364,15 +1596,15 @@
      "d": "2.4 mm",
      "from": [
       "network.strip",
-      "{(-2.5) * network.strip.pole}",
-      "9 mm",
+      "{(-1.5) * network.strip.pole}",
+      "{-network.strip.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (-2.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "35.3 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1384,15 +1616,15 @@
      "d": "2.4 mm",
      "from": [
       "network.strip",
-      "{(-1.5) * network.strip.pole}",
-      "9 mm",
+      "{(-0.5) * network.strip.pole}",
+      "{-network.strip.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (-1.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "25.5 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1404,15 +1636,15 @@
      "d": "2.4 mm",
      "from": [
       "network.strip",
-      "{(-0.5) * network.strip.pole}",
-      "9 mm",
+      "{(0.5) * network.strip.pole}",
+      "{-network.strip.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (-0.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "15.7 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1424,15 +1656,15 @@
      "d": "2.4 mm",
      "from": [
       "network.strip",
-      "{(0.5) * network.strip.pole}",
-      "9 mm",
+      "{(1.5) * network.strip.pole}",
+      "{-network.strip.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (0.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "5.9 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1444,15 +1676,15 @@
      "d": "2.4 mm",
      "from": [
       "network.strip",
-      "{(1.5) * network.strip.pole}",
-      "9 mm",
+      "{(2.5) * network.strip.pole}",
+      "{-network.strip.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (1.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "-3.9 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1463,16 +1695,16 @@
      "color": "#3f8f4f",
      "d": "2.4 mm",
      "from": [
-      "network.strip",
-      "{(2.5) * network.strip.pole}",
-      "9 mm",
+      "network.treble_block",
+      "{(-1.5) * network.treble_block.pole}",
+      "{-network.treble_block.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (2.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "-15.7 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1483,16 +1715,36 @@
      "color": "#8a5fb0",
      "d": "2.4 mm",
      "from": [
-      "network.strip",
-      "{(3.5) * network.strip.pole}",
-      "9 mm",
+      "network.treble_block",
+      "{(0.5) * network.treble_block.pole}",
+      "{-network.treble_block.depth / 2}",
       "4.5 mm"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (3.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "-35.3 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
+     ],
+     "ends": [
+      "screw",
+      "attached"
+     ]
+    },
+    {
+     "color": "#e8e8e4",
+     "d": "2.4 mm",
+     "from": [
+      "network.treble_block",
+      "{(1.5) * network.treble_block.pole}",
+      "{-network.treble_block.depth / 2}",
+      "4.5 mm"
+     ],
+     "to": [
+      "network.board",
+      "-45.1 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "screw",
@@ -1502,37 +1754,97 @@
    ]
   },
   {
-   "title": "고음 조절 단자대 만들기",
-   "note": "남은 4극에 유성펜으로 위에서부터 +, 0, −, T라고 적습니다. +는 밝게, 0은 중간, −는 부드럽게입니다.\n바닥에 벨크로의 부드러운 쪽을 붙입니다.\n3심 선에서 한 가닥을 7 cm 잘라 양끝에 핀 단자를 물립니다. 한쪽을 T에 단단히 조이고, 다른 쪽은 0에 조입니다. 0은 아무 데도 이어지지 않은 빈 자리입니다.\n이 짧은 선이 고음 조절입니다. T 쪽은 앞으로 풀지 않습니다.",
+   "title": "짧은 고음 선 끼우기",
+   "note": "선 한 가닥을 7 cm 잘라 양끝에 핀 단자를 물립니다.\n한쪽을 T의 위쪽에 단단히 조이고, 다른 쪽은 0의 위쪽에 조입니다. 0은 아무 데도 이어지지 않은 빈 자리입니다.\n이 짧은 선이 고음 조절입니다. T 쪽은 앞으로 풀지 않습니다. 어느 자리에 꽂아도 트위터는 끊기지 않습니다.",
    "moves": [
     {
-     "on": "treble_block",
-     "up": "-y"
+     "on": "network.board",
+     "up": "+z"
     },
     {
-     "add": "treble_lead",
-     "on": "treble_block",
-     "from": "-x"
+     "add": "network.treble_lead",
+     "on": "network.treble_block",
+     "from": "+z"
     }
    ]
   },
   {
-   "title": "고음 조절 선 세 가닥 물리기",
-   "note": "3심 선을 1.1 m로 자르고, 한쪽 끝 세 가닥에 핀 단자를 물립니다.\n짧은 선의 반대쪽 구멍에 한 가닥씩 +, −, T에 조입니다. 0에는 아무것도 물리지 않습니다.\n선의 다른 쪽 끝에 + 가닥은 'S1', − 가닥은 'S2', T 가닥은 'T+'라고 적어 둡니다.\n하나씩 당겨 봅니다.",
-   "do": {
-    "tool": "screwdriver",
-    "does": "nothing",
-    "on": "treble_block.screws_a[0] + treble_block.screws_a[2] + treble_block.screws_a[3]",
-    "from": "-y"
-   }
-  },
-  {
-   "title": "우퍼 쪽을 집게 전선으로 잇기",
-   "note": "앰프는 아직 연결하지 않습니다. 아직 납땜도 하지 않습니다.\n책장을 넘기듯 판을 뒤집어 책 두 권에 걸칩니다. 좌우만 바뀌고 위아래는 그대로입니다. 뒷면에 나온 다리끼리 잇습니다.\n빨강: A+ → L1 한쪽 끝\n주황: L1 다른 끝 → C1 위 → R1 위 → W+\n노랑: R1 아래 → C2 위",
+   "title": "코일 두 개를 직각으로 묶기",
+   "note": "단자대를 위쪽에 놓고 봅니다. L1은 왼쪽 아래, L2는 오른쪽 위입니다.\nL1은 눕히고 L2는 세웁니다. 방향을 바꾸거나 가까이 붙이면 두 코일이 서로 간섭합니다.\n바닥에 글루건을 조금 바르고, 타이로 L1은 세 곳, L2는 두 곳을 묶습니다. 타이 머리는 판 뒷면에 둡니다.\n선 끝을 구멍으로 빼고, 뒷면에 나온 부분의 에나멜을 사포로 20 mm쯤 벗겨 구리를 드러냅니다.",
    "moves": [
     {
      "on": "network.board",
-     "up": "+y"
+     "up": "+z"
+    },
+    {
+     "add": [
+      "network.l1",
+      "network.l2"
+     ],
+     "on": "network.board",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "network.tie_l1_a",
+      "network.tie_l1_b",
+      "network.tie_l1_c",
+      "network.tie_l2_a",
+      "network.tie_l2_b"
+     ],
+     "on": "network.board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "콘덴서 네 개 묶기",
+   "note": "단자대 아래에 왼쪽부터 C2 {network.c2.uf} µF, C4 {network.c4.uf} µF, C1 {network.c1.uf} µF를 세로로 놓습니다. C3 {network.c3.uf} µF는 L2 아래에 가로로 놓습니다. 몸통의 숫자를 꼭 확인하세요.\n필름 콘덴서는 앞뒤 방향이 없습니다.\n다리를 몸통에서 4 mm 떨어진 곳에서 구부려 구멍에 넣고, 바닥에 글루건을 조금 바른 뒤 타이로 묶습니다.",
+   "moves": [
+    {
+     "add": [
+      "network.c1",
+      "network.c2",
+      "network.c4",
+      "network.c3"
+     ],
+     "on": "network.board",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "network.tie_c1",
+      "network.tie_c2",
+      "network.tie_c4",
+      "network.tie_c3"
+     ],
+     "on": "network.board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "저항 세 개를 띄워 끼우기",
+   "note": "저항은 뜨거워질 수 있어 판에서 {resistor.lift as length (mm)} 띄웁니다. 자투리 나무를 밑에 끼우면 높이가 맞습니다.\nL1 오른쪽에 위부터 R1 {network.r1.ohm} Ω, R2 {network.r2.ohm} Ω, R3 {network.r3.ohm} Ω입니다.\n다리를 뒷면에서 살짝 벌려 빠지지 않게만 합니다.",
+   "moves": [
+    {
+     "add": [
+      "network.r1",
+      "network.r2",
+      "network.r3"
+     ],
+     "on": "network.board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "우퍼 쪽을 집게 전선으로 잇기",
+   "note": "앰프는 아직 연결하지 않습니다. 아직 납땜도 하지 않습니다.\n책장을 넘기듯 판을 뒤집어 책 두 권에 걸칩니다. 단자대는 그대로 위쪽이고 좌우만 바뀝니다. 뒷면에 나온 다리끼리 잇습니다.\n'가운데 쪽'과 '가장자리 쪽'은 판의 좌우 가운데와 옆 끝을 말합니다.\n빨강: A+ → L1 가운데 쪽 끝\n주황: L1 가장자리 쪽 끝 → C1 아래 → R1 가장자리 쪽, 그리고 C1 아래 → W+\n노랑: R1 가운데 쪽 → C2 아래",
+   "moves": [
+    {
+     "on": "network.board",
+     "up": "-z"
     }
    ],
    "wires": [
@@ -1541,9 +1853,9 @@
      "d": "2 mm",
      "from": [
       "network.board",
-      "{-18.5 mm + (-1.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "25.5 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.l1",
@@ -1567,27 +1879,7 @@
      ],
      "to": [
       "network.c1",
-      "{(network.c1.length / 2 + 4 mm)}",
-      0,
-      "{-network_board.t - 3 mm}"
-     ],
-     "ends": [
-      "solder",
-      "solder"
-     ]
-    },
-    {
-     "color": "#d9822b",
-     "d": "2 mm",
-     "from": [
-      "network.l1",
-      "{network.l1.lead_r * cos(262 deg)}",
-      "{network.l1.lead_r * sin(262 deg)}",
-      "{-network_board.t - 3 mm}"
-     ],
-     "to": [
-      "network.r1",
-      "{(network.r1.length / 2 + 3 mm)}",
+      "{-(network.c1.length / 2 + 4 mm)}",
       0,
       "{-network_board.t - 3 mm}"
      ],
@@ -1601,19 +1893,47 @@
      "d": "2 mm",
      "from": [
       "network.c1",
-      "{(network.c1.length / 2 + 4 mm)}",
+      "{-(network.c1.length / 2 + 4 mm)}",
+      0,
+      "{-network_board.t - 3 mm}"
+     ],
+     "to": [
+      "network.r1",
+      "{network.r1.length / 2 + 3 mm}",
+      0,
+      "{-network_board.t - 3 mm}"
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": "#d9822b",
+     "d": "2 mm",
+     "from": [
+      "network.c1",
+      "{-(network.c1.length / 2 + 4 mm)}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (-3.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "45.1 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "42 mm",
+       "55 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     },
     {
@@ -1627,7 +1947,7 @@
      ],
      "to": [
       "network.c2",
-      "{(network.c2.length / 2 + 4 mm)}",
+      "{-(network.c2.length / 2 + 4 mm)}",
       0,
       "{-network_board.t - 3 mm}"
      ],
@@ -1640,26 +1960,40 @@
   },
   {
    "title": "트위터 쪽을 집게 전선으로 잇기",
-   "note": "빨강: L1의 A+ 쪽 끝 → C3 위\n파랑: C3 아래 → C4 아래 → L2 위쪽 끝\n초록: C4 위 → R2 아래 → S1\n흰색: R2 위 → T+\n보라: R3 위 → S2\nR3 위는 R2나 T+에 잇지 않습니다. 고음을 −(부드럽게)로 골랐을 때만 이어지는 자리입니다.",
+   "note": "빨강: A+ → C3 가장자리 쪽\n파랑: C3 가운데 쪽 → C4 아래, 그리고 C3 가운데 쪽 → L2 가운데 쪽 끝\n초록: C4 위 → R2 가운데 쪽, 그리고 C4 위 → 고음 +\n흰색: R2 가장자리 쪽 → T+ → 고음 T\n보라: R3 가운데 쪽 → 고음 −\nR3의 보라색 선은 R2나 T+에 잇지 않습니다. 고음을 −(부드럽게)로 골랐을 때만 이어지는 자리입니다.",
    "wires": [
     {
      "color": "red",
      "d": "2 mm",
      "from": [
-      "network.l1",
-      "{network.l1.lead_r * cos(290 deg)}",
-      "{network.l1.lead_r * sin(290 deg)}",
+      "network.board",
+      "25.5 mm",
+      "72.5 mm",
       "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.c3",
-      "{(network.c3.length / 2 + 4 mm)}",
+      "{network.c3.length / 2 + 4 mm}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "48 mm",
+       "50 mm",
+       "{-network_board.t - 3 mm}"
+      ],
+      [
+       "network.board",
+       "66 mm",
+       "30 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     },
     {
@@ -1680,14 +2014,22 @@
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "9 mm",
+       "-17 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     },
     {
      "color": "#2f6fb5",
      "d": "2 mm",
      "from": [
-      "network.c4",
-      "{-(network.c4.length / 2 + 4 mm)}",
+      "network.c3",
+      "{-(network.c3.length / 2 + 4 mm)}",
       0,
       "{-network_board.t - 3 mm}"
      ],
@@ -1707,7 +2049,7 @@
      "d": "2 mm",
      "from": [
       "network.c4",
-      "{(network.c4.length / 2 + 4 mm)}",
+      "{network.c4.length / 2 + 4 mm}",
       0,
       "{-network_board.t - 3 mm}"
      ],
@@ -1726,16 +2068,16 @@
      "color": "#3f8f4f",
      "d": "2 mm",
      "from": [
-      "network.r2",
-      "{-(network.r2.length / 2 + 3 mm)}",
+      "network.c4",
+      "{network.c4.length / 2 + 4 mm}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (2.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "-15.7 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
@@ -1747,19 +2089,53 @@
      "d": "2 mm",
      "from": [
       "network.r2",
-      "{(network.r2.length / 2 + 3 mm)}",
+      "{network.r2.length / 2 + 3 mm}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (0.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "5.9 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ]
+    },
+    {
+     "color": "#e8e8e4",
+     "d": "2 mm",
+     "from": [
+      "network.board",
+      "5.9 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
+     ],
+     "to": [
+      "network.board",
+      "-45.1 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "5.9 mm",
+       "79 mm",
+       "{-network_board.t - 3 mm}"
+      ],
+      [
+       "network.board",
+       "-45.1 mm",
+       "79 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     },
     {
@@ -1767,61 +2143,77 @@
      "d": "2 mm",
      "from": [
       "network.r3",
-      "{(network.r3.length / 2 + 3 mm)}",
+      "{-(network.r3.length / 2 + 3 mm)}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (3.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "-35.3 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "-27 mm",
+       "60 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     }
    ]
   },
   {
    "title": "− 선을 한 덩어리로 잇기",
-   "note": "검정: C1 아래, C2 아래, L2 아래쪽 끝, R3 아래, A−, W−, T−를 모두 이어 하나로 만듭니다.\n앞의 색깔 선 다리와 집게가 서로 닿는 곳이 없는지 하나씩 봅니다. 닿으면 합선입니다.",
+   "note": "검정: C2 위, C1 위, A−, T−, W−, L2 가장자리 쪽 끝, R3 가장자리 쪽을 모두 이어 하나로 만듭니다.\n앞의 색깔 선 다리와 집게가 서로 닿는 곳이 없는지 하나씩 봅니다. 닿으면 합선입니다.",
    "wires": [
     {
      "color": "black",
      "d": "2 mm",
      "from": [
+      "network.c2",
+      "{network.c2.length / 2 + 4 mm}",
+      0,
+      "{-network_board.t - 3 mm}"
+     ],
+     "to": [
       "network.c1",
-      "{-(network.c1.length / 2 + 4 mm)}",
-      0,
-      "{-network_board.t - 3 mm}"
-     ],
-     "to": [
-      "network.c2",
-      "{-(network.c2.length / 2 + 4 mm)}",
+      "{network.c1.length / 2 + 4 mm}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "-20 mm",
+       "54 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     },
     {
      "color": "black",
      "d": "2 mm",
      "from": [
-      "network.c2",
-      "{-(network.c2.length / 2 + 4 mm)}",
+      "network.c1",
+      "{network.c1.length / 2 + 4 mm}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (-0.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "15.7 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
@@ -1833,19 +2225,27 @@
      "d": "2 mm",
      "from": [
       "network.board",
-      "{-18.5 mm + (-2.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "15.7 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (-0.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "-3.9 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "5.9 mm",
+       "65 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     },
     {
@@ -1853,19 +2253,27 @@
      "d": "2 mm",
      "from": [
       "network.board",
-      "{-18.5 mm + (-0.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "15.7 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.board",
-      "{-18.5 mm + (1.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "35.3 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "25.5 mm",
+       "65 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     },
     {
@@ -1873,9 +2281,9 @@
      "d": "2 mm",
      "from": [
       "network.board",
-      "{-18.5 mm + (1.5) * network.strip.pole}",
-      "-69 mm",
-      "{-network_board.t - 2 mm}"
+      "35.3 mm",
+      "72.5 mm",
+      "{-network_board.t - 3 mm}"
      ],
      "to": [
       "network.l2",
@@ -1899,65 +2307,79 @@
      ],
      "to": [
       "network.r3",
-      "{-(network.r3.length / 2 + 3 mm)}",
+      "{network.r3.length / 2 + 3 mm}",
       0,
       "{-network_board.t - 3 mm}"
      ],
      "ends": [
       "solder",
       "solder"
+     ],
+     "via": [
+      [
+       "network.board",
+       "52 mm",
+       "-28 mm",
+       "{-network_board.t - 3 mm}"
+      ],
+      [
+       "network.board",
+       "52 mm",
+       "-58 mm",
+       "{-network_board.t - 3 mm}"
+      ]
      ]
     }
    ]
   },
   {
    "title": "앰프 없이 저항부터 재기",
-   "note": "통 뒤로 나온 '우퍼' 선은 W+와 W−, '트위터' 선은 T+와 T−에 조입니다. 빨강이 +입니다.\n고음 조절 선은 이름대로 물립니다. 'T+' 선은 트위터 빨강과 함께 T+에, 'S1'은 S1에, 'S2'는 S2에 조입니다.\n멀티미터를 저항(Ω)에 놓고 A+와 A− 사이를 잽니다. 약 3~4 Ω이면 맞습니다.\n0에 가까우면 합선입니다. 앰프가 고장 날 수 있으니 연결하지 말고 집게를 다시 봅니다.\n숫자가 끝없이 크면 L1이나 우퍼 선이 끊긴 것입니다.\n고음 조절도 봅니다. 짧은 선을 +에 꽂으면 T+와 S1 사이가, −에 꽂으면 T+와 S2 사이가 0 Ω에 가까워야 합니다. 0에 꽂으면 T+와 S1 사이가 R2 값인 약 {network.r2.ohm} Ω입니다.",
+   "note": "통 뒤로 나온 '우퍼' 선은 W+와 W−, '트위터' 선은 T+와 T−의 위쪽 구멍에 조입니다. 빨강이 +입니다.\n멀티미터를 저항(Ω)에 놓고 A+와 A− 사이를 잽니다. 약 3~4 Ω이면 맞습니다.\n0에 가까우면 합선입니다. 앰프가 고장 날 수 있으니 연결하지 말고 집게를 다시 봅니다.\n숫자가 끝없이 크면 L1이나 우퍼 선이 끊긴 것입니다.\n고음 조절도 봅니다. 짧은 선을 0에 꽂으면 T+와 고음 + 사이가 R2 값인 약 {network.r2.ohm} Ω입니다. +에 꽂으면 T+와 고음 + 사이가, −에 꽂으면 T+와 고음 − 사이가 0 Ω에 가까워야 합니다.",
    "moves": [
     {
      "on": "network.board",
-     "up": "-y"
+     "up": "+y"
     }
    ],
    "do": {
     "tool": "meter_probes",
     "body": "network.strip",
-    "from": "-y",
+    "from": "+y",
     "at": [
      [
       "(network.strip.xmin + network.strip.xmax) / 2",
-      "network.strip.ymin",
-      "(network.strip.zmin + network.strip.zmax) / 2"
+      "network.strip.ymax",
+      "(network.strip.zmin + network.strip.zmax) / 2 - 5.3 mm"
      ]
     ]
    }
   },
   {
    "title": "아주 작은 소리로 들어 보기",
-   "note": "진공관 앰프는 스피커가 빠진 채 켜면 고장 날 수 있는데, 집게는 쉽게 빠집니다. 집게로 이은 동안은 4 Ω을 지원하는 반도체 앰프만 씁니다.\n짧은 선을 0에 두고, 앰프를 끈 채 A+와 A−에 연결합니다.\n음량을 맨 아래에서 조금씩 올립니다.\n우퍼에서는 낮은 소리, 트위터에서는 높은 소리만 나야 합니다. 트위터에서 목소리나 저음이 크게 나면 바로 끄고 C3, L2, C4를 다시 봅니다.\n앰프를 끄고 짧은 선을 +, −로 옮긴 뒤 다시 켜서, 고음이 커지고 작아지는지 듣습니다. 반대로 들리면 S1과 S2 선이 바뀐 것입니다.\n집게나 선을 옮길 때는 늘 앰프를 끕니다. 저항은 뜨거울 수 있으니 만지지 마세요.",
+   "note": "진공관 앰프는 스피커가 빠진 채 켜면 고장 날 수 있는데, 집게는 쉽게 빠집니다. 집게로 이은 동안은 4 Ω을 지원하는 반도체 앰프만 씁니다.\n짧은 선을 0에 두고, 앰프를 끈 채 A+와 A−에 연결합니다.\n음량을 맨 아래에서 조금씩 올립니다.\n우퍼에서는 낮은 소리, 트위터에서는 높은 소리만 나야 합니다. 트위터에서 목소리나 저음이 크게 나면 바로 끄고 C3, L2, C4를 다시 봅니다.\n앰프를 끄고 짧은 선을 +, −로 옮긴 뒤 다시 켜서, 고음이 커지고 작아지는지 듣습니다. 반대로 들리면 초록 선과 보라 선이 바뀐 것입니다.\n집게나 선을 옮길 때는 늘 앰프를 끕니다. 저항은 뜨거울 수 있으니 만지지 마세요.",
    "show": [
     "network.strip",
-    "network.r1",
-    "network.r2",
-    "network.r3"
+    "network.treble_block",
+    "network.treble_lead"
    ]
   },
   {
    "title": "마이크로 재고 고음 자리 고르기",
-   "note": "부품값은 계산으로 정한 시작점이라 측정으로 확인해야 합니다. 단자 구멍의 틈은 헝겊으로 막습니다.\n여기서도 반도체 앰프를 쓰고, 선을 바꿀 때마다 앰프를 끕니다.\n짧은 선을 0에 두고 마이크를 1 m 앞, 트위터 높이에서 REW로 잽니다. 트위터 선의 +와 −를 뒤집어 한 번 더 잽니다. 뒤집었을 때 3 kHz 근처가 깊게 꺼지면 원래 방향이 맞으니 되돌립니다.\n이제 짧은 선만 옮겨 세 번 잽니다. 계산으로는 0과 견주어 고음이 이만큼 달라집니다.\n+ 밝게: +2.2 dB (R2를 건너뛰어 그대로 통과)\n0 중간: 기준 (R2만)\n− 부드럽게: −3.4 dB (R2와 R3)\n진공관 앰프에서는 고음이 반도체 앰프로 잰 것보다 1 dB쯤 더 나올 것으로 계산됩니다. 마지막 자리는 진공관 앰프로 들으며 고릅니다.",
+   "note": "부품값은 계산으로 정한 시작점이라 측정으로 확인해야 합니다. 네모 구멍은 헝겊으로 막습니다. 저음은 단자판을 단 뒤에 다시 봅니다.\n여기서도 반도체 앰프를 쓰고, 선을 바꿀 때마다 앰프를 끕니다.\n짧은 선을 0에 두고 마이크를 1 m 앞, 트위터 높이에서 REW로 잽니다. 트위터 선의 +와 −를 뒤집어 한 번 더 잽니다. 뒤집었을 때 3 kHz 근처가 깊게 꺼지면 원래 방향이 맞으니 되돌립니다.\n이제 짧은 선만 옮겨 세 번 잽니다. 계산으로는 0과 견주어 고음이 이만큼 달라집니다.\n+ 밝게: +2.2 dB (R2를 건너뛰어 그대로 통과)\n0 중간: 기준 (R2만)\n− 부드럽게: −3.4 dB (R2와 R3)\n진공관 앰프에서는 고음이 반도체 앰프로 잰 것보다 1 dB쯤 더 나올 것으로 계산됩니다. 마지막 자리는 진공관 앰프로 들으며 고릅니다.",
    "show": [
     "network.r2",
     "network.r3",
-    "treble_block"
+    "network.treble_block",
+    "network.treble_lead"
    ]
   },
   {
    "title": "집게를 떼고 납땜하기",
-   "note": "인두 끝은 350 °C쯤이라 닿으면 데고, 종이나 천에 닿으면 불이 날 수 있습니다. 꼭 받침대에 놓고, 창문을 열고, 보안경을 씁니다.\n앰프, 우퍼, 트위터, 고음 조절 선을 먼저 뺍니다.\n집게를 하나씩 떼면서 그 자리를 선 한 가닥으로 바꿔 다리에 감고 납땜합니다. 맨 구리가 스칠 곳은 열수축 튜브로 덮습니다.\n남은 다리는 니퍼로 자릅니다. 뒷면에서 {network_board.standoff - 2 mm as length (mm)} 넘게 나오면 뒤판에 닿습니다.",
+   "note": "인두 끝은 350 °C쯤이라 닿으면 데고, 종이나 천에 닿으면 불이 날 수 있습니다. 꼭 받침대에 놓고, 창문을 열고, 보안경을 씁니다.\n앰프, 우퍼, 트위터 선을 먼저 뺍니다.\n집게를 하나씩 떼면서 그 자리를 선 한 가닥으로 바꿔 다리에 감고 납땜합니다. 맨 구리가 스칠 곳은 열수축 튜브로 덮고, 긴 선은 글루건으로 판에 붙입니다.\n남은 다리는 니퍼로 4 mm쯤만 남기고 자릅니다. 더 길면 판을 꺼내고 넣을 때 받침 토막에 걸립니다. 네 귀의 구멍과 홈 둘레에는 선을 지나게 하지 않습니다.",
    "moves": [
     {
      "on": "network.board",
-     "up": "+y"
+     "up": "-z"
     }
    ],
    "solder": {
@@ -1977,48 +2399,84 @@
    }
   },
   {
-   "title": "우퍼를 빼고 선 줄이기",
-   "note": "우퍼 나사를 풀고 우퍼를 뺍니다. 시험 선을 우퍼 구멍 밖으로 30 cm쯤 남기고 자릅니다.\n잘라 낸 선으로 '앰프' 선 90 cm를 만들어, 한쪽 끝을 뒤 보강대 앞으로 지나 통 뒤의 단자 구멍으로 뺍니다.",
-   "show": [
-    "baffle"
+   "title": "단자판에 포스트와 패킹 달기",
+   "note": "바인딩 포스트를 겉에서 끼워 안쪽 너트로 조입니다. 겉에서 볼 때 왼쪽이 빨강(+), 오른쪽이 검정(−)입니다.\n시험 선에서 35 cm를 잘라 '앰프' 선을 만듭니다. 한쪽 끝에 링 단자를 물려 빨강은 빨간 포스트, 검정은 검은 포스트의 안쪽 너트에 조입니다. 링 단자끼리 닿지 않게 하고, 당겨 돌아가지 않는지 봅니다.\n패킹의 종이를 떼어 단자판 안쪽 둘레에 붙입니다. 뒤판에는 붙이지 않으니, 판을 떼면 함께 떨어져 다시 쓸 수 있습니다.",
+   "moves": [
+    {
+     "on": "terminal_plate",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "post_red",
+      "post_black"
+     ],
+     "on": "terminal_plate",
+     "from": "+y"
+    },
+    {
+     "on": "terminal_plate",
+     "up": "-y"
+    },
+    {
+     "add": "post_nuts",
+     "on": "terminal_plate",
+     "from": "-y",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "plate_gasket",
+     "on": "terminal_plate",
+     "from": "-y"
+    }
    ]
   },
   {
-   "title": "모든 선을 단자대에 물리기",
-   "note": "우퍼 구멍 앞에서 합니다. '트위터'는 T, '우퍼'는 W, '앰프'는 A 자리에 빨강을 +로 조입니다.\n고음 조절 단자대를 우퍼 구멍으로 넣어 뒤 보강대 앞으로 내리고, 단자 구멍 밖으로 빼 둡니다. 그 선의 'T+'는 트위터 빨강과 함께 꼬아 T+에, 'S1'은 S1에, 'S2'는 S2에 조입니다.\n하나씩 당겨서 빠지지 않는지 봅니다. 두 가닥이 함께 물린 T+는 특히 잘 봅니다.\n이 선들에 여유가 있어야 나중에 네트워크를 도로 꺼낼 수 있습니다.",
-   "show": [
-    "network.strip"
-   ]
-  },
-  {
-   "title": "네트워크를 우퍼 구멍으로 넣기",
-   "note": "부품이 위를 보게 눕혀 L1 쪽부터 넣습니다. 구멍 가운데보다 조금 낮게 밀어 넣고, 거의 다 들어가면 판을 2 cm쯤 낮추면서 L1 쪽을 들어 올려 안에서 세웁니다. 판과 구멍 사이가 좁으니 손가락이 끼지 않게 합니다.\n뒤판의 밑구멍에 맞추고 3.5 × 30 mm 나사 4개를 손으로 조입니다. 네 나사는 모두 우퍼 구멍 안쪽에 보입니다. 날이 긴 자석 드라이버를 쓰면 편합니다.\n남은 선은 벽에 테이프로 붙입니다. 저항, 덕트, 우퍼 자석에 닿지 않게 하세요.",
+   "title": "네트워크를 네모 구멍으로 넣기",
+   "note": "우퍼와 트위터 선은 구멍 위로 올려 테이프로 잠깐 붙여 둡니다.\n판을 눕힌 채 L1 쪽부터 뒤에서 밀어 넣습니다. 뒤쪽 받침 토막을 넘도록 5 mm쯤 들고 갑니다.\n제자리보다 15 mm쯤 덜 들어간 곳에서 받침 토막 위에 내려놓고, 앞으로 밀어 앞쪽 홈을 나사와 와셔 밑으로 넣습니다. 끝까지 들어가면 둥근 구멍이 인서트 위에 옵니다.\n나비 나사에 와셔를 끼워 뒤쪽 두 곳을 손으로 조입니다. 판을 흔들어 움직이거나 딱딱거리지 않는지 봅니다.\n꺼낼 때는 거꾸로 합니다. 선을 모두 풀고, 나비 나사를 빼고, 뒤로 15 mm 당긴 뒤 5 mm쯤 들어 꺼냅니다.",
    "moves": [
     {
      "on": "back",
      "up": "+z"
     },
     {
-     "tool": "tilt_board_in"
-    },
-    {
      "add": "network.board",
-     "on": "back",
-     "from": "-y",
+     "on": "port_shelf",
+     "from": "+y",
      "slide": [
       0,
-      "-90 mm",
-      0
+      "15 mm",
+      "6 mm"
      ]
     },
     {
-     "add": "network_screws",
+     "add": "wing_washers",
      "on": "network.board",
-     "from": "-y",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": "wing_screws",
+     "on": "network.board",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ],
      "by": "screw",
-     "with": "screwdriver"
+     "with": "hand"
     }
-   ],
+   ]
+  },
+  {
+   "title": "우퍼, 트위터, 앰프 선 물리기",
+   "note": "통을 세운 채 네모 구멍 앞에서 합니다. '우퍼'와 '트위터' 선은 구멍 밖으로 20 cm쯤 남기고 자르고, 끝에 핀 단자를 물립니다.\n위쪽 구멍에 '우퍼'는 W, '트위터'는 T, 단자판의 '앰프'는 A 자리로 빨강을 +에 맞춰 조입니다. 하나씩 당겨 봅니다.\n짧은 선이 0에 있는지 봅니다. 좌우 통은 늘 같은 자리여야 합니다.\n남는 선은 네트워크 판 위쪽에 느슨하게 접어 타이로 묶고, 벽에 닿을 곳에 폼 테이프를 감습니다. 저항에 닿거나, 판 뒤의 덕트 입구로 늘어지면 안 됩니다. 늘어지면 바람 소리가 납니다.",
    "wires": [
     {
      "color": [
@@ -2043,116 +2501,22 @@
      "to": [
       [
        "network.strip",
-       "{(0.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ],
-      [
-       "network.strip",
        "{(1.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ]
-     ],
-     "ends": [
-      "attached",
-      "attached"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "고음 조절 단자대를 제자리에 앉히기",
-   "note": "짧은 선이 0에 있는지 봅니다. 좌우 통은 늘 같은 자리여야 합니다.\n고음 조절 선이 구멍 밖으로 20 cm쯤 나올 만큼 여유를 남깁니다. 벽에 닿을 두세 곳에 폼 테이프를 감아 떨리지 않게 합니다.\n단자대를 단자 구멍으로 넣어, 뒤에서 볼 때 왼쪽 벨크로에 눌러 붙입니다. 살짝 당겨 붙어 있는지 봅니다.\n남는 선은 아래쪽 흡음재 앞에 접어 올립니다. 아래의 덕트 입구로 늘어지면 바람 소리가 납니다.",
-   "moves": [
-    {
-     "add": "treble_block",
-     "on": "treble_pad",
-     "from": "+y",
-     "slide": [
-      "{-back.treble_x}",
-      "-20 mm",
-      0
-     ]
-    }
-   ],
-   "wires": [
-    {
-     "color": [
-      "#e8e8e4",
-      "#3f8f4f",
-      "#8a5fb0"
-     ],
-     "d": "1.8 mm",
-     "from": [
-      [
-       "network.strip",
-       "{(0.5) * network.strip.pole}",
-       "-9 mm",
+       "{network.strip.depth / 2}",
        "4.5 mm"
       ],
       [
        "network.strip",
        "{(2.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ],
-      [
-       "network.strip",
-       "{(3.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ]
-     ],
-     "to": [
-      [
-       "treble_block",
-       "{(1.5) * treble_block.pole}",
-       "{treble_block.depth / 2}",
-       "4.5 mm"
-      ],
-      [
-       "treble_block",
-       "{(-1.5) * treble_block.pole}",
-       "{treble_block.depth / 2}",
-       "4.5 mm"
-      ],
-      [
-       "treble_block",
-       "{(0.5) * treble_block.pole}",
-       "{treble_block.depth / 2}",
+       "{network.strip.depth / 2}",
        "4.5 mm"
       ]
      ],
      "ends": [
       "attached",
-      "attached"
+      "screw"
      ]
-    }
-   ]
-  },
-  {
-   "title": "단자 컵 연결하고 끼우기",
-   "note": "'앰프' 선에 암 단자를 물려 빨강은 빨간 단자, 검정은 검은 단자에 끼웁니다. 컵을 뺄 때를 위해 선을 15 cm쯤 여유 있게 둡니다.\n패킹의 종이를 떼어 컵 테두리 뒤에 붙입니다. 뒤판에는 붙이지 않으니, 컵을 떼면 함께 떨어져 다시 쓸 수 있습니다.\n컵을 끼우고 M3 나사 4개를 손 드라이버로 대각선 순서로 조입니다. 패킹이 절반쯤 눌리면 멈춥니다.",
-   "moves": [
-    {
-     "add": [
-      "cup_gasket",
-      "terminal"
-     ],
-     "on": "back",
-     "from": "+y",
-     "up": "+z"
     },
-    {
-     "add": "terminal_screws",
-     "on": "terminal",
-     "from": "+y",
-     "by": "screw",
-     "with": "screwdriver"
-    }
-   ],
-   "wires": [
     {
      "color": [
       "red",
@@ -2160,79 +2524,6 @@
      ],
      "d": "2.4 mm",
      "from": [
-      [
-       "network.strip",
-       "{(-1.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ],
-      [
-       "network.strip",
-       "{(-0.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ]
-     ],
-     "to": [
-      [
-       "terminal",
-       "13 mm",
-       0,
-       "{-terminal.depth}"
-      ],
-      [
-       "terminal",
-       "-13 mm",
-       0,
-       "{-terminal.depth}"
-      ]
-     ],
-     "ends": [
-      "attached",
-      "attached"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "우퍼 끼우고 조이기",
-   "note": "홈 바닥에 폼 테이프를 두르고 '우퍼' 선에 암 단자를 물려 + 는 +, − 는 − 에 끼웁니다.\n선이 자석이나 콘에 닿지 않게 벽 쪽으로 정리하고 우퍼를 앉힙니다.\n시험할 때 쓴 구멍에 나사를 넣고, 먼저 왼쪽으로 돌려 \"딸깍\" 내려앉는 곳을 찾습니다. 거기서 오른쪽으로 돌려야 MDF의 나사산이 살아 있습니다.\n대각선 순서로 조금씩, 폼 테이프가 눌릴 만큼만 조입니다.",
-   "moves": [
-    {
-     "add": "woofer",
-     "on": "baffle",
-     "from": "-y"
-    },
-    {
-     "add": "woofer_screws",
-     "on": "woofer",
-     "from": "-y",
-     "by": "screw",
-     "with": "screwdriver"
-    }
-   ],
-   "wires": [
-    {
-     "color": [
-      "red",
-      "black"
-     ],
-     "d": "2.4 mm",
-     "from": [
-      [
-       "network.strip",
-       "{(-3.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ],
-      [
-       "network.strip",
-       "{(-2.5) * network.strip.pole}",
-       "-9 mm",
-       "4.5 mm"
-      ]
-     ],
-     "to": [
       [
        "woofer",
        "-6 mm",
@@ -2246,6 +2537,80 @@
        "-25 mm"
       ]
      ],
+     "to": [
+      [
+       "network.strip",
+       "{(-2.5) * network.strip.pole}",
+       "{network.strip.depth / 2}",
+       "4.5 mm"
+      ],
+      [
+       "network.strip",
+       "{(-1.5) * network.strip.pole}",
+       "{network.strip.depth / 2}",
+       "4.5 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "네모난 단자판 달기",
+   "note": "'앰프' 선은 판을 떼어 옆에 내려놓을 만큼 여유가 있어야 합니다. 받침 철판 위에 세워 둘 수 있으면 넉넉합니다. 접은 선이 덕트 입구 쪽으로 처지지 않게 판과 함께 밀어 넣습니다.\nM4 나사 6개를 손 드라이버로 대각선 순서로 조입니다. 패킹이 절반쯤 눌리면 멈춥니다. 전동 드라이버는 인서트를 뽑을 수 있어 쓰지 않습니다.\n둘레에 틈이 없는지 손가락으로 훑어 봅니다.",
+   "moves": [
+    {
+     "add": "terminal_plate",
+     "on": "back",
+     "from": "+y",
+     "up": "+z"
+    },
+    {
+     "add": "plate_screws",
+     "on": "terminal_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "2.4 mm",
+     "from": [
+      [
+       "network.strip",
+       "{(-0.5) * network.strip.pole}",
+       "{network.strip.depth / 2}",
+       "4.5 mm"
+      ],
+      [
+       "network.strip",
+       "{(0.5) * network.strip.pole}",
+       "{network.strip.depth / 2}",
+       "4.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "post_red",
+       0,
+       0,
+       "{-post_red.tail + 1 mm}"
+      ],
+      [
+       "post_black",
+       0,
+       0,
+       "{-post_black.tail + 1 mm}"
+      ]
+     ],
      "ends": [
       "attached",
       "attached"
@@ -2255,9 +2620,9 @@
   },
   {
    "title": "뒤 단자에서 다시 재고 듣기",
-   "note": "평평한 바닥에 놓습니다. 앰프를 연결하기 전에 뒤 단자의 +와 − 사이를 멀티미터로 다시 잽니다. 약 3~4 Ω이어야 합니다.\n시험용 반도체 앰프를 끈 채로 + 와 − 를 맞춰 연결하고, 아주 작은 소리부터 듣습니다. 진공관 앰프는 두 통이 다 된 뒤에 연결합니다.\n떨리는 소리나 바람 소리가 나면 우퍼 나사, 통 안의 선, 단자 컵 둘레를 확인합니다.\n무거우니 옮길 때는 둘이서 통을 눕혀 듭니다. 물걸레로 닦지 마세요. MDF가 물을 먹으면 부풉니다.",
+   "note": "평평한 바닥에 놓습니다. 앰프를 연결하기 전에 뒤 단자의 +와 − 사이를 멀티미터로 다시 잽니다. 약 3~4 Ω이어야 합니다.\n시험용 반도체 앰프를 끈 채로 + 와 − 를 맞춰 연결하고, 아주 작은 소리부터 듣습니다. 진공관 앰프는 두 통이 다 된 뒤에 연결합니다.\n떨리는 소리나 바람 소리가 나면 우퍼 나사, 통 안의 선, 단자판 둘레를 확인합니다.\n무거우니 옮길 때는 둘이서 통을 눕혀 듭니다. 물걸레로 닦지 마세요. MDF가 물을 먹으면 부풉니다.",
    "show": [
-    "terminal"
+    "terminal_plate"
    ]
   },
   {
@@ -2271,16 +2636,16 @@
    "title": "진공관 앰프의 4 Ω 단자에 연결하기",
    "note": "진공관 앰프를 스피커가 빠진 채 켜면 출력 트랜스와 진공관이 고장 날 수 있습니다. 한쪽만 빠져도 마찬가지이니, 두 통을 모두 연결하기 전에는 켜지 않습니다.\n앰프를 끄고 통의 + 는 앰프의 4 Ω 단자에, − 는 0 (또는 COM) 단자에 연결합니다. 8 Ω 단자에는 물리지 않습니다.\n선을 살짝 당겨 단단히 물렸는지 보고, 음량을 맨 아래에 둔 뒤 켭니다.\n선을 빼거나 바꿀 때는 먼저 앰프를 끄고 1분쯤 기다립니다. 켜 둔 채로는 만지지 않습니다.\n가장 낮은 임피던스는 고음 자리 셋 모두 약 3.2 Ω으로 계산됩니다.",
    "show": [
-    "terminal"
+    "terminal_plate"
    ]
   },
   {
    "title": "나중에 고음 바꾸기",
-   "note": "켜진 진공관 앰프에서 스피커 선이 빠지면 앰프가 고장 날 수 있습니다. 먼저 앰프를 끄고 1분쯤 기다립니다.\n컵을 당기는 데 걸리면 스피커 선을 뺍니다. M3 나사 4개를 풀고 컵을 천천히 당겨 꺼냅니다. 컵 안쪽 선은 그대로 둡니다.\n구멍 왼쪽 안의 단자대를 벨크로에서 떼어 밖으로 꺼냅니다. 선을 잡아당기지 말고 단자대를 잡습니다.\n짧은 선의 끝을 옮겨 조입니다. +는 밝게(+2.2 dB), 0은 중간, −는 부드럽게(−3.4 dB)입니다. T 쪽은 풀지 않습니다.\n단자대를 다시 붙이고 컵과 나사 4개를 조입니다. 패킹이 납작해졌으면 새로 오려 붙입니다.\n다른 통도 같은 자리로 바꿉니다. 두 통의 스피커 선이 모두 연결된 것을 확인한 뒤에만 앰프를 켭니다.",
+   "note": "진공관 앰프는 스피커가 하나라도 빠진 채 켜면 고장 날 수 있습니다. 아래 순서를 꼭 지킵니다.\n1. 앰프를 끄고 1분쯤 기다립니다.\n2. 두 통의 포스트에서 스피커 선을 뺍니다.\n3. M4 나사 6개를 풀고 단자판을 떼어 받침 철판 위에 세워 둡니다. 안쪽 선은 그대로 둡니다. 네트워크 판은 통 바닥에 그대로 있습니다.\n4. 구멍 안에서 오른쪽에 보이는 단자대(+, 0, −, T)에서 짧은 선의 끝을 옮겨 조입니다. +는 밝게(+2.2 dB), 0은 중간, −는 부드럽게(−3.4 dB)입니다. T 쪽은 풀지 않습니다. 방금까지 틀었다면 저항이 뜨거울 수 있으니 안쪽은 만지지 않습니다.\n5. 단자판을 다시 대고 나사 6개를 조입니다. 패킹이 납작해졌으면 새로 오려 붙입니다.\n6. 다른 통도 같은 자리로 바꿉니다.\n7. 두 통의 스피커 선이 모두 단단히 연결된 것을 확인한 뒤에만 앰프를 켭니다.",
    "show": [
-    "treble_block",
-    "treble_lead",
-    "terminal"
+    "terminal_plate",
+    "network.treble_block",
+    "network.treble_lead"
    ]
   }
  ],
@@ -2358,278 +2723,6 @@
      ],
      "d": "9 mm",
      "color": "#25282b"
-    }
-   ]
-  },
-  "tilt_board_in": {
-   "does": "nothing",
-   "pieces": [
-    {
-     "plate": [
-      [
-       "-105 mm",
-       0
-      ],
-      [
-       0,
-       0
-      ],
-      [
-       "-0.0 mm",
-       "77.5 mm"
-      ],
-      [
-       "-18.8 mm",
-       "80.0 mm"
-      ],
-      [
-       "-36.3 mm",
-       "87.2 mm"
-      ],
-      [
-       "-51.3 mm",
-       "98.7 mm"
-      ],
-      [
-       "-62.8 mm",
-       "113.8 mm"
-      ],
-      [
-       "-70.0 mm",
-       "131.2 mm"
-      ],
-      [
-       "-72.5 mm",
-       "150.0 mm"
-      ],
-      [
-       "-70.0 mm",
-       "168.8 mm"
-      ],
-      [
-       "-62.8 mm",
-       "186.2 mm"
-      ],
-      [
-       "-51.3 mm",
-       "201.3 mm"
-      ],
-      [
-       "-36.3 mm",
-       "212.8 mm"
-      ],
-      [
-       "-18.8 mm",
-       "220.0 mm"
-      ],
-      [
-       "-0.0 mm",
-       "222.5 mm"
-      ],
-      [
-       0,
-       "300 mm"
-      ],
-      [
-       "-105 mm",
-       "300 mm"
-      ]
-     ],
-     "thick": "18 mm",
-     "at": [
-      0,
-      "-120 mm",
-      0
-     ],
-     "color": "#2f4a40"
-    },
-    {
-     "box": [
-      "174 mm",
-      "18 mm",
-      "300 mm"
-     ],
-     "at": [
-      0,
-      "120 mm",
-      "150 mm"
-     ],
-     "color": "#cf9f63"
-    },
-    {
-     "at": [
-      0,
-      "-260 mm + 250 mm * ease(t, 0.05, 0.45) + 6 mm * ease(t, 0.45, 0.55) + 22 mm * ease(t, 0.55, 0.65) + 24 mm * ease(t, 0.65, 0.74) + 24 mm * ease(t, 0.74, 0.82) + 26 mm * ease(t, 0.82, 0.92)",
-      "150 mm + (-8 mm) - 12 mm * ease(t, 0.45, 0.55) - 4 mm * ease(t, 0.55, 0.65) + 8 mm * ease(t, 0.74, 0.82) + 16 mm * ease(t, 0.82, 0.92)"
-     ],
-     "turn": [
-      "-92 deg + 26 deg * ease(t, 0.45, 0.55) + 18 deg * ease(t, 0.55, 0.65) + 16 deg * ease(t, 0.65, 0.74) + 16 deg * ease(t, 0.74, 0.82) + 16 deg * ease(t, 0.82, 0.92)",
-      0,
-      0
-     ],
-     "pieces": [
-      {
-       "box": [
-        "120 mm",
-        "6 mm",
-        "200 mm"
-       ],
-       "at": [
-        0,
-        0,
-        0
-       ],
-       "color": "#dcbc8a"
-      },
-      {
-       "rod": [
-        [
-         "-25 mm",
-         "-3 mm",
-         "66 mm"
-        ],
-        [
-         "-25 mm",
-         "-33 mm",
-         "66 mm"
-        ]
-       ],
-       "d": "60 mm",
-       "color": "#b56a35"
-      },
-      {
-       "rod": [
-        [
-         "29.0 mm",
-         "-23.0 mm",
-         "-72 mm"
-        ],
-        [
-         "51.0 mm",
-         "-23.0 mm",
-         "-72 mm"
-        ]
-       ],
-       "d": "40 mm",
-       "color": "#b56a35"
-      },
-      {
-       "rod": [
-        [
-         "-43.0 mm",
-         "-14.0 mm",
-         "-25.5 mm"
-        ],
-        [
-         "-43.0 mm",
-         "-14.0 mm",
-         "19.5 mm"
-        ]
-       ],
-       "d": "22 mm",
-       "color": "#d9b13b"
-      },
-      {
-       "rod": [
-        [
-         "-14.0 mm",
-         "-16.0 mm",
-         "-27.0 mm"
-        ],
-        [
-         "-14.0 mm",
-         "-16.0 mm",
-         "21.0 mm"
-        ]
-       ],
-       "d": "26 mm",
-       "color": "#d9b13b"
-      },
-      {
-       "rod": [
-        [
-         "18.0 mm",
-         "-17.0 mm",
-         "-28.0 mm"
-        ],
-        [
-         "18.0 mm",
-         "-17.0 mm",
-         "22.0 mm"
-        ]
-       ],
-       "d": "28 mm",
-       "color": "#d9b13b"
-      },
-      {
-       "rod": [
-        [
-         "45.5 mm",
-         "-11.5 mm",
-         "-21.0 mm"
-        ],
-        [
-         "45.5 mm",
-         "-11.5 mm",
-         "15.0 mm"
-        ]
-       ],
-       "d": "17 mm",
-       "color": "#d9b13b"
-      },
-      {
-       "box": [
-        "10 mm",
-        "10 mm",
-        "48 mm"
-       ],
-       "at": [
-        "17 mm",
-        "-16 mm",
-        "64 mm"
-       ],
-       "color": "#eceae2"
-      },
-      {
-       "box": [
-        "10 mm",
-        "10 mm",
-        "48 mm"
-       ],
-       "at": [
-        "32 mm",
-        "-16 mm",
-        "64 mm"
-       ],
-       "color": "#eceae2"
-      },
-      {
-       "box": [
-        "10 mm",
-        "10 mm",
-        "48 mm"
-       ],
-       "at": [
-        "47 mm",
-        "-16 mm",
-        "64 mm"
-       ],
-       "color": "#eceae2"
-      },
-      {
-       "box": [
-        "77 mm",
-        "14 mm",
-        "18 mm"
-       ],
-       "at": [
-        "-18.5 mm",
-        "-10 mm",
-        "-84 mm"
-       ],
-       "color": "#f2f0ea"
-      }
-     ]
     }
    ]
   }

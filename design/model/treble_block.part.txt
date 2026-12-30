@@ -1,10 +1,10 @@
 partdown 3
 part "고음 조절 단자대 (4극)" {
-  // rough: 네트워크 단자대를 자르고 남은 네 극이다. 폭과 간격은 제품마다 다르다.
+  // rough: 12극 단자대에서 잘라 낸 네 극이다. 폭과 간격은 제품마다 다르다.
   material "Nylon" (density: 1300 kg/m3)
   color "#f2f0ea"
   bought
-  designation "4극 단자대: 네트워크의 12극에서 남은 것 (따로 사지 않음)"
+  designation "4극 단자대: 네트워크의 12극에서 자른 것 (따로 사지 않음)"
 
   param pole = 9.8 mm in 8..12 mm "극 간격 (실측)"
   param depth = 18 mm in 14..22 mm "폭 (실측)"
@@ -15,22 +15,27 @@ part "고음 조절 단자대 (4극)" {
   let e = 1.5 * pole
 
   sketch plan on xy { outline = rect(4 * pole - 2 mm, depth) }
-  // 네 극을 잇는 바닥. 벨크로가 여기 붙는다.
+  // 네 극을 잇는 바닥.
   base = extrude(plan, 7 mm)
   sketch pole_plan on xy { poles = repeat(rect(pole - 3 mm, depth, corner: 1 mm), at: [[a, 0], [b, 0], [c, 0], [e, 0]]) }
-  // 위에서부터 +(S1), 0(빈 자리), -(S2), T(T+).
+  // 왼쪽부터 +(R2 앞), 0(빈 자리), -(R3), T(트위터 +).
   poles = extrude(pole_plan, 14 mm)
-  // 선이 양옆으로 들어가는 구멍.
+  // 선이 위아래로 들어가는 구멍.
   wire_ways = hole(base.back, at: [[a, 4.5 mm], [b, 4.5 mm], [c, 4.5 mm], [e, 4.5 mm]], d: 3.6 mm)
   // 선을 누르는 나사 자리. 극마다 두 개다.
   screws_a = hole(poles.top, at: [[a, depth / 3.4], [b, depth / 3.4], [c, depth / 3.4], [e, depth / 3.4]], d: 4 mm, depth: 4 mm)
   screws_b = hole(poles.top, at: [[a, -depth / 3.4], [b, -depth / 3.4], [c, -depth / 3.4], [e, -depth / 3.4]], d: 4 mm, depth: 4 mm)
-  sketch label_plan on poles.top { names = text("+", height: 4 mm, at: [a, -2 mm], align: center) + text("0", height: 4 mm, at: [b, -2 mm], align: center) + text("-", height: 4 mm, at: [c, -2 mm], align: center) + text("T", height: 4 mm, at: [e, -2 mm], align: center) }
+  // 극 사이에 있는 고정 나사 구멍.
+  sketch well_plan on poles.top { wells = repeat(circle(d: 5.4 mm), at: [[-pole, 0], [pole, 0]]) }
+  mount_wells = cut(well_plan, depth: 7 mm)
+  mounts = hole(base.top, at: [[-pole, 0], [pole, 0]], d: 2.9 mm)
+  sketch label_plan on poles.top { names = text("+", height: 3.6 mm, at: [a - 0.5 mm, -1.8 mm], align: center) + text("0", height: 3.6 mm, at: [b + 0.5 mm, -1.8 mm], align: center) + text("-", height: 3.6 mm, at: [c - 0.5 mm, -1.8 mm], align: center) + text("T", height: 3.6 mm, at: [e + 0.5 mm, -1.8 mm], align: center) }
   // rough: 유성펜으로 적는 표시다. 보이게 하려고 0.2 mm 깊이로 그렸다.
   labels = cut(label_plan, depth: 0.2 mm)
   color labels.floor "#1f2326"
   color screws_a.floor "#b9bdc2"
   color screws_b.floor "#b9bdc2"
 
+  frame screw_seats = axis(mounts, at: base.top)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

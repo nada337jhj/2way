@@ -5,110 +5,118 @@ part "네트워크 판" {
   made by saw then drill then engrave
   or made by laser
 
-  // why: 폭과 길이가 이보다 크면 부품을 단 채로 145 mm 우퍼 구멍을 지나 통 안에서 세울 수 없다. 눕혀 넣고 안에서 세우는 길을 따로 계산해 8 mm 여유를 확인했다. 조립 순서 탭은 곧은 움직임만 검사하므로, 거기서는 네트워크를 flexible로 두었다.
-  param width = 120 mm in 110..122 mm "판 폭"
-  param length = 200 mm in 190..204 mm "판 길이"
+  // why: 폭이 이보다 크면 146 mm 뒤쪽 구멍으로 눕힌 채 꺼낼 수 없고, 길이가 더 길면 덕트 판 뒤의 공기 길을 덮는다.
+  param width = 140 mm in 136..141 mm "판 폭"
+  param length = 170 mm in 166..171 mm "판 길이"
   param t = 6 mm in 5..9 mm "판 두께"
-  param standoff = 10 mm in 8..15 mm "뒤판에서 띄우는 높이"
-  // why: 나사 네 개가 모두 우퍼 구멍 안쪽에 보여야 통을 붙인 뒤에도 풀 수 있다.
-  param screw_x = 53 mm in 40..54 mm "고정 나사 좌우 거리"
-  param screw_y = 33 mm in 20..36 mm "고정 나사 위아래 거리"
+  // why: 받침 토막 높이다. 판 밑에 배선과 납땜이 있고, 나사가 토막 안에서 끝나 덕트 판을 뚫지 않는다.
+  param standoff = 18 mm in 15..21 mm "덕트 판에서 띄우는 높이"
 
   // rough: 아래 부품 크기는 흔한 제품을 어림한 값이다. 산 부품을 재서 고치면 구멍이 따라 움직인다.
-  param l1_d = 60 mm in 45..64 mm "L1 지름 (실측)"
+  param l1_d = 60 mm in 45..62 mm "L1 지름 (실측)"
   param l1_bore = 25 mm in 15..35 mm "L1 안지름 (실측)"
   param l2_h = 22 mm in 15..30 mm "L2 두께 (실측)"
-  param l2_d = 40 mm in 35..50 mm "L2 지름 (실측)"
-  param c1_d = 22 mm in 14..30 mm "C1 지름 (실측)"
+  param l2_d = 40 mm in 35..44 mm "L2 지름 (실측)"
+  param c1_d = 22 mm in 14..24 mm "C1 지름 (실측)"
   param c1_l = 45 mm in 25..52 mm "C1 길이 (실측)"
   param c2_d = 26 mm in 14..28 mm "C2 지름 (실측)"
   param c2_l = 48 mm in 25..52 mm "C2 길이 (실측)"
   param c3_d = 17 mm in 10..24 mm "C3 지름 (실측)"
-  param c3_l = 36 mm in 20..52 mm "C3 길이 (실측)"
-  param c4_d = 28 mm in 14..32 mm "C4 지름 (실측)"
+  param c3_l = 36 mm in 20..40 mm "C3 길이 (실측)"
+  param c4_d = 28 mm in 14..30 mm "C4 지름 (실측)"
   param c4_l = 50 mm in 25..52 mm "C4 길이 (실측)"
   param r_l = 48 mm in 40..50 mm "저항 길이 (실측)"
 
-  // 콘덴서 네 개를 왼쪽부터 C1, C2, C4, C3 순서로 5 mm 간격으로 세운다.
-  let gap = 5 mm
-  let row = (c1_d + c2_d + c4_d + c3_d + 3 * gap) / 2
-  let c1_x = -row + c1_d / 2
-  let c2_x = -row + c1_d + gap + c2_d / 2
-  let c4_x = -row + c1_d + c2_d + 2 * gap + c4_d / 2
-  let c3_x = row - c3_d / 2
-  let caps_y = -3 mm
+  // 뒤쪽 구멍을 바라보는 단자대는 뒤 끝(+y)에, 콘덴서는 그 앞에, 코일 L1과 저항은 가장 안쪽에 둔다.
+  let gap = 4 mm
+  let c2_x = -64 mm + c2_d / 2
+  let c4_x = -64 mm + c2_d + gap + c4_d / 2
+  let c1_x = -64 mm + c2_d + c4_d + 2 * gap + c1_d / 2
+  let caps_y = 17 mm
+  let c3_x = 44 mm
+  let c3_y = -9 mm
   // 콘덴서 다리는 몸통 끝에서 4 mm, 저항 다리는 3 mm 떨어져 꺾인다.
   let c_out = 4 mm
   let r_out = 3 mm
-  let l1_x = -25 mm
-  let l1_y = 66 mm
-  let l2_x = 40 mm
-  let l2_y = -72 mm
-  let r_y = 64 mm
-  let r1_x = 17 mm
-  let r2_x = 32 mm
-  let r3_x = 47 mm
-  let strip_x = -18.5 mm
-  let strip_y = -84 mm
+  // why: L1은 눕히고 L2는 세워 축을 직각으로 두고, 대각선으로 멀리 떼어 서로 섞이지 않게 한다.
+  let l1_x = -38 mm
+  let l1_y = -46 mm
+  let l2_x = 47 mm
+  let l2_y = 30 mm
+  let r_x = 32 mm
+  let r1_y = -34 mm
+  let r2_y = -49 mm
+  let r3_y = -64 mm
   let pole = 9.8 mm
+  let rail_y = 68 mm
+  let six_x = 20.6 mm
+  let four_x = -30.4 mm
+  let wire_y = rail_y + 4.5 mm
+  // 네 귀의 고정 자리. 뒤쪽 둘은 나비 나사, 앞쪽 둘은 미리 박아 둔 나사 밑으로 밀어 넣는 홈이다.
+  let fix_x = 61 mm
+  let wing_y = 74 mm
+  let slot_y = -79 mm
   // 타이는 몸통에서 0.65 mm 떨어진 곳을 지난다.
   let tie = 0.65 mm
   let l1_lead = l1_d / 2 + 0.4 mm
   let l1_in = l1_bore / 2 - tie
   let l1_out = l1_d / 2 + tie
+  let l1_mid = (l1_in + l1_out) / 2
   let tie_l2 = 6 mm
 
   sketch plan on xy { outline = rect(width, length) }
   // 부품을 모두 얹는 얇은 합판. 윗면이 부품 면이고, 배선은 뒷면에서 한다.
   panel = extrude(plan, t, down: true)
-  // 뒤판에 고정하는 나사 구멍 네 개.
-  screw_holes = hole(panel.top, at: [[-screw_x, screw_y], [screw_x, screw_y], [-screw_x, -screw_y], [screw_x, -screw_y]], d: 4 mm)
+  // 뒤쪽 나비 나사가 지나는 구멍 두 개.
+  wing_holes = hole(panel.top, at: [[-fix_x, wing_y], [fix_x, wing_y]], d: 4.5 mm)
+  // 앞쪽 나사 밑으로 밀어 넣는 홈 두 개.
+  slot_holes = hole(panel.top, at: [[-fix_x, slot_y], [fix_x, slot_y]], d: 4.5 mm)
+  sketch slot_plan on panel.top { mouths = rect(4.5 mm, 8 mm, center: [-fix_x, slot_y - 4 mm]) + rect(4.5 mm, 8 mm, center: [fix_x, slot_y - 4 mm]) }
+  slots = cut(slot_plan, depth: t)
+  // 단자대 세움 토막을 밑에서 조이는 나사 구멍.
+  rail_holes = hole(panel.top, at: [[-35 mm, rail_y - 9 mm], [35 mm, rail_y - 9 mm]], d: 3.5 mm)
   // 부품 다리가 뒷면으로 나가는 구멍.
-  coil_leads = hole(panel.top, at: [[l1_x + l1_lead * cos(262 deg), l1_y + l1_lead * sin(262 deg)], [l1_x + l1_lead * cos(290 deg), l1_y + l1_lead * sin(290 deg)], [l2_x - l2_h / 2 - 0.4 mm, l2_y + l2_d / 3], [l2_x - l2_h / 2 - 0.4 mm, l2_y - l2_d / 3]], d: 2.5 mm)
-  cap_leads = hole(panel.top, at: [[c1_x, caps_y + c1_l / 2 + c_out], [c1_x, caps_y - c1_l / 2 - c_out], [c2_x, caps_y + c2_l / 2 + c_out], [c2_x, caps_y - c2_l / 2 - c_out], [c3_x, caps_y + c3_l / 2 + c_out], [c3_x, caps_y - c3_l / 2 - c_out], [c4_x, caps_y + c4_l / 2 + c_out], [c4_x, caps_y - c4_l / 2 - c_out]], d: 2.5 mm)
-  resistor_leads = hole(panel.top, at: [[r1_x, r_y + r_l / 2 + r_out], [r1_x, r_y - r_l / 2 - r_out], [r2_x, r_y + r_l / 2 + r_out], [r2_x, r_y - r_l / 2 - r_out], [r3_x, r_y + r_l / 2 + r_out], [r3_x, r_y - r_l / 2 - r_out]], d: 2.5 mm)
-  // 단자대에서 뒷면으로 가는 선 구멍 여덟 개. 오른쪽 끝 두 개가 고음 조절 단자대로 간다.
-  strip_leads = hole(panel.top, at: [[strip_x - 3.5 * pole, strip_y + 15 mm], [strip_x - 2.5 * pole, strip_y + 15 mm], [strip_x - 1.5 * pole, strip_y + 15 mm], [strip_x - 0.5 * pole, strip_y + 15 mm], [strip_x + 0.5 * pole, strip_y + 15 mm], [strip_x + 1.5 * pole, strip_y + 15 mm], [strip_x + 2.5 * pole, strip_y + 15 mm], [strip_x + 3.5 * pole, strip_y + 15 mm]], d: 3.5 mm)
+  coil_leads = hole(panel.top, at: [[l1_x + l1_lead * cos(262 deg), l1_y + l1_lead * sin(262 deg)], [l1_x + l1_lead * cos(290 deg), l1_y + l1_lead * sin(290 deg)], [l2_x - l2_d / 3, l2_y - l2_h / 2 - 0.4 mm], [l2_x + l2_d / 3, l2_y - l2_h / 2 - 0.4 mm]], d: 2.5 mm)
+  cap_leads = hole(panel.top, at: [[c1_x, caps_y + c1_l / 2 + c_out], [c1_x, caps_y - c1_l / 2 - c_out], [c2_x, caps_y + c2_l / 2 + c_out], [c2_x, caps_y - c2_l / 2 - c_out], [c3_x + c3_l / 2 + c_out, c3_y], [c3_x - c3_l / 2 - c_out, c3_y], [c4_x, caps_y + c4_l / 2 + c_out], [c4_x, caps_y - c4_l / 2 - c_out]], d: 2.5 mm)
+  resistor_leads = hole(panel.top, at: [[r_x + r_l / 2 + r_out, r1_y], [r_x - r_l / 2 - r_out, r1_y], [r_x + r_l / 2 + r_out, r2_y], [r_x - r_l / 2 - r_out, r2_y], [r_x + r_l / 2 + r_out, r3_y], [r_x - r_l / 2 - r_out, r3_y]], d: 2.5 mm)
+  // 뒷면 배선이 단자대로 올라오는 구멍 아홉 개. 빈 자리 0에는 구멍이 없다.
+  strip_leads = hole(panel.top, at: [[six_x + 2.5 * pole, wire_y], [six_x + 1.5 * pole, wire_y], [six_x + 0.5 * pole, wire_y], [six_x - 0.5 * pole, wire_y], [six_x - 1.5 * pole, wire_y], [six_x - 2.5 * pole, wire_y], [four_x + 1.5 * pole, wire_y], [four_x - 0.5 * pole, wire_y], [four_x - 1.5 * pole, wire_y]], d: 3.5 mm)
   // 케이블 타이가 지나는 구멍. 부품마다 양옆에 하나씩이다.
-  cap_ties = hole(panel.top, at: [[c1_x - c1_d / 2 - tie, caps_y + 7 mm], [c1_x + c1_d / 2 + tie, caps_y + 7 mm], [c2_x - c2_d / 2 - tie, caps_y - 7 mm], [c2_x + c2_d / 2 + tie, caps_y - 7 mm], [c4_x - c4_d / 2 - tie, caps_y + 7 mm], [c4_x + c4_d / 2 + tie, caps_y + 7 mm], [c3_x - c3_d / 2 - tie, caps_y - 7 mm], [c3_x + c3_d / 2 + tie, caps_y - 7 mm]], d: 3.5 mm)
-  coil_ties = hole(panel.top, at: [[l1_x + l1_in, l1_y], [l1_x + l1_out, l1_y], [l1_x - l1_in / 2, l1_y + l1_in * sin(60 deg)], [l1_x - l1_out / 2, l1_y + l1_out * sin(60 deg)], [l1_x - l1_in / 2, l1_y - l1_in * sin(60 deg)], [l1_x - l1_out / 2, l1_y - l1_out * sin(60 deg)], [l2_x - l2_h / 2 - tie, l2_y + tie_l2], [l2_x + l2_h / 2 + tie, l2_y + tie_l2], [l2_x - l2_h / 2 - tie, l2_y - tie_l2], [l2_x + l2_h / 2 + tie, l2_y - tie_l2]], d: 3.5 mm)
-  strip_ties = hole(panel.top, at: [[strip_x - 3 * pole, strip_y + 9 mm + tie], [strip_x - 3 * pole, strip_y - 9 mm - tie], [strip_x + 3 * pole, strip_y + 9 mm + tie], [strip_x + 3 * pole, strip_y - 9 mm - tie]], d: 3.5 mm)
+  cap_ties = hole(panel.top, at: [[c1_x - c1_d / 2 - tie, caps_y + 7 mm], [c1_x + c1_d / 2 + tie, caps_y + 7 mm], [c2_x - c2_d / 2 - tie, caps_y + 7 mm], [c2_x + c2_d / 2 + tie, caps_y + 7 mm], [c4_x - c4_d / 2 - tie, caps_y - 7 mm], [c4_x + c4_d / 2 + tie, caps_y - 7 mm], [c3_x - 7 mm, c3_y - c3_d / 2 - tie], [c3_x - 7 mm, c3_y + c3_d / 2 + tie]], d: 3.5 mm)
+  coil_ties = hole(panel.top, at: [[l1_x + l1_in * cos(10 deg), l1_y + l1_in * sin(10 deg)], [l1_x + l1_out * cos(10 deg), l1_y + l1_out * sin(10 deg)], [l1_x + l1_in * cos(130 deg), l1_y + l1_in * sin(130 deg)], [l1_x + l1_out * cos(130 deg), l1_y + l1_out * sin(130 deg)], [l1_x + l1_in * cos(250 deg), l1_y + l1_in * sin(250 deg)], [l1_x + l1_out * cos(250 deg), l1_y + l1_out * sin(250 deg)], [l2_x + tie_l2, l2_y - l2_h / 2 - tie], [l2_x + tie_l2, l2_y + l2_h / 2 + tie], [l2_x - tie_l2, l2_y - l2_h / 2 - tie], [l2_x - tie_l2, l2_y + l2_h / 2 + tie]], d: 3.5 mm)
 
   sketch label_plan on panel.top {
-    names = text("L1", height: 6 mm, at: [-53 mm, 88 mm], align: center) + text("L2", height: 6 mm, at: [l2_x, -48.5 mm], align: center)
-    caps = text("C1", height: 5 mm, at: [c1_x, -43 mm], align: center) + text("C2", height: 5 mm, at: [c2_x, -43 mm], align: center) + text("C4", height: 5 mm, at: [c4_x, -43 mm], align: center) + text("C3", height: 5 mm, at: [c3_x - 4 mm, -36 mm], align: center)
-    resistors = text("R1", height: 4.5 mm, at: [r1_x, 93.5 mm], align: center) + text("R2", height: 4.5 mm, at: [r2_x, 93.5 mm], align: center) + text("R3", height: 4.5 mm, at: [r3_x, 93.5 mm], align: center)
-    woofer = text("W+", height: 4.3 mm, at: [strip_x - 3.5 * pole, strip_y + 19 mm], align: center) + text("W-", height: 4.3 mm, at: [strip_x - 2.5 * pole, strip_y + 19 mm], align: center)
-    amp = text("A+", height: 4.3 mm, at: [strip_x - 1.5 * pole, strip_y + 19 mm], align: center) + text("A-", height: 4.3 mm, at: [strip_x - 0.5 * pole, strip_y + 19 mm], align: center)
-    tweeter = text("T+", height: 4.3 mm, at: [strip_x + 0.5 * pole, strip_y + 19 mm], align: center) + text("T-", height: 4.3 mm, at: [strip_x + 1.5 * pole, strip_y + 19 mm], align: center)
-    switch = text("S1", height: 4.3 mm, at: [strip_x + 2.5 * pole, strip_y + 19 mm], align: center) + text("S2", height: 4.3 mm, at: [strip_x + 3.5 * pole, strip_y + 19 mm], align: center)
+    names = text("L1", height: 5 mm, at: [-62.5 mm, -22 mm], align: center) + text("L2", height: 5 mm, at: [62 mm, 43.5 mm], align: center)
+    caps = text("C1", height: 4 mm, at: [c1_x + 7.5 mm, caps_y + c1_l / 2 + 1.5 mm], align: center) + text("C2", height: 4 mm, at: [c2_x + 7.5 mm, caps_y + c2_l / 2 + 1.5 mm], align: center) + text("C4", height: 4 mm, at: [c4_x + 7.5 mm, caps_y + c4_l / 2 + 1.5 mm], align: center) + text("C3", height: 4 mm, at: [c3_x + 14 mm, c3_y + c3_d / 2 + 2 mm], align: center)
+    resistors = text("R1", height: 4 mm, at: [0, r1_y - 2 mm], align: center) + text("R2", height: 4 mm, at: [0, r2_y - 2 mm], align: center) + text("R3", height: 4 mm, at: [0, r3_y - 2 mm], align: center)
   }
   // rough: 유성펜으로 적는 이름이다. 보이게 하려고 0.2 mm 깊이로 그렸다.
   labels = cut(label_plan, depth: 0.2 mm)
   color labels.floor "#1f2326"
 
   frame mount = place(origin: [0, 0, -t - standoff], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_seats = axis(screw_holes, at: panel.top)
-  frame spacer_seats = axis(screw_holes, at: panel.bottom)
+  frame wing_seats = axis(wing_holes, at: panel.top)
+  frame slot_seats = axis(slot_holes, at: panel.top)
+  frame rear_blocks = axis(wing_holes, at: panel.bottom)
+  frame front_blocks = axis(slot_holes, at: panel.bottom)
+  frame rail_screws = axis(rail_holes, at: panel.bottom)
+  frame rail_seat = place(origin: [0, rail_y, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame l1_seat = place(origin: [l1_x, l1_y, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame l2_seat = place(origin: [l2_x, l2_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame l2_seat = place(origin: [l2_x, l2_y, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame c1_seat = place(origin: [c1_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame c2_seat = place(origin: [c2_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame c3_seat = place(origin: [c3_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c3_seat = place(origin: [c3_x, c3_y, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame c4_seat = place(origin: [c4_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame r1_seat = place(origin: [r1_x, r_y, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame r2_seat = place(origin: [r2_x, r_y, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame r3_seat = place(origin: [r3_x, r_y, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame strip_seat = place(origin: [strip_x, strip_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame r1_seat = place(origin: [r_x, r1_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame r2_seat = place(origin: [r_x, r2_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame r3_seat = place(origin: [r_x, r3_y, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame c1_tie = place(origin: [c1_x, caps_y + 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame c2_tie = place(origin: [c2_x, caps_y - 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame c3_tie = place(origin: [c3_x, caps_y - 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame c4_tie = place(origin: [c4_x, caps_y + 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame l1_tie_a = place(origin: [l1_x + (l1_in + l1_out) / 2, l1_y, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame l1_tie_b = place(origin: [l1_x - (l1_in + l1_out) / 4, l1_y + (l1_in + l1_out) / 2 * sin(60 deg), 0], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
-  frame l1_tie_c = place(origin: [l1_x - (l1_in + l1_out) / 4, l1_y - (l1_in + l1_out) / 2 * sin(60 deg), 0], z: [0, 0, 1], x: [cos(240 deg), sin(240 deg), 0])
-  frame l2_tie_a = place(origin: [l2_x, l2_y + tie_l2, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame l2_tie_b = place(origin: [l2_x, l2_y - tie_l2, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame strip_tie_a = place(origin: [strip_x - 3 * pole, strip_y, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame strip_tie_b = place(origin: [strip_x + 3 * pole, strip_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c2_tie = place(origin: [c2_x, caps_y + 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c4_tie = place(origin: [c4_x, caps_y - 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c3_tie = place(origin: [c3_x - 7 mm, c3_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame l1_tie_a = place(origin: [l1_x + l1_mid * cos(10 deg), l1_y + l1_mid * sin(10 deg), 0], z: [0, 0, 1], x: [cos(10 deg), sin(10 deg), 0])
+  frame l1_tie_b = place(origin: [l1_x + l1_mid * cos(130 deg), l1_y + l1_mid * sin(130 deg), 0], z: [0, 0, 1], x: [cos(130 deg), sin(130 deg), 0])
+  frame l1_tie_c = place(origin: [l1_x + l1_mid * cos(250 deg), l1_y + l1_mid * sin(250 deg), 0], z: [0, 0, 1], x: [cos(250 deg), sin(250 deg), 0])
+  frame l2_tie_a = place(origin: [l2_x + tie_l2, l2_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame l2_tie_b = place(origin: [l2_x - tie_l2, l2_y, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

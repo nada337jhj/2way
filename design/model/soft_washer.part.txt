@@ -1,0 +1,16 @@
+partdown 3
+part "고무 스펀지 와셔" {
+  // why: 나사 머리와 네트워크 판 사이에서 눌려, 큰 소리에도 판이 떨지 않게 한다.
+  material "EPDM sponge" (density: 150 kg/m3)
+  color "#3a3d42"
+  made by cut
+
+  param d = 10 mm in 9..12 mm "바깥지름"
+  param t = 1 mm in 0.5..2 mm "눌린 두께"
+
+  sketch plan on xy { outline = circle(d: d) - circle(d: 4.2 mm) }
+  ring = extrude(plan, t)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "바인딩 포스트 너트" {
+  material "Brass"
+  color "#c9a24a"
+  bought
+  designation "바인딩 포스트에 딸린 너트와 와셔 (따로 사지 않음)"
+
+  param stud_d = 6 mm in 4..8 mm "나사 기둥 지름 (실측)"
+  param t = 5 mm in 3..7 mm "너트와 와셔 두께 (실측)"
+
+  sketch plan on xy { nut = circle(d: 10 mm) - circle(d: stud_d) }
+  // 단자판 안쪽에서 포스트를 조인다. 링 단자를 이 밑에 물린다.
+  nut = extrude(plan, t, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

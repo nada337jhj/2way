@@ -17,7 +17,7 @@ part "덕트 판" {
   panel = extrude(plan, t)
 
   // 앞판의 사선과 이어져 덕트 입구를 나팔처럼 벌린다.
-  lip_cut = chamfer(edges(panel.bottom, panel.back), lip)
+  lip_cut = chamfer(edges(panel.bottom, panel.front), lip)
   // 덕트 안쪽 면은 앞판과 같은 색으로 칠한다.
   color panel.bottom "#22342d"
   color lip_cut "#22342d"

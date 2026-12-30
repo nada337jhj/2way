@@ -7,30 +7,26 @@ part "뒤판" {
   or made by saw then router then coat, material "Birch plywood" (density: 680 kg/m3)
 
   param height = 980 mm in 700..1200 mm "통 높이"
-  param width = 174 mm in 150..260 mm "안쪽 폭"
+  param width = 174 mm in 172..260 mm "안쪽 폭"
   param t = 18 mm in 15..21 mm "판재 두께"
-  // rough: 단자 컵의 타공 지름은 제품마다 다르다. 산 제품을 재고 맞춘다.
-  param terminal_cut = 60 mm in 50..80 mm "단자 타공 지름 (실측)"
-  param terminal_z = 148 mm in 100..300 mm "단자 높이"
-  param crossover_z = 790 mm in 400..1000 mm "네트워크 높이"
-  param network_x = 53 mm in 40..54 mm "네트워크 나사 좌우 거리"
-  param network_y = 33 mm in 20..36 mm "네트워크 나사 위아래 거리"
-  // 단자 구멍 옆 안쪽. 컵과 닿지 않으면서, 구멍으로 넣은 손가락이 닿는 거리다.
-  param treble_x = 52 mm in 50..60 mm "고음 조절 단자대 좌우 위치"
+  // why: 폭 140 mm 네트워크 판이 눕힌 채로 빠져나오고, 손이 들어가 고음 선을 옮길 수 있는 크기다.
+  param open_w = 146 mm in 146..148 mm "단자 구멍 폭"
+  param open_h = 95 mm in 88..110 mm "단자 구멍 높이"
+  param open_z = 70 mm in 62..90 mm "단자 구멍 아래 끝 높이"
+  // why: 양옆에는 옆판과의 이음매가 있어 나사를 두지 않는다. 구멍에서 이만큼 떨어져야 MDF가 터지지 않는다.
+  param insert_edge = 12 mm in 11..14 mm "구멍 끝에서 나사까지"
+  param insert_x = 68 mm in 60..70 mm "바깥 나사 좌우 거리"
 
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
   // 두 옆판 사이에 끼워 붙이는 뒤판.
   panel = extrude(plan, t)
-  // 스피커 단자 컵이 들어가는 구멍.
-  terminal_hole = hole(panel.back, at: [0, terminal_z], d: terminal_cut)
-  // 단자 컵 나사가 물리는 황동 인서트를 에폭시로 붙이는 구멍.
-  insert_holes = hole(panel.back, at: ring(center: [0, terminal_z], d: 70 mm, count: 4, start: 45 deg), d: 5.5 mm, depth: 13 mm)
-  // 네트워크 판을 안쪽 면에 고정하는 나사 네 개의 밑구멍.
-  crossover_pilots = hole(panel.front, at: [[-network_x, crossover_z + network_y], [network_x, crossover_z + network_y], [-network_x, crossover_z - network_y], [network_x, crossover_z - network_y]], d: 2.5 mm, depth: 14.5 mm)
+  sketch opening_plan on panel.back { window = rect(open_w, open_h, center: [0, open_z + open_h / 2], corner: 3 mm) }
+  // 네모난 단자판이 덮는 구멍. 여기로 네트워크 판에 손이 닿는다.
+  opening = cut(opening_plan, depth: t)
+  // 단자판 나사가 물리는 황동 인서트를 에폭시로 붙이는 구멍.
+  insert_holes = hole(panel.back, at: [[-insert_x, open_z - insert_edge], [0, open_z - insert_edge], [insert_x, open_z - insert_edge], [-insert_x, open_z + open_h + insert_edge], [0, open_z + open_h + insert_edge], [insert_x, open_z + open_h + insert_edge]], d: 6.5 mm, depth: 12 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame terminal_seat = place(origin: [0, 0, terminal_z], z: [0, 1, 0], x: [-1, 0, 0])
+  frame terminal_seat = place(origin: [0, 0, open_z + open_h / 2], z: [0, 1, 0], x: [-1, 0, 0])
   frame insert_seats = axis(insert_holes, at: panel.back)
-  frame treble_seat = place(origin: [treble_x, -t, terminal_z], z: [0, -1, 0], x: [0, 0, -1])
-  frame crossover_seat = place(origin: [0, -t, crossover_z], z: [0, -1, 0], x: [1, 0, 0])
 }

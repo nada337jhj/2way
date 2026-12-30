@@ -1,0 +1,36 @@
+partdown 3
+part "네모난 단자판" {
+  // why: 바인딩 포스트의 +와 -가 판을 타고 합선되지 않도록 금속이 아닌 합판을 쓴다.
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#2f4a40"
+  made by saw then drill then coat
+  or made by laser then coat
+
+  param width = 172 mm in 168..180 mm "폭"
+  param height = 140 mm in 130..160 mm "높이"
+  param t = 6 mm in 6..9 mm "두께"
+  param screw_x = 68 mm in 60..70 mm "바깥 나사 좌우 거리"
+  param screw_y = 59.5 mm in 54..70 mm "나사 위아래 거리"
+  // rough: 산 바인딩 포스트의 나사 기둥을 재서 맞춘다.
+  param post_d = 6.5 mm in 4..10 mm "포스트 구멍 지름 (실측)"
+  param post_gap = 32 mm in 19..40 mm "포스트 사이 거리"
+
+  sketch plan on xy { outline = rect(width, height, corner: 8 mm) }
+  // 뒤판 구멍을 바깥에서 덮는 판.
+  panel = extrude(plan, t)
+  edge = fillet(edges(panel.top), 1.5 mm)
+  // 뒤판의 인서트에 물리는 나사 여섯 개.
+  screw_holes = hole(panel.top, at: [[-screw_x, screw_y], [0, screw_y], [screw_x, screw_y], [-screw_x, -screw_y], [0, -screw_y], [screw_x, -screw_y]], d: 4.5 mm)
+  // 앰프 선을 물리는 바인딩 포스트 두 개.
+  post_holes = hole(panel.top, at: [[-post_gap / 2, 0], [post_gap / 2, 0]], d: post_d)
+  sketch label_plan on panel.top { signs = text("+", height: 9 mm, at: [-post_gap / 2, 14 mm], align: center) + text("-", height: 9 mm, at: [post_gap / 2, 14 mm], align: center) }
+  // rough: 흰 유성펜으로 적는 표시다. 보이게 하려고 0.2 mm 깊이로 그렸다.
+  labels = cut(label_plan, depth: 0.2 mm)
+  color labels.floor "#f2f0ea"
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: panel.top)
+  frame nut_seats = axis(post_holes, at: panel.bottom)
+  frame red_seat = place(origin: [-post_gap / 2, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame black_seat = place(origin: [post_gap / 2, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+}
