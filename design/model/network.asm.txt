@@ -29,7 +29,7 @@ assembly "네트워크 (직접 제작)" {
   use r1 = part("resistor.part", ohm: 3.3, length: r_l, board_t: board_t)
   use c2 = part("film_cap.part", uf: 15, d: c2_d, length: c2_l, board_t: board_t)
   // 트위터 쪽: C3 3.9 µF, L2 0.22 mH, C4 22 µF, R2 4.7 Ω, R3 6.8 Ω.
-  // why: 뒤판의 스위치가 고음을 고른다. 밝게는 R2를 건너뛰고, 중간은 R2만, 부드럽게는 R2에 R3를 더한다. 그래서 R3 한쪽 다리는 스위치로 간다.
+  // why: 단자 컵 뒤의 4극 단자대에서 짧은 선으로 고음을 고른다. 밝게는 R2를 건너뛰고, 중간은 R2만, 부드럽게는 R2에 R3를 더한다. 그래서 R3 한쪽 다리는 그 단자대로 간다.
   use c3 = part("film_cap.part", uf: 3.9, d: c3_d, length: c3_l, board_t: board_t)
   use l2 = part("coil_standing.part", mh: 0.22, d: l2_d, h: l2_h, bore: l2_bore, board_t: board_t)
   use c4 = part("film_cap.part", uf: 22, d: c4_d, length: c4_l, board_t: board_t)

@@ -1,0 +1,16 @@
+partdown 3
+part "고음 조절 선" {
+  // 한쪽 끝은 늘 T에 물려 있고, 다른 끝을 +, 0, - 가운데 하나에 꽂는다. 그림은 0(중간)에 꽂은 모습이다.
+  material "PVC insulated copper wire" (density: 3500 kg/m3)
+  color "#d9822b"
+  bought
+  designation "전선 0.75 mm², 7 cm (3심 선에서 한 가닥)"
+
+  param pole = 9.8 mm in 8..12 mm "극 간격"
+  param depth = 18 mm in 14..22 mm "단자대 폭"
+
+  // T에서 나와 빈 자리로 들어가는 짧은 고리.
+  loop = tube(along: [[1.5 * pole, 6 mm - depth / 2, 4.5 mm], [1.5 * pole, -8 mm - depth / 2, 4.5 mm], [-0.5 * pole, -8 mm - depth / 2, 4.5 mm], [-0.5 * pole, 6 mm - depth / 2, 4.5 mm]], d: 2 mm, bend: 4 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

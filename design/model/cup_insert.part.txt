@@ -1,0 +1,19 @@
+partdown 3
+part "단자 컵 나사 인서트" {
+  // why: 고음을 바꿀 때마다 컵을 떼므로 MDF에 바로 박은 나무 나사는 곧 헛돈다. 나사산은 이 황동 인서트가 맡는다. 단자 구멍 벽이 가까워 벌어지며 박히는 것 대신 에폭시로 붙이는 가는 것을 쓴다.
+  material "Brass"
+  color "#c9a24a"
+  bought
+  designation "황동 널링 인서트 M3 × 10 mm, 바깥지름 5 mm"
+
+  param d = 5 mm in 4.2..5.6 mm "바깥지름 (실측)"
+  param length = 10 mm in 6..12 mm "길이"
+
+  sketch plan on xy { outline = circle(d: d) }
+  // 뒤판 바깥면과 같은 높이로 묻히는 몸통.
+  body = extrude(plan, length, down: true)
+  // 컵 나사가 물리는 나사산.
+  bore = hole(body.top, at: [0, 0], thread: "M3")
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

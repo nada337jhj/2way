@@ -10,7 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 부품값: mH, uF, ohm
 P = dict(L1=0.82, C1=10, R1=3.3, C2=15, C3=3.9, L2=0.22, C4=22, R2=4.7, R3=6.8)
-# 고음 스위치: (R2, R3)로 나타낸 세 위치. 밝게는 R2를 건너뛰고, 중간은 R2만, 부드럽게는 R2와 R3
+# 고음 조절(J1): (R2, R3)로 나타낸 세 위치. 밝게는 R2를 건너뛰고, 중간은 R2만, 부드럽게는 R2와 R3
 OPEN = 1e6
 SWITCH = dict(bright=(1e-3, OPEN), mid=(P["R2"], OPEN), soft=(P["R2"], P["R3"]))
 MID = {**P, "R3": OPEN}

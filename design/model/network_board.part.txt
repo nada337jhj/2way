@@ -67,7 +67,7 @@ part "네트워크 판" {
   coil_leads = hole(panel.top, at: [[l1_x + l1_lead * cos(262 deg), l1_y + l1_lead * sin(262 deg)], [l1_x + l1_lead * cos(290 deg), l1_y + l1_lead * sin(290 deg)], [l2_x - l2_h / 2 - 0.4 mm, l2_y + l2_d / 3], [l2_x - l2_h / 2 - 0.4 mm, l2_y - l2_d / 3]], d: 2.5 mm)
   cap_leads = hole(panel.top, at: [[c1_x, caps_y + c1_l / 2 + c_out], [c1_x, caps_y - c1_l / 2 - c_out], [c2_x, caps_y + c2_l / 2 + c_out], [c2_x, caps_y - c2_l / 2 - c_out], [c3_x, caps_y + c3_l / 2 + c_out], [c3_x, caps_y - c3_l / 2 - c_out], [c4_x, caps_y + c4_l / 2 + c_out], [c4_x, caps_y - c4_l / 2 - c_out]], d: 2.5 mm)
   resistor_leads = hole(panel.top, at: [[r1_x, r_y + r_l / 2 + r_out], [r1_x, r_y - r_l / 2 - r_out], [r2_x, r_y + r_l / 2 + r_out], [r2_x, r_y - r_l / 2 - r_out], [r3_x, r_y + r_l / 2 + r_out], [r3_x, r_y - r_l / 2 - r_out]], d: 2.5 mm)
-  // 단자대에서 뒷면으로 가는 선 구멍 여덟 개. 오른쪽 끝 두 개가 고음 스위치로 간다.
+  // 단자대에서 뒷면으로 가는 선 구멍 여덟 개. 오른쪽 끝 두 개가 고음 조절 단자대로 간다.
   strip_leads = hole(panel.top, at: [[strip_x - 3.5 * pole, strip_y + 15 mm], [strip_x - 2.5 * pole, strip_y + 15 mm], [strip_x - 1.5 * pole, strip_y + 15 mm], [strip_x - 0.5 * pole, strip_y + 15 mm], [strip_x + 0.5 * pole, strip_y + 15 mm], [strip_x + 1.5 * pole, strip_y + 15 mm], [strip_x + 2.5 * pole, strip_y + 15 mm], [strip_x + 3.5 * pole, strip_y + 15 mm]], d: 3.5 mm)
   // 케이블 타이가 지나는 구멍. 부품마다 양옆에 하나씩이다.
   cap_ties = hole(panel.top, at: [[c1_x - c1_d / 2 - tie, caps_y + 7 mm], [c1_x + c1_d / 2 + tie, caps_y + 7 mm], [c2_x - c2_d / 2 - tie, caps_y - 7 mm], [c2_x + c2_d / 2 + tie, caps_y - 7 mm], [c4_x - c4_d / 2 - tie, caps_y + 7 mm], [c4_x + c4_d / 2 + tie, caps_y + 7 mm], [c3_x - c3_d / 2 - tie, caps_y - 7 mm], [c3_x + c3_d / 2 + tie, caps_y - 7 mm]], d: 3.5 mm)
