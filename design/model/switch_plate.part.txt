@@ -1,0 +1,36 @@
+partdown 3
+part "고음 스위치 판 (위 + 밝게, 가운데 0 중간, 아래 - 부드럽게)" {
+  material "6061 aluminum"
+  color "#c3c7cc"
+  made by saw then drill then grind then engrave
+  or made by laser then grind then engrave
+
+  // why: 스위치의 나사 목은 12 mm쯤이라 18 mm MDF를 뚫고 나오지 못한다. 그래서 얇은 금속판에 달아 뒤판 구멍을 덮는다.
+  param size = 60 mm in 56..70 mm "판 크기"
+  param t = 2 mm in 1.5..3 mm "판 두께"
+  // rough: 나사 목 굵기는 제품마다 다르다. 산 스위치를 재고 맞춘다.
+  param neck_cut = 12.3 mm in 6.2..13 mm "스위치 목 구멍 (실측)"
+  param screw_x = 23 mm in 22..26 mm "나사 거리"
+
+  sketch plan on xy { outline = rect(size, size, corner: 4 mm) }
+  // 뒤판 바깥면에 붙어 40 mm 구멍을 덮는 판.
+  panel = extrude(plan, t)
+  // 스위치 목이 지나는 구멍.
+  neck_hole = hole(panel.top, at: [0, 0], d: neck_cut)
+  // 뒤판에 고정하는 나사 구멍.
+  screws = hole(panel.top, at: grid(center: [0, 0], count: [2, 2], step: [2 * screw_x, 2 * screw_x]), d: 3.4 mm)
+  // 손이 닿는 모서리를 갈아 낸다.
+  soft = chamfer(edges(panel.top), 0.4 mm)
+  sketch mark_plan on panel.top {
+    bright = rect(7 mm, 1.4 mm, center: [0, 17 mm]) + rect(1.4 mm, 7 mm, center: [0, 17 mm])
+    middle = text("0", height: 7 mm, font: bold, at: [16 mm, -3.5 mm], align: center)
+    soft_mark = rect(7 mm, 1.4 mm, center: [0, -17 mm])
+  }
+  // rough: 유성펜으로 적는 표시다. 보이게 하려고 0.2 mm 깊이로 그렸다.
+  marks = cut(mark_plan, depth: 0.2 mm)
+  color marks.floor "#1f2326"
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: panel.top)
+}

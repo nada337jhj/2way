@@ -1,0 +1,36 @@
+partdown 3
+part "고음 3단 스위치" {
+  // rough: 흔한 중형 토글 스위치의 모양이다. 산 제품 치수에 맞춘다.
+  material "Plastic and brass" (density: 1900 kg/m3)
+  color "#2b2d31"
+  bought
+  designation "토글 스위치 SPDT ON-OFF-ON (3단 고정), 5 A 이상, 나사 목 M12, 납땜 단자"
+
+  param width = 16 mm in 8..20 mm "몸통 폭 (실측)"
+  param tall = 28 mm in 12..30 mm "몸통 높이 (실측)"
+  param depth = 18 mm in 9..24 mm "몸통 깊이 (실측)"
+  param lug_step = 9 mm in 4..10 mm "단자 간격 (실측)"
+  let nut_t = 3 mm
+
+  sketch body_plan on xy(-nut_t) { body = rect(width, tall, corner: 1 mm) }
+  // 뒤판 구멍 안에 들어가는 몸통.
+  body = extrude(body_plan, depth, down: true)
+  sketch nut_plan on xy(-nut_t) { nut = circle(d: 17 mm) }
+  // 판 뒤에서 높이를 맞추는 너트와 와셔.
+  nut = extrude(nut_plan, nut_t)
+  sketch neck_plan on xy { neck = circle(d: 12 mm) }
+  // 금속판과 고무캡을 지나는 나사 목.
+  neck = extrude(neck_plan, 9 mm)
+  sketch lever_plan on xy(9 mm) { lever = circle(d: 5 mm) }
+  // 가운데(중간)에 놓인 손잡이. 위로 밀면 밝게, 아래로 밀면 부드럽게.
+  lever = extrude(lever_plan, 16 mm)
+  sketch lug_plan on xy(-nut_t - depth) { lugs = repeat(rect(5 mm, 1 mm), at: [[0, lug_step], [0, 0], [0, -lug_step]]) }
+  // 선을 납땜하는 단자 셋. 가운데가 공통이다.
+  lugs = extrude(lug_plan, 9 mm, down: true)
+  color nut.sides "#c9ccd0"
+  color neck.sides "#c9ccd0"
+  color lever.sides "#d9dbde"
+  color lugs.sides "#d8c26a"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

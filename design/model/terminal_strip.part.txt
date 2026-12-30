@@ -1,25 +1,25 @@
 partdown 3
-part "6극 단자대" {
+part "8극 단자대" {
   // rough: 잘라 쓰는 흔한 플라스틱 단자대의 모양이다. 폭과 간격은 제품마다 다르다.
   material "Nylon" (density: 1300 kg/m3)
   color "#f2f0ea"
   bought
-  designation "잘라 쓰는 나사식 플라스틱 단자대 12극, 2.5 mm² 용 (6극만 사용)"
+  designation "잘라 쓰는 나사식 플라스틱 단자대 12극, 2.5 mm² 용 (8극만 사용)"
 
   param pole = 9.8 mm in 8..12 mm "극 간격 (실측)"
   param depth = 18 mm in 14..22 mm "폭 (실측)"
 
-  sketch plan on xy { outline = rect(6 * pole - 2 mm, depth) }
-  // 여섯 극을 잇는 바닥.
+  sketch plan on xy { outline = rect(8 * pole - 2 mm, depth) }
+  // 여덟 극을 잇는 바닥.
   base = extrude(plan, 7 mm)
-  sketch pole_plan on xy { poles = repeat(rect(pole - 3 mm, depth, corner: 1 mm), at: [[-2.5 * pole, 0], [-1.5 * pole, 0], [-0.5 * pole, 0], [0.5 * pole, 0], [1.5 * pole, 0], [2.5 * pole, 0]]) }
-  // 선을 하나씩 조이는 극 여섯 개.
+  sketch pole_plan on xy { poles = repeat(rect(pole - 3 mm, depth, corner: 1 mm), at: [[-3.5 * pole, 0], [-2.5 * pole, 0], [-1.5 * pole, 0], [-0.5 * pole, 0], [0.5 * pole, 0], [1.5 * pole, 0], [2.5 * pole, 0], [3.5 * pole, 0]]) }
+  // 선을 하나씩 조이는 극 여덟 개.
   poles = extrude(pole_plan, 14 mm)
   // 선이 앞뒤로 들어가는 구멍.
-  wire_ways = hole(base.back, at: [[-2.5 * pole, 4.5 mm], [-1.5 * pole, 4.5 mm], [-0.5 * pole, 4.5 mm], [0.5 * pole, 4.5 mm], [1.5 * pole, 4.5 mm], [2.5 * pole, 4.5 mm]], d: 3.6 mm)
+  wire_ways = hole(base.back, at: [[-3.5 * pole, 4.5 mm], [-2.5 * pole, 4.5 mm], [-1.5 * pole, 4.5 mm], [-0.5 * pole, 4.5 mm], [0.5 * pole, 4.5 mm], [1.5 * pole, 4.5 mm], [2.5 * pole, 4.5 mm], [3.5 * pole, 4.5 mm]], d: 3.6 mm)
   // 선을 누르는 나사 자리. 극마다 두 개다.
-  screws_a = hole(poles.top, at: [[-2.5 * pole, depth / 4], [-1.5 * pole, depth / 4], [-0.5 * pole, depth / 4], [0.5 * pole, depth / 4], [1.5 * pole, depth / 4], [2.5 * pole, depth / 4]], d: 4 mm, depth: 4 mm)
-  screws_b = hole(poles.top, at: [[-2.5 * pole, -depth / 4], [-1.5 * pole, -depth / 4], [-0.5 * pole, -depth / 4], [0.5 * pole, -depth / 4], [1.5 * pole, -depth / 4], [2.5 * pole, -depth / 4]], d: 4 mm, depth: 4 mm)
+  screws_a = hole(poles.top, at: [[-3.5 * pole, depth / 4], [-2.5 * pole, depth / 4], [-1.5 * pole, depth / 4], [-0.5 * pole, depth / 4], [0.5 * pole, depth / 4], [1.5 * pole, depth / 4], [2.5 * pole, depth / 4], [3.5 * pole, depth / 4]], d: 4 mm, depth: 4 mm)
+  screws_b = hole(poles.top, at: [[-3.5 * pole, -depth / 4], [-2.5 * pole, -depth / 4], [-1.5 * pole, -depth / 4], [-0.5 * pole, -depth / 4], [0.5 * pole, -depth / 4], [1.5 * pole, -depth / 4], [2.5 * pole, -depth / 4], [3.5 * pole, -depth / 4]], d: 4 mm, depth: 4 mm)
   color screws_a.floor "#b9bdc2"
   color screws_b.floor "#b9bdc2"
 

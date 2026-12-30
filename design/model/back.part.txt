@@ -16,6 +16,10 @@ part "뒤판" {
   param network_x = 53 mm in 40..54 mm "네트워크 나사 좌우 거리"
   param network_y = 33 mm in 20..36 mm "네트워크 나사 위아래 거리"
 
+  param switch_z = 916 mm in 600..1150 mm "고음 스위치 높이"
+  param switch_cut = 40 mm in 35..44 mm "스위치 구멍 지름"
+  param switch_x = 23 mm in 22..26 mm "스위치 판 나사 거리"
+
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
   // 두 옆판 사이에 끼워 붙이는 뒤판.
   panel = extrude(plan, t)
@@ -23,10 +27,15 @@ part "뒤판" {
   terminal_hole = hole(panel.back, at: [0, terminal_z], d: terminal_cut)
   // 단자 컵 나사의 밑구멍.
   terminal_pilots = hole(panel.back, at: ring(center: [0, terminal_z], d: 70 mm, count: 4, start: 45 deg), d: 2.2 mm, depth: 11 mm)
+  // why: 고음 스위치는 네트워크 판과 윗판 흡음재 사이의 빈 곳에 둔다. 선이 짧고, 통 위로 손을 넘겨 닿을 수 있다.
+  switch_hole = hole(panel.back, at: [0, switch_z], d: switch_cut)
+  // 스위치 판 나사의 밑구멍.
+  switch_pilots = hole(panel.back, at: grid(center: [0, switch_z], count: [2, 2], step: [2 * switch_x, 2 * switch_x]), d: 2.2 mm, depth: 11 mm)
   // 네트워크 판을 안쪽 면에 고정하는 나사 네 개의 밑구멍.
   crossover_pilots = hole(panel.front, at: [[-network_x, crossover_z + network_y], [network_x, crossover_z + network_y], [-network_x, crossover_z - network_y], [network_x, crossover_z - network_y]], d: 2.5 mm, depth: 14.5 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame terminal_seat = place(origin: [0, 0, terminal_z], z: [0, 1, 0], x: [-1, 0, 0])
+  frame switch_seat = place(origin: [0, 0, switch_z], z: [0, 1, 0], x: [-1, 0, 0])
   frame crossover_seat = place(origin: [0, -t, crossover_z], z: [0, -1, 0], x: [1, 0, 0])
 }

@@ -27,13 +27,15 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   let face_z = shelf_z + duct_lip
   let face_h = z0 + height - face_z
   let screw_y = side_depth / 2 - 49 mm
+  // 네트워크 판 위 끝과 윗판 흡음재 아래 끝의 한가운데.
+  let switch_z = (woofer_z + 100 mm + z0 + height - t - 20 mm) / 2
 
   use plinth = part("plinth.part", width: plinth_w, depth: plinth_d, t: plinth_t, screw_y: screw_y)
   use bottom = part("bottom.part", width: inner, depth: inner_d, t: t, screw_front: -screw_y - y0, screw_back: screw_y - y0)
   use left_side = part("side.part", height: height, depth: side_depth, t: t)
   use right_side = part("side.part", height: height, depth: side_depth, t: t)
   // why: 네트워크는 우퍼 바로 뒤에 있어야, 통을 붙인 뒤에도 우퍼 구멍으로 나사를 풀 수 있다.
-  use back = part("back.part", height: height, width: inner, t: t, terminal_z: 170 mm - z0, crossover_z: woofer_z - z0)
+  use back = part("back.part", height: height, width: inner, t: t, terminal_z: 170 mm - z0, crossover_z: woofer_z - z0, switch_z: switch_z - z0)
   use top = part("top.part", width: inner, depth: inner_d, t: t)
   use port_shelf = part("port_shelf.part", width: inner, length: duct_l, t: t, lip: duct_lip)
   use front_brace = part("brace.part", width: inner, t: t)
@@ -44,9 +46,14 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   // why: 유닛은 이미 있고 네트워크를 새로 만들기로 해서, 키트의 네트워크 대신 직접 만드는 판을 쓴다.
   use network = assembly("network.asm")
   use terminal = part("terminal.part")
+  // 고음을 세 단계로 고르는 스위치. 어느 자리에서도 트위터는 끊기지 않는다.
+  use switch_plate = part("switch_plate.part")
+  use switch_toggle = part("toggle.part")
+  use switch_boot = part("toggle_boot.part")
   use feet = part("foot.part", copies: 4)
   use woofer_screws = part("pan_screw.part", copies: 4, d: 3.5 mm, length: 16 mm)
   use terminal_screws = part("pan_screw.part", copies: 4, d: 3 mm, length: 12 mm)
+  use switch_screws = part("pan_screw.part", copies: 4, d: 3 mm, length: 12 mm)
   use network_screws = part("pan_screw.part", copies: 4, d: 3.5 mm, length: 30 mm)
   use body_screws = part("flat_screw.part", copies: 4, d: 5 mm, length: 25 mm)
   use foot_screws = part("machine_screw.part", copies: 4, length: 12 mm)
@@ -83,9 +90,13 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   joint tweeter_mount = fixed(baffle.tweeter_seat, tweeter.mount, same_way: true)
   joint crossover_mount = fixed(back.crossover_seat, network.board.mount, same_way: true)
   joint terminal_mount = fixed(back.terminal_seat, terminal.mount, same_way: true)
+  joint switch_mount = fixed(back.switch_seat, switch_plate.mount, same_way: true)
+  joint switch_in_plate = fixed(switch_plate.mount, switch_toggle.seat, same_way: true)
+  joint switch_capped = fixed(switch_plate.front, switch_boot.seat, same_way: true)
   joint feet_mount = fixed(plinth.foot_seats, feet.mount)
   joint woofer_screwed = fixed(woofer.screw_seats, woofer_screws.head, same_way: true)
   joint terminal_screwed = fixed(terminal.screw_seats, terminal_screws.head, same_way: true)
+  joint switch_screwed = fixed(switch_plate.screw_seats, switch_screws.head, same_way: true)
   joint network_screwed = fixed(network.board.screw_seats, network_screws.head, same_way: true)
   joint body_screwed = fixed(plinth.screw_seats, body_screws.head, same_way: true)
   joint feet_screwed = fixed(feet.screw_seat, foot_screws.head_seat, same_way: true)
@@ -95,6 +106,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
 
   fit woofer_threads = threaded(woofer_screws, baffle, pitch: 1.5 mm)
   fit terminal_threads = threaded(terminal_screws, back, pitch: 1.5 mm)
+  fit switch_threads = threaded(switch_screws, back, pitch: 1.5 mm)
   fit network_threads = threaded(network_screws, back, pitch: 1.5 mm)
   fit body_threads = threaded(body_screws, bottom, pitch: 2.2 mm)
   fit foot_threads = threaded(foot_screws, plinth)
