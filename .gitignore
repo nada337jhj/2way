@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# downloaded tools, caches and run logs
+artifact-type/
+node_modules/
+__pycache__/
+*.pyc
+state.jsonl
