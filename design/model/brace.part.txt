@@ -1,0 +1,17 @@
+partdown 3
+part "보강대" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#cf9f63"
+  made by saw
+  or made by cnc_router
+
+  param width = 174 mm in 150..260 mm "안쪽 폭"
+  param depth = 100 mm in 60..140 mm "보강대 깊이"
+  param t = 18 mm in 15..21 mm "판재 두께"
+
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2]) }
+  // 넓은 옆판이 울리지 않게 두 옆판을 서로 잇는다.
+  panel = extrude(plan, t)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

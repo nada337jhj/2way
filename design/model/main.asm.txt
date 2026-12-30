@@ -1,0 +1,103 @@
+partdown 3
+assembly "포칼 PS 165 FE 톨보이 스피커" {
+  param height = 980 mm in 900..1200 mm "통 높이 (받침대 위)"
+  param width = 210 mm in 190..280 mm "통 폭"
+  param side_depth = 240 mm in 220..320 mm "옆판 깊이"
+  param t = 18 mm in 15..21 mm "판재 두께"
+  // why: 사용자가 저음 덕트를 조금 더 공격적으로 해 달라고 했다. 통 부피와 덕트 높이, 길이가 함께 저음 공진을 약 46 Hz로 맞춘다.
+  param duct_h = 34 mm in 20..45 mm "덕트 높이"
+  param duct_l = 180 mm in 110..190 mm "덕트 길이"
+  param duct_lip = 14 mm in 4..15 mm "덕트 판 사선 폭"
+  param woofer_z = 812 mm in 600..1000 mm "바닥에서 우퍼 중심"
+  param tweeter_z = 930 mm in 700..1150 mm "바닥에서 트위터 중심"
+  // why: 넓고 무거운 철판이 키 큰 통이 넘어지는 것을 막는 쪽으로 돕는다. 셋 다 줄이지 않는 것이 좋다.
+  param plinth_w = 400 mm in 360..480 mm "받침 철판 폭"
+  param plinth_d = 420 mm in 380..500 mm "받침 철판 깊이"
+  param plinth_t = 12 mm in 10..20 mm "받침 철판 두께"
+
+  let foot_h = 10 mm
+  let z0 = foot_h + plinth_t
+  let inner = width - 2 * t
+  let inner_d = side_depth - t
+  // 앞판까지 더한 통이 받침대 가운데에 오게 한다.
+  let y0 = -(side_depth + t) / 2 + t
+  let y_back = y0 + side_depth
+  let shelf_z = z0 + t + duct_h
+  // 앞판은 덕트 판의 사선이 끝나는 높이에서 시작해, 두 사선이 하나로 이어진다.
+  let face_z = shelf_z + duct_lip
+  let face_h = z0 + height - face_z
+  let screw_y = side_depth / 2 - 49 mm
+
+  use plinth = part("plinth.part", width: plinth_w, depth: plinth_d, t: plinth_t, screw_y: screw_y)
+  use bottom = part("bottom.part", width: inner, depth: inner_d, t: t, screw_front: -screw_y - y0, screw_back: screw_y - y0)
+  use left_side = part("side.part", height: height, depth: side_depth, t: t)
+  use right_side = part("side.part", height: height, depth: side_depth, t: t)
+  // why: 네트워크는 우퍼 바로 뒤에 있어야, 통을 붙인 뒤에도 우퍼 구멍으로 나사를 풀 수 있다.
+  use back = part("back.part", height: height, width: inner, t: t, terminal_z: 170 mm - z0, crossover_z: woofer_z - z0)
+  use top = part("top.part", width: inner, depth: inner_d, t: t)
+  use port_shelf = part("port_shelf.part", width: inner, length: duct_l, t: t, lip: duct_lip)
+  use front_brace = part("brace.part", width: inner, t: t)
+  use back_brace = part("brace.part", width: inner, t: t)
+  use baffle = part("baffle.part", height: face_h, width: width, t: t, woofer_z: woofer_z - face_z, tweeter_z: tweeter_z - face_z)
+  use woofer = part("woofer.part")
+  use tweeter = part("tweeter.part")
+  // why: 유닛은 이미 있고 네트워크를 새로 만들기로 해서, 키트의 네트워크 대신 직접 만드는 판을 쓴다.
+  use network = assembly("network.asm")
+  use terminal = part("terminal.part")
+  use feet = part("foot.part", copies: 4)
+  use woofer_screws = part("pan_screw.part", copies: 4, d: 3.5 mm, length: 16 mm)
+  use terminal_screws = part("pan_screw.part", copies: 4, d: 3 mm, length: 12 mm)
+  use network_screws = part("pan_screw.part", copies: 4, d: 3.5 mm, length: 30 mm)
+  use body_screws = part("flat_screw.part", copies: 4, d: 5 mm, length: 25 mm)
+  use foot_screws = part("machine_screw.part", copies: 4, length: 12 mm)
+  // why: 네트워크 판 아래 끝보다 낮게 끝나야, 뜨거워질 수 있는 저항과 떨어진다.
+  use mid_wool = part("wool.part", width: inner, length: 300 mm)
+  use low_wool = part("wool.part", width: inner, length: 130 mm)
+  use top_wool = part("wool.part", width: inner, length: inner_d)
+
+  frame at_plinth = place(origin: [0, 0, foot_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_bottom = place(origin: [0, y0, z0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_left = place(origin: [-width / 2, y0, z0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_right = place(origin: [inner / 2, y0, z0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_back = place(origin: [0, y_back, z0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_top = place(origin: [0, y0, z0 + height - t], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_shelf = place(origin: [0, y0, shelf_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_front_brace = place(origin: [0, y0, 640 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_back_brace = place(origin: [0, y_back - t - 100 mm, 360 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_baffle = place(origin: [0, y0, face_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_mid_wool = place(origin: [0, y_back - t, 395 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame at_low_wool = place(origin: [0, y_back - t, 220 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame at_top_wool = place(origin: [0, y0, z0 + height - t - 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+  joint plinth_place = fixed(at_plinth, plinth.seat, same_way: true)
+  joint bottom_glue = fixed(at_bottom, bottom.seat, same_way: true)
+  joint left_glue = fixed(at_left, left_side.seat, same_way: true)
+  joint right_glue = fixed(at_right, right_side.seat, same_way: true)
+  joint back_glue = fixed(at_back, back.seat, same_way: true)
+  joint top_glue = fixed(at_top, top.seat, same_way: true)
+  joint shelf_glue = fixed(at_shelf, port_shelf.seat, same_way: true)
+  joint front_brace_glue = fixed(at_front_brace, front_brace.seat, same_way: true)
+  joint back_brace_glue = fixed(at_back_brace, back_brace.seat, same_way: true)
+  joint baffle_glue = fixed(at_baffle, baffle.seat, same_way: true)
+  joint woofer_mount = fixed(baffle.woofer_seat, woofer.mount, same_way: true)
+  joint tweeter_mount = fixed(baffle.tweeter_seat, tweeter.mount, same_way: true)
+  joint crossover_mount = fixed(back.crossover_seat, network.board.mount, same_way: true)
+  joint terminal_mount = fixed(back.terminal_seat, terminal.mount, same_way: true)
+  joint feet_mount = fixed(plinth.foot_seats, feet.mount)
+  joint woofer_screwed = fixed(woofer.screw_seats, woofer_screws.head, same_way: true)
+  joint terminal_screwed = fixed(terminal.screw_seats, terminal_screws.head, same_way: true)
+  joint network_screwed = fixed(network.board.screw_seats, network_screws.head, same_way: true)
+  joint body_screwed = fixed(plinth.screw_seats, body_screws.head, same_way: true)
+  joint feet_screwed = fixed(feet.screw_seat, foot_screws.head_seat, same_way: true)
+  joint mid_wool_glue = fixed(at_mid_wool, mid_wool.mount, same_way: true)
+  joint low_wool_glue = fixed(at_low_wool, low_wool.mount, same_way: true)
+  joint top_wool_glue = fixed(at_top_wool, top_wool.mount, same_way: true)
+
+  fit woofer_threads = threaded(woofer_screws, baffle, pitch: 1.5 mm)
+  fit terminal_threads = threaded(terminal_screws, back, pitch: 1.5 mm)
+  fit network_threads = threaded(network_screws, back, pitch: 1.5 mm)
+  fit body_threads = threaded(body_screws, bottom, pitch: 2.2 mm)
+  fit foot_threads = threaded(foot_screws, plinth)
+
+  check no_collisions(sweep: [])
+}

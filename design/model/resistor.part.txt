@@ -1,0 +1,27 @@
+partdown 3
+part "시멘트 저항" {
+  // rough: 몸통 크기는 흔한 10 W 제품을 어림했다.
+  material "Ceramic" (density: 2300 kg/m3)
+  color "#eceae2"
+  bought
+  designation "시멘트 저항 {ohm} Ω, 10 W"
+
+  param ohm: ratio = 6.8 in 0.5..22 "저항값 (Ω)"
+  param length = 48 mm in 40..50 mm "길이 (실측)"
+  param thick = 10 mm in 8..11 mm "굵기 (실측)"
+  // why: 저항은 뜨거워질 수 있어 나무에서 5 mm 넘게 띄운다.
+  param lift = 8 mm in 6..14 mm "판에서 띄우는 높이"
+  param board_t = 6 mm in 5..9 mm "판 두께"
+
+  sketch plan on xy(lift) { outline = rect(length, thick) }
+  // 판 위에 떠 있는 몸통.
+  body = extrude(plan, thick)
+  soft = fillet(edges(body.top), 1 mm)
+  // 몸통을 받치고 판 뒷면으로 나가는 다리.
+  lead_a = tube(along: [[length / 2 - 2 mm, 0, lift + thick / 2], [length / 2 + 3 mm, 0, lift + thick / 2], [length / 2 + 3 mm, 0, -board_t - 4 mm]], d: 1 mm, bend: 1.5 mm)
+  lead_b = tube(along: [[-length / 2 + 2 mm, 0, lift + thick / 2], [-length / 2 - 3 mm, 0, lift + thick / 2], [-length / 2 - 3 mm, 0, -board_t - 4 mm]], d: 1 mm, bend: 1.5 mm)
+  color lead_a.sides "#c9ccd0"
+  color lead_b.sides "#c9ccd0"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

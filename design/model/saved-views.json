@@ -1,0 +1,1 @@
+{"views": [{"name": "안쪽 단면", "look": "right", "section": {"axis": "x", "at": 0.5}}, {"name": "분해 모습", "look": "home", "explode": 0.8}, {"name": "뒤쪽 단자", "look": "back"}]}

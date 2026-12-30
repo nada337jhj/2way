@@ -1,0 +1,25 @@
+partdown 3
+part "필름 콘덴서" {
+  // rough: 몸통 크기는 흔한 250 V 제품을 어림했다. 산 부품을 재서 네트워크 판의 치수와 함께 고친다.
+  material "Polypropylene film" (density: 1100 kg/m3)
+  color "#d9b13b"
+  bought
+  designation "필름 콘덴서 (MKP) {uf} µF, 250 V 이상, 오차 5 %, 다리가 양끝으로 나온 것"
+
+  param uf: ratio = 10 in 1..47 "용량 (µF)"
+  param d = 22 mm in 10..32 mm "지름 (실측)"
+  param length = 45 mm in 20..52 mm "길이 (실측)"
+  param board_t = 6 mm in 5..9 mm "판 두께"
+
+  sketch round on yz(-length / 2) { outline = circle(d: d, center: [0, d / 2]) }
+  // 판에 눕혀 묶는 몸통.
+  can = extrude(round, length)
+  soft = fillet(edges(can.start + can.end), 1 mm)
+  // 몸통 끝에서 4 mm 나와 판 뒷면으로 꺾이는 다리.
+  lead_a = tube(along: [[length / 2 - 2 mm, 0, d / 2], [length / 2 + 4 mm, 0, d / 2], [length / 2 + 4 mm, 0, -board_t - 4 mm]], d: 1 mm, bend: 1.5 mm)
+  lead_b = tube(along: [[-length / 2 + 2 mm, 0, d / 2], [-length / 2 - 4 mm, 0, d / 2], [-length / 2 - 4 mm, 0, -board_t - 4 mm]], d: 1 mm, bend: 1.5 mm)
+  color lead_a.sides "#c9ccd0"
+  color lead_b.sides "#c9ccd0"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

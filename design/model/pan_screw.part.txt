@@ -1,0 +1,20 @@
+partdown 3
+part "둥근머리 나사" {
+  material "Zinc plated steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "둥근머리 목재 나사 {d:mm} x {length:mm}"
+
+  param d = 3.5 mm in 2..6 mm "굵기"
+  param length = 16 mm in 8..60 mm "길이"
+  let head_d = 2 * d
+
+  sketch half on xz { outline = polygon([[0, d * 0.65], [head_d * 0.3, d * 0.65], [head_d / 2, d * 0.3], [head_d / 2, 0], [d / 2, 0], [d / 2, -(length - d)], [0, -length]]) }
+  // 나사산은 그리지 않은 겉모양.
+  body = revolve(half, axis: y)
+  sketch drive_plan on xy(d * 0.65) { cross = rect(d, d * 0.22) + rect(d * 0.22, d) }
+  // 십자 홈.
+  drive = cut(drive_plan, depth: d * 0.4)
+
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

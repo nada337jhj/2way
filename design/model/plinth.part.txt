@@ -1,0 +1,30 @@
+partdown 3
+part "받침 철판" {
+  material "1018 steel"
+  color "#2f4a40"
+  made by laser then thread then grind then coat
+  or made by plasma then drill then thread then grind then coat
+
+  // why: 위쪽을 밀면 쉽게 넘어져서, 나무 받침대를 넓고 무거운 철판으로 바꿨다. 줄이거나 가볍게 하면 다시 넘어지기 쉬워진다.
+  param width = 400 mm in 360..480 mm "받침 폭"
+  param depth = 420 mm in 380..500 mm "받침 깊이"
+  param t = 12 mm in 10..20 mm "철판 두께"
+  param corner = 20 mm in 5..40 mm "모서리 둥글기"
+  param screw_y = 71 mm in 40..110 mm "나사 앞뒤 위치"
+
+  sketch plan on xy { outline = rect(width, depth, corner: corner) }
+  // 통을 받치는 철판 한 장. 무게가 바닥 가까이에 모인다.
+  slab = extrude(plan, t)
+  // 발이나 손이 닿는 날카로운 모서리를 갈아 낸다.
+  soft = fillet(edges(slab.top), 3 mm)
+  under = chamfer(edges(slab.bottom), 1 mm)
+  // 아래에서 통을 조이는 접시머리 나사 자리.
+  body_screws = hole(slab.bottom, at: grid(center: [0, 0], count: [2, 2], step: [120 mm, 2 * screw_y]), d: 5.5 mm, countersink_d: 11 mm)
+  // 고무발을 조이는 M5 나사산.
+  foot_taps = hole(slab.bottom, at: grid(center: [0, 0], count: [2, 2], step: [width - 50 mm, depth - 50 mm]), thread: "M5")
+
+  frame top_center = place(slab.top, at: [0, 0], x: [1, 0, 0])
+  frame screw_seats = axis(body_screws, at: slab.bottom)
+  frame foot_seats = axis(foot_taps, at: slab.bottom)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

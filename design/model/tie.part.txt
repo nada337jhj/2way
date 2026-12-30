@@ -1,0 +1,31 @@
+partdown 3
+part "케이블 타이" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#25282b"
+  bought
+  designation "케이블 타이, 폭 2.5 mm, 길이 150 mm"
+
+  param across = 22 mm in 8..70 mm "감싸는 폭"
+  param tall = 22 mm in 5..70 mm "감싸는 높이"
+  param bend_r = 10 mm in 0.5..35 mm "모서리 둥글기"
+  param board_t = 6 mm in 5..9 mm "판 두께"
+
+  let band = 1.1 mm
+  let play = 0.1 mm
+  let a = across / 2 + play
+  let top = tall + play
+  let foot = -board_t - play
+
+  sketch loop_plan on xz(-1.25 mm) {
+    outer = rect(2 * a + 2 * band, top - foot + 2 * band, center: [0, (top + foot) / 2], corner: [1.5 mm, 1.5 mm, bend_r + band, bend_r + band])
+    inner = rect(2 * a, top - foot, center: [0, (top + foot) / 2], corner: [0.4 mm, 0.4 mm, bend_r, bend_r])
+    strap = outer - inner
+  }
+  // 부품을 감싸고 판의 두 구멍을 지나는 띠.
+  loop = extrude(loop_plan, 2.5 mm)
+  sketch head_plan on xy(foot) { head = rect(5 mm, 4 mm) }
+  // 판 뒷면에 오는 잠금 머리.
+  head = extrude(head_plan, 4 mm, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

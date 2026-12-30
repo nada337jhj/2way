@@ -1,0 +1,16 @@
+partdown 3
+part "흡음재" {
+  material "Polyester felt" (density: 40 kg/m3)
+  color "#dcdad2"
+  made by cut
+
+  param width = 174 mm in 100..260 mm "폭"
+  param length = 250 mm in 80..400 mm "길이"
+  param t = 20 mm in 10..50 mm "두께"
+
+  sketch plan on xy { outline = rect(width, length, center: [0, length / 2]) }
+  // 통 안에서 울리는 소리를 줄인다. 목공 본드나 양면테이프로 붙인다.
+  sheet = extrude(plan, t)
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

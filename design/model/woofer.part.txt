@@ -1,0 +1,66 @@
+partdown 3
+part "우퍼 PS 165 FE" {
+  // rough: 겉치수는 제조사 도면대로이고, 바스켓 살과 콘 깊이는 사진을 보고 잡았다.
+  material "Aluminum and ferrite" (density: 2600 kg/m3)
+  color "#24262a"
+  mass 1050 g
+  bought
+  designation "Focal PS 165 FE 6.5 inch woofer"
+
+  param rim_d = 165 mm "테두리 지름"
+  param rim_t = 6.5 mm "테두리 두께"
+  param rise = 11.15 mm "고무 엣지 높이"
+  param basket_d = 143.6 mm "바스켓 지름"
+  param depth = 72.7 mm "매입 깊이"
+
+  sketch rim_plan on xy { ring = circle(d: rim_d) - circle(d: 147 mm) }
+  // 앞판에 얹히는 테두리.
+  rim = extrude(rim_plan, rim_t)
+
+  sketch basket_half on xz {
+    wall = polygon([[basket_d / 2, 0], [basket_d / 2, 1 mm], [75 mm, 1 mm], [75 mm, 4 mm], [68 mm, 4 mm], [68 mm, -2 mm], [52 mm, -29 mm], [40 mm, -44 mm], [0, -44 mm], [0, -50 mm], [44 mm, -50 mm], [56 mm, -30 mm]])
+  }
+  // 콘과 자석을 잡아 주는 뼈대.
+  basket = revolve(basket_half, axis: y)
+
+  sketch window_plan on yz(80 mm) { gap = polygon([[-23 mm, -7 mm], [23 mm, -7 mm], [16 mm, -27 mm], [-16 mm, -27 mm]], corner: 3 mm) }
+  // 콘 뒤의 공기가 빠지는 창.
+  window = cut(window_plan, depth: 45 mm)
+  more_windows = spin(window, count: 6, about: z)
+
+  sketch magnet_half on xz {
+    ring = polygon([[0, -49 mm], [42.75 mm, -49 mm], [42.75 mm, -67.4 mm], [40.5 mm, -67.4 mm], [40.5 mm, -depth], [0, -depth]])
+  }
+  // 페라이트 자석과 뒤판.
+  magnet = revolve(magnet_half, axis: y)
+
+  sketch cone_half on xz { flax = polygon([[55 mm, 2 mm], [55 mm, 3.4 mm], [53 mm, 3.4 mm], [13 mm, -22.5 mm], [13 mm, -24 mm]]) }
+  // 아마 섬유 콘.
+  cone = revolve(cone_half, axis: y)
+  sketch coil_plan on xy(-46 mm) { former = circle(d: 28 mm) }
+  // 콘을 움직이는 보이스코일 통.
+  coil = extrude(coil_plan, 24 mm)
+  sketch cap_half on xz { cap = path([0, -20 mm], line([20.5 mm, -19 mm]), line([20.5 mm, -17 mm]), arc([0, -10 mm], through: [11 mm, -12.2 mm])) }
+  // 가운데 먼지 덮개.
+  dust_cap = revolve(cap_half, axis: y)
+
+  sketch surround_half on xz {
+    roll = path([74.5 mm, 2 mm], line([74.5 mm, 4 mm]), arc([53 mm, 4 mm], through: [63.75 mm, rise]), line([53 mm, 2 mm]), line([54.5 mm, 2 mm]), line([54.5 mm, 4 mm]), arc([73 mm, 4 mm], through: [63.75 mm, rise - 1.4 mm]), line([73 mm, 2 mm]))
+  }
+  // 콘 둘레의 고무 엣지. 테두리보다 4.65 mm 앞으로 나온다.
+  surround = revolve(surround_half, axis: y)
+
+  sketch terminal_plan on xy(-32 mm) { block = rect(26 mm, 14 mm, center: [0, -58 mm], corner: 1.5 mm) }
+  // 배선이 끼워지는 단자대.
+  terminal_block = extrude(terminal_plan, 14 mm)
+
+  sketch slot_plan on rim.top { slots = spin(turn(slot(from: [77.75 mm, -2 mm], to: [77.75 mm, 2 mm], width: 3.8 mm), 45 deg), count: 4) }
+  // 고정 나사 구멍 4개.
+  slots = cut(slot_plan)
+
+  color cone.sides "#c9a765"
+  color magnet.sides "#3a3d42"
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = spin(place(origin: [77.75 mm * cos(45 deg), 77.75 mm * sin(45 deg), rim_t], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+}

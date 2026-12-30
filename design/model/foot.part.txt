@@ -1,0 +1,21 @@
+partdown 3
+part "고무발" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#4a4d50"
+  bought
+  designation "나사 고정 고무발, 지름 40 mm, 높이 10 mm"
+
+  param d = 40 mm "지름"
+  param height = 10 mm "높이"
+
+  sketch plan on xy { disc = circle(d: d) }
+  // 받침대를 바닥에서 띄우고 미끄러짐을 줄인다.
+  pad = extrude(plan, height, down: true)
+  // 닿는 모서리를 부드럽게 한다.
+  rim = chamfer(edges(pad.bottom), 2 mm)
+  // 나사 머리가 바닥에 닿지 않게 들어간 자리.
+  screw = hole(pad.bottom, at: [0, 0], d: 5.5 mm, counterbore_d: 12 mm, counterbore_depth: 5 mm)
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [0, 0, -(height - 5 mm)], z: [0, 0, -1], x: [1, 0, 0])
+}

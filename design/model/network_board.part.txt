@@ -1,0 +1,113 @@
+partdown 3
+part "네트워크 판" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dcbc8a"
+  made by saw then drill then engrave
+  or made by laser
+
+  // why: 폭과 길이가 이보다 크면 부품을 단 채로 145 mm 우퍼 구멍을 지나 통 안에서 세울 수 없다. 눕혀 넣고 안에서 세우는 길을 따로 계산해 8 mm 여유를 확인했다. 조립 순서 탭은 곧은 움직임만 검사하므로, 거기서는 네트워크를 flexible로 두었다.
+  param width = 120 mm in 110..122 mm "판 폭"
+  param length = 200 mm in 190..204 mm "판 길이"
+  param t = 6 mm in 5..9 mm "판 두께"
+  param standoff = 10 mm in 8..15 mm "뒤판에서 띄우는 높이"
+  // why: 나사 네 개가 모두 우퍼 구멍 안쪽에 보여야 통을 붙인 뒤에도 풀 수 있다.
+  param screw_x = 53 mm in 40..54 mm "고정 나사 좌우 거리"
+  param screw_y = 33 mm in 20..36 mm "고정 나사 위아래 거리"
+
+  // rough: 아래 부품 크기는 흔한 제품을 어림한 값이다. 산 부품을 재서 고치면 구멍이 따라 움직인다.
+  param l1_d = 60 mm in 45..64 mm "L1 지름 (실측)"
+  param l1_bore = 25 mm in 15..35 mm "L1 안지름 (실측)"
+  param l2_h = 25 mm in 15..30 mm "L2 두께 (실측)"
+  param l2_d = 45 mm in 35..50 mm "L2 지름 (실측)"
+  param c1_d = 26 mm in 14..30 mm "C1 지름 (실측)"
+  param c1_l = 48 mm in 25..52 mm "C1 길이 (실측)"
+  param c2_d = 22 mm in 14..28 mm "C2 지름 (실측)"
+  param c2_l = 45 mm in 25..52 mm "C2 길이 (실측)"
+  param c3_d = 18 mm in 10..24 mm "C3 지름 (실측)"
+  param c3_l = 38 mm in 20..52 mm "C3 길이 (실측)"
+  param c4_d = 28 mm in 14..32 mm "C4 지름 (실측)"
+  param c4_l = 50 mm in 25..52 mm "C4 길이 (실측)"
+  param r_l = 48 mm in 40..50 mm "저항 길이 (실측)"
+
+  // 콘덴서 네 개를 왼쪽부터 C1, C2, C4, C3 순서로 5 mm 간격으로 세운다.
+  let gap = 5 mm
+  let row = (c1_d + c2_d + c4_d + c3_d + 3 * gap) / 2
+  let c1_x = -row + c1_d / 2
+  let c2_x = -row + c1_d + gap + c2_d / 2
+  let c4_x = -row + c1_d + c2_d + 2 * gap + c4_d / 2
+  let c3_x = row - c3_d / 2
+  let caps_y = -3 mm
+  // 콘덴서 다리는 몸통 끝에서 4 mm, 저항 다리는 3 mm 떨어져 꺾인다.
+  let c_out = 4 mm
+  let r_out = 3 mm
+  let l1_x = -25 mm
+  let l1_y = 66 mm
+  let l2_x = 40 mm
+  let l2_y = -72 mm
+  let r_y = 64 mm
+  let r1_x = 17 mm
+  let r2_x = 32 mm
+  let r3_x = 47 mm
+  let strip_x = -21 mm
+  let strip_y = -84 mm
+  let pole = 9.8 mm
+  // 타이는 몸통에서 0.65 mm 떨어진 곳을 지난다.
+  let tie = 0.65 mm
+  let l1_lead = l1_d / 2 + 0.4 mm
+  let l1_in = l1_bore / 2 - tie
+  let l1_out = l1_d / 2 + tie
+  let tie_l2 = 6 mm
+
+  sketch plan on xy { outline = rect(width, length) }
+  // 부품을 모두 얹는 얇은 합판. 윗면이 부품 면이고, 배선은 뒷면에서 한다.
+  panel = extrude(plan, t, down: true)
+  // 뒤판에 고정하는 나사 구멍 네 개.
+  screw_holes = hole(panel.top, at: [[-screw_x, screw_y], [screw_x, screw_y], [-screw_x, -screw_y], [screw_x, -screw_y]], d: 4 mm)
+  // 부품 다리가 뒷면으로 나가는 구멍.
+  coil_leads = hole(panel.top, at: [[l1_x + l1_lead * cos(262 deg), l1_y + l1_lead * sin(262 deg)], [l1_x + l1_lead * cos(290 deg), l1_y + l1_lead * sin(290 deg)], [l2_x - l2_h / 2 - 0.4 mm, l2_y + l2_d / 3], [l2_x - l2_h / 2 - 0.4 mm, l2_y - l2_d / 3]], d: 2.5 mm)
+  cap_leads = hole(panel.top, at: [[c1_x, caps_y + c1_l / 2 + c_out], [c1_x, caps_y - c1_l / 2 - c_out], [c2_x, caps_y + c2_l / 2 + c_out], [c2_x, caps_y - c2_l / 2 - c_out], [c3_x, caps_y + c3_l / 2 + c_out], [c3_x, caps_y - c3_l / 2 - c_out], [c4_x, caps_y + c4_l / 2 + c_out], [c4_x, caps_y - c4_l / 2 - c_out]], d: 2.5 mm)
+  resistor_leads = hole(panel.top, at: [[r1_x, r_y + r_l / 2 + r_out], [r1_x, r_y - r_l / 2 - r_out], [r2_x, r_y + r_l / 2 + r_out], [r2_x, r_y - r_l / 2 - r_out], [r3_x, r_y + r_l / 2 + r_out], [r3_x, r_y - r_l / 2 - r_out]], d: 2.5 mm)
+  // 단자대에서 뒷면으로 가는 선 구멍 여섯 개.
+  strip_leads = hole(panel.top, at: [[strip_x - 2.5 * pole, strip_y + 15 mm], [strip_x - 1.5 * pole, strip_y + 15 mm], [strip_x - 0.5 * pole, strip_y + 15 mm], [strip_x + 0.5 * pole, strip_y + 15 mm], [strip_x + 1.5 * pole, strip_y + 15 mm], [strip_x + 2.5 * pole, strip_y + 15 mm]], d: 3.5 mm)
+  // 케이블 타이가 지나는 구멍. 부품마다 양옆에 하나씩이다.
+  cap_ties = hole(panel.top, at: [[c1_x - c1_d / 2 - tie, caps_y + 7 mm], [c1_x + c1_d / 2 + tie, caps_y + 7 mm], [c2_x - c2_d / 2 - tie, caps_y - 7 mm], [c2_x + c2_d / 2 + tie, caps_y - 7 mm], [c4_x - c4_d / 2 - tie, caps_y + 7 mm], [c4_x + c4_d / 2 + tie, caps_y + 7 mm], [c3_x - c3_d / 2 - tie, caps_y - 7 mm], [c3_x + c3_d / 2 + tie, caps_y - 7 mm]], d: 3.5 mm)
+  coil_ties = hole(panel.top, at: [[l1_x + l1_in, l1_y], [l1_x + l1_out, l1_y], [l1_x - l1_in / 2, l1_y + l1_in * sin(60 deg)], [l1_x - l1_out / 2, l1_y + l1_out * sin(60 deg)], [l1_x - l1_in / 2, l1_y - l1_in * sin(60 deg)], [l1_x - l1_out / 2, l1_y - l1_out * sin(60 deg)], [l2_x - l2_h / 2 - tie, l2_y + tie_l2], [l2_x + l2_h / 2 + tie, l2_y + tie_l2], [l2_x - l2_h / 2 - tie, l2_y - tie_l2], [l2_x + l2_h / 2 + tie, l2_y - tie_l2]], d: 3.5 mm)
+  strip_ties = hole(panel.top, at: [[strip_x - 2 * pole, strip_y + 9 mm + tie], [strip_x - 2 * pole, strip_y - 9 mm - tie], [strip_x + 2 * pole, strip_y + 9 mm + tie], [strip_x + 2 * pole, strip_y - 9 mm - tie]], d: 3.5 mm)
+
+  sketch label_plan on panel.top {
+    names = text("L1", height: 6 mm, at: [-53 mm, 88 mm], align: center) + text("L2", height: 6 mm, at: [18 mm, l2_y], align: center)
+    caps = text("C1", height: 5 mm, at: [c1_x, -43 mm], align: center) + text("C2", height: 5 mm, at: [c2_x, -43 mm], align: center) + text("C4", height: 5 mm, at: [c4_x, -43 mm], align: center) + text("C3", height: 5 mm, at: [c3_x - 4 mm, -36 mm], align: center)
+    resistors = text("R1", height: 4.5 mm, at: [r1_x, 93.5 mm], align: center) + text("R2", height: 4.5 mm, at: [r2_x, 93.5 mm], align: center) + text("R3", height: 4.5 mm, at: [r3_x, 93.5 mm], align: center)
+    amp = text("A+", height: 4.5 mm, at: [strip_x - 0.5 * pole, strip_y + 19 mm], align: center) + text("A-", height: 4.5 mm, at: [strip_x + 0.5 * pole, strip_y + 19 mm], align: center)
+    woofer = text("W+", height: 4.5 mm, at: [strip_x - 2.5 * pole, strip_y + 19 mm], align: center) + text("W-", height: 4.5 mm, at: [strip_x - 1.5 * pole, strip_y + 19 mm], align: center)
+    tweeter = text("T+", height: 4.5 mm, at: [strip_x + 1.5 * pole, strip_y + 19 mm], align: center) + text("T-", height: 4.5 mm, at: [strip_x + 2.5 * pole, strip_y + 19 mm], align: center)
+  }
+  // rough: 유성펜으로 적는 이름이다. 보이게 하려고 0.2 mm 깊이로 그렸다.
+  labels = cut(label_plan, depth: 0.2 mm)
+  color labels.floor "#1f2326"
+
+  frame mount = place(origin: [0, 0, -t - standoff], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: panel.top)
+  frame spacer_seats = axis(screw_holes, at: panel.bottom)
+  frame l1_seat = place(origin: [l1_x, l1_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame l2_seat = place(origin: [l2_x, l2_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c1_seat = place(origin: [c1_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c2_seat = place(origin: [c2_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c3_seat = place(origin: [c3_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c4_seat = place(origin: [c4_x, caps_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame r1_seat = place(origin: [r1_x, r_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame r2_seat = place(origin: [r2_x, r_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame r3_seat = place(origin: [r3_x, r_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame strip_seat = place(origin: [strip_x, strip_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c1_tie = place(origin: [c1_x, caps_y + 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c2_tie = place(origin: [c2_x, caps_y - 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c3_tie = place(origin: [c3_x, caps_y - 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c4_tie = place(origin: [c4_x, caps_y + 7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame l1_tie_a = place(origin: [l1_x + (l1_in + l1_out) / 2, l1_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame l1_tie_b = place(origin: [l1_x - (l1_in + l1_out) / 4, l1_y + (l1_in + l1_out) / 2 * sin(60 deg), 0], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
+  frame l1_tie_c = place(origin: [l1_x - (l1_in + l1_out) / 4, l1_y - (l1_in + l1_out) / 2 * sin(60 deg), 0], z: [0, 0, 1], x: [cos(240 deg), sin(240 deg), 0])
+  frame l2_tie_a = place(origin: [l2_x, l2_y + tie_l2, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame l2_tie_b = place(origin: [l2_x, l2_y - tie_l2, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame strip_tie_a = place(origin: [strip_x - 2 * pole, strip_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame strip_tie_b = place(origin: [strip_x + 2 * pole, strip_y, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

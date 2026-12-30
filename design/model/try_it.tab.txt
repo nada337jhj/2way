@@ -1,0 +1,1879 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.162",
+ "physics": 8,
+ "result": "fb",
+ "place": "living_room",
+ "let": {
+  "duct_area": "port_shelf.xsize * (port_shelf.zmin - bottom.zmax)",
+  "duct_long": "port_shelf.ysize - main.duct_lip / 2 + 1.84 * sqrt(duct_area / 3.1416)",
+  "air": "(right_side.xmin - left_side.xmax) * (back.ymin - baffle.ymax) * (top.zmin - bottom.zmax) - port_shelf.xsize * port_shelf.ysize * (port_shelf.zmax - bottom.zmax) - front_brace.volume - back_brace.volume - woofer.volume - network.volume",
+  "fb": "343 m/s / 6.2832 * sqrt(duct_area / (air * duct_long))"
+ },
+ "props": {
+  "cone": {
+   "on": "woofer",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "17 mm",
+       "-20.6 mm"
+      ],
+      [
+       "53 mm",
+       "4 mm"
+      ],
+      [
+       "54.4 mm",
+       "4 mm"
+      ],
+      [
+       "54.4 mm",
+       "2.6 mm"
+      ],
+      [
+       "17 mm",
+       "-23 mm"
+      ]
+     ],
+     "color": "#c9a765",
+     "material": "linen",
+     "ghost": true
+    },
+    {
+     "lathe": [
+      [
+       0,
+       "-9.4 mm"
+      ],
+      [
+       "7 mm",
+       "-10.4 mm"
+      ],
+      [
+       "14 mm",
+       "-13.2 mm"
+      ],
+      [
+       "20.6 mm",
+       "-16.6 mm"
+      ],
+      [
+       "20.6 mm",
+       "-20 mm"
+      ],
+      [
+       0,
+       "-20 mm"
+      ]
+     ],
+     "color": "#24262a",
+     "material": "rubber",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "title": "거실에서 듣기",
+   "duration": "12 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "woofer.xsize > 160 mm",
+    "all.zsize < 1200 mm",
+    "plinth.xsize < 440 mm"
+   ],
+   "readouts": [
+    {
+     "name": "저음 공진 (통+덕트, 계산값)",
+     "text": "{fb / 1 Hz:0} Hz"
+    }
+   ],
+   "props": {
+    "twin": {
+     "shapes": [
+      {
+       "box": [
+        "right_side.xmax - left_side.xmin",
+        "back.ymax - baffle.ymax",
+        "left_side.zsize"
+       ],
+       "at": [
+        0,
+        "(back.ymax + baffle.ymax) / 2",
+        "(left_side.zmin + left_side.zmax) / 2"
+       ],
+       "color": "#cf9f63",
+       "material": "plywood"
+      },
+      {
+       "box": [
+        "baffle.xsize",
+        "baffle.ysize",
+        "baffle.zsize"
+       ],
+       "at": [
+        0,
+        "(baffle.ymin + baffle.ymax) / 2",
+        "(baffle.zmin + baffle.zmax) / 2"
+       ],
+       "round": "6 mm",
+       "color": "#2f4a40",
+       "material": "plywood",
+       "finish": "matte"
+      },
+      {
+       "box": [
+        "port_shelf.xsize",
+        "2 mm",
+        "port_shelf.zmin - bottom.zmax"
+       ],
+       "at": [
+        0,
+        "left_side.ymin - 0.6 mm",
+        "(port_shelf.zmin + bottom.zmax) / 2"
+       ],
+       "color": "#0d0d0e",
+       "material": "plywood",
+       "finish": "matte",
+       "ghost": true
+      },
+      {
+       "box": [
+        "plinth.xsize",
+        "plinth.ysize",
+        "plinth.zsize"
+       ],
+       "at": [
+        0,
+        0,
+        "(plinth.zmin + plinth.zmax) / 2"
+       ],
+       "round": "3 mm",
+       "color": "#2f4a40",
+       "material": "steel",
+       "finish": "matte"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "10 mm"
+       ],
+       "at": [
+        "plinth.xmin + 25 mm",
+        "plinth.ymin + 25 mm",
+        "5 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "10 mm"
+       ],
+       "at": [
+        "plinth.xmin + 25 mm",
+        "plinth.ymax - 25 mm",
+        "5 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "10 mm"
+       ],
+       "at": [
+        "plinth.xmax - 25 mm",
+        "plinth.ymin + 25 mm",
+        "5 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "10 mm"
+       ],
+       "at": [
+        "plinth.xmax - 25 mm",
+        "plinth.ymax - 25 mm",
+        "5 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "lathe": [
+        [
+         "54 mm",
+         "-2 mm"
+        ],
+        [
+         "54 mm",
+         "4 mm"
+        ],
+        [
+         "63.7 mm",
+         "11 mm"
+        ],
+        [
+         "74 mm",
+         "4 mm"
+        ],
+        [
+         "75 mm",
+         "0.6 mm"
+        ],
+        [
+         "82.5 mm",
+         "0.6 mm"
+        ],
+        [
+         "82.5 mm",
+         "-2 mm"
+        ]
+       ],
+       "at": [
+        0,
+        "baffle.ymin",
+        "woofer.zmin + woofer.zsize / 2"
+       ],
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#24262a",
+       "material": "rubber",
+       "ghost": true
+      },
+      {
+       "cylinder": [
+        "45 mm",
+        "3 mm"
+       ],
+       "at": [
+        0,
+        "baffle.ymin",
+        "tweeter.zmin + tweeter.zsize / 2"
+       ],
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#2b2d31",
+       "material": "aluminum",
+       "ghost": true
+      },
+      {
+       "cylinder": [
+        "28 mm",
+        "4 mm"
+       ],
+       "at": [
+        0,
+        "baffle.ymin - 0.4 mm",
+        "tweeter.zmin + tweeter.zsize / 2"
+       ],
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#8f5a48",
+       "material": "copper",
+       "ghost": true
+      }
+     ],
+     "at": [
+      "1680 mm",
+      0,
+      0
+     ],
+     "mass": "29 kg"
+    },
+    "twin_cone": {
+     "on": "twin",
+     "at": [
+      0,
+      "baffle.ymin",
+      "woofer.zmin + woofer.zsize / 2"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "shapes": [
+      {
+       "lathe": [
+        [
+         "17 mm",
+         "0.6 mm"
+        ],
+        [
+         "17 mm",
+         "1.2 mm"
+        ],
+        [
+         "53 mm",
+         "5 mm"
+        ],
+        [
+         "54.4 mm",
+         "5 mm"
+        ],
+        [
+         "54.4 mm",
+         "0.6 mm"
+        ]
+       ],
+       "color": "#c9a765",
+       "material": "linen",
+       "ghost": true
+      },
+      {
+       "lathe": [
+        [
+         0,
+         "6 mm"
+        ],
+        [
+         "7 mm",
+         "5.6 mm"
+        ],
+        [
+         "14 mm",
+         "4 mm"
+        ],
+        [
+         "20.6 mm",
+         "2 mm"
+        ],
+        [
+         "20.6 mm",
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "color": "#24262a",
+       "material": "rubber",
+       "ghost": true
+      }
+     ]
+    },
+    "console": {
+     "at": [
+      "790 mm",
+      "60 mm",
+      0
+     ],
+     "mass": "38 kg",
+     "material": "oak",
+     "shapes": [
+      {
+       "box": [
+        "980 mm",
+        "380 mm",
+        "320 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "310 mm"
+       ],
+       "round": "6 mm"
+      },
+      {
+       "box": [
+        "470 mm",
+        "6 mm",
+        "280 mm"
+       ],
+       "at": [
+        "-240 mm",
+        "-192 mm",
+        "310 mm"
+       ],
+       "material": "walnut"
+      },
+      {
+       "box": [
+        "470 mm",
+        "6 mm",
+        "280 mm"
+       ],
+       "at": [
+        "240 mm",
+        "-192 mm",
+        "310 mm"
+       ],
+       "material": "walnut"
+      },
+      {
+       "cylinder": [
+        "30 mm",
+        "150 mm"
+       ],
+       "at": [
+        "-430 mm",
+        "-140 mm",
+        "75 mm"
+       ]
+      },
+      {
+       "cylinder": [
+        "30 mm",
+        "150 mm"
+       ],
+       "at": [
+        "-430 mm",
+        "140 mm",
+        "75 mm"
+       ]
+      },
+      {
+       "cylinder": [
+        "30 mm",
+        "150 mm"
+       ],
+       "at": [
+        "430 mm",
+        "-140 mm",
+        "75 mm"
+       ]
+      },
+      {
+       "cylinder": [
+        "30 mm",
+        "150 mm"
+       ],
+       "at": [
+        "430 mm",
+        "140 mm",
+        "75 mm"
+       ]
+      }
+     ]
+    },
+    "amp": {
+     "at": [
+      "1020 mm",
+      "60 mm",
+      "470 mm"
+     ],
+     "mass": "9 kg",
+     "material": "aluminum",
+     "shapes": [
+      {
+       "box": [
+        "420 mm",
+        "290 mm",
+        "100 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "58 mm"
+       ],
+       "round": "4 mm"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "8 mm"
+       ],
+       "at": [
+        "-170 mm",
+        "-110 mm",
+        "4 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "8 mm"
+       ],
+       "at": [
+        "-170 mm",
+        "110 mm",
+        "4 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "8 mm"
+       ],
+       "at": [
+        "170 mm",
+        "-110 mm",
+        "4 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "8 mm"
+       ],
+       "at": [
+        "170 mm",
+        "110 mm",
+        "4 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "52 mm",
+        "24 mm"
+       ],
+       "at": [
+        "130 mm",
+        "-157 mm",
+        "58 mm"
+       ],
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "finish": "metal"
+      },
+      {
+       "box": [
+        "150 mm",
+        "3 mm",
+        "36 mm"
+       ],
+       "at": [
+        "-60 mm",
+        "-146 mm",
+        "58 mm"
+       ],
+       "color": "#ffb45a",
+       "finish": "glow"
+      }
+     ]
+    },
+    "deck": {
+     "at": [
+      "545 mm",
+      "60 mm",
+      "470 mm"
+     ],
+     "mass": "6 kg",
+     "material": "walnut",
+     "shapes": [
+      {
+       "box": [
+        "440 mm",
+        "340 mm",
+        "60 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "42 mm"
+       ],
+       "round": "5 mm"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "12 mm"
+       ],
+       "at": [
+        "-180 mm",
+        "-130 mm",
+        "6 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "12 mm"
+       ],
+       "at": [
+        "-180 mm",
+        "130 mm",
+        "6 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "12 mm"
+       ],
+       "at": [
+        "180 mm",
+        "-130 mm",
+        "6 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "40 mm",
+        "12 mm"
+       ],
+       "at": [
+        "180 mm",
+        "130 mm",
+        "6 mm"
+       ],
+       "material": "rubber"
+      },
+      {
+       "cylinder": [
+        "300 mm",
+        "14 mm"
+       ],
+       "at": [
+        "-40 mm",
+        0,
+        "80 mm"
+       ],
+       "color": "#16161a",
+       "material": "plastic",
+       "finish": "gloss"
+      },
+      {
+       "cylinder": [
+        "100 mm",
+        "15 mm"
+       ],
+       "at": [
+        "-40 mm",
+        0,
+        "80.6 mm"
+       ],
+       "color": "#d8572a",
+       "material": "paper"
+      },
+      {
+       "tube": [
+        [
+         "170 mm",
+         "120 mm",
+         "95 mm"
+        ],
+        [
+         "170 mm",
+         "-40 mm",
+         "98 mm"
+        ],
+        [
+         "95 mm",
+         "-85 mm",
+         "92 mm"
+        ]
+       ],
+       "d": "8 mm",
+       "material": "aluminum"
+      }
+     ]
+    }
+   },
+   "actors": {
+    "ann": {
+     "model": "woman",
+     "at": [
+      "860 mm",
+      "-400 mm",
+      0
+     ],
+     "facing": "-112 deg",
+     "pose": "stand",
+     "poses": {
+      "groove_l": {
+       "hips": [
+        0,
+        "90 mm",
+        "860 mm"
+       ],
+       "chest": [
+        "15 mm",
+        "40 mm",
+        "1200 mm"
+       ],
+       "hand_l": [
+        "250 mm",
+        "330 mm",
+        "1150 mm"
+       ],
+       "hand_r": [
+        "260 mm",
+        "-120 mm",
+        "1020 mm"
+       ],
+       "foot_l": [
+        0,
+        "150 mm",
+        "80 mm"
+       ],
+       "foot_r": [
+        0,
+        "-150 mm",
+        "80 mm"
+       ]
+      },
+      "groove_r": {
+       "hips": [
+        0,
+        "-90 mm",
+        "860 mm"
+       ],
+       "chest": [
+        "15 mm",
+        "-40 mm",
+        "1200 mm"
+       ],
+       "hand_l": [
+        "260 mm",
+        "120 mm",
+        "1020 mm"
+       ],
+       "hand_r": [
+        "250 mm",
+        "-330 mm",
+        "1150 mm"
+       ],
+       "foot_l": [
+        0,
+        "150 mm",
+        "80 mm"
+       ],
+       "foot_r": [
+        0,
+        "-150 mm",
+        "80 mm"
+       ]
+      },
+      "up_l": {
+       "hips": [
+        0,
+        "100 mm",
+        "850 mm"
+       ],
+       "chest": [
+        "15 mm",
+        "20 mm",
+        "1190 mm"
+       ],
+       "hand_l": [
+        "120 mm",
+        "420 mm",
+        "1620 mm"
+       ],
+       "hand_r": [
+        "180 mm",
+        "-60 mm",
+        "1560 mm"
+       ],
+       "foot_l": [
+        0,
+        "150 mm",
+        "80 mm"
+       ],
+       "foot_r": [
+        0,
+        "-150 mm",
+        "80 mm"
+       ]
+      },
+      "up_r": {
+       "hips": [
+        0,
+        "-100 mm",
+        "850 mm"
+       ],
+       "chest": [
+        "15 mm",
+        "-20 mm",
+        "1190 mm"
+       ],
+       "hand_l": [
+        "180 mm",
+        "60 mm",
+        "1560 mm"
+       ],
+       "hand_r": [
+        "120 mm",
+        "-420 mm",
+        "1620 mm"
+       ],
+       "foot_l": [
+        0,
+        "150 mm",
+        "80 mm"
+       ],
+       "foot_r": [
+        0,
+        "-150 mm",
+        "80 mm"
+       ]
+      }
+     }
+    },
+    "cat": {
+     "model": "cat",
+     "at": [
+      "500 mm",
+      "-360 mm",
+      0
+     ],
+     "facing": "165 deg",
+     "pose": "sleep"
+    }
+   },
+   "sounds": {
+    "tune": [
+     {
+      "wave": "sine",
+      "t": [
+       "0.00 s",
+       "1.20 s",
+       "2.40 s",
+       "3.60 s"
+      ],
+      "for": "0.22 s",
+      "frequency": [
+       "130 Hz",
+       "fb"
+      ],
+      "level": [
+       0.5,
+       0
+      ]
+     },
+     {
+      "wave": "noise",
+      "t": [
+       "0.30 s",
+       "0.90 s",
+       "1.50 s",
+       "2.10 s",
+       "2.70 s",
+       "3.30 s",
+       "3.90 s",
+       "4.50 s"
+      ],
+      "for": "0.05 s",
+      "frequency": "7 kHz",
+      "level": [
+       0.08,
+       0
+      ]
+     },
+     {
+      "wave": "sine",
+      "t": [
+       "0.00 s",
+       "0.90 s",
+       "1.80 s"
+      ],
+      "for": "0.5 s",
+      "frequency": "110 Hz",
+      "level": [
+       0.4,
+       0.25,
+       0
+      ]
+     },
+     {
+      "wave": "sine",
+      "t": [
+       "2.40 s",
+       "3.30 s",
+       "4.20 s"
+      ],
+      "for": "0.5 s",
+      "frequency": "87.3 Hz",
+      "level": [
+       0.42,
+       0.26,
+       0
+      ]
+     },
+     {
+      "wave": "sine",
+      "t": [
+       "0.00 s",
+       "0.90 s",
+       "2.40 s",
+       "3.90 s"
+      ],
+      "for": "0.42 s",
+      "frequency": "440 Hz",
+      "level": [
+       0.2,
+       0.08,
+       0
+      ]
+     },
+     {
+      "wave": "sine",
+      "t": [
+       "0.30 s",
+       "1.20 s",
+       "2.10 s",
+       "2.70 s",
+       "4.20 s"
+      ],
+      "for": "0.42 s",
+      "frequency": "523 Hz",
+      "level": [
+       0.2,
+       0.08,
+       0
+      ]
+     },
+     {
+      "wave": "sine",
+      "t": [
+       "0.60 s",
+       "1.50 s",
+       "3.00 s",
+       "3.60 s"
+      ],
+      "for": "0.42 s",
+      "frequency": "659 Hz",
+      "level": [
+       0.2,
+       0.08,
+       0
+      ]
+     },
+     {
+      "wave": "sine",
+      "t": [
+       "1.80 s",
+       "3.30 s",
+       "4.50 s"
+      ],
+      "for": "0.42 s",
+      "frequency": "784 Hz",
+      "level": [
+       0.2,
+       0.08,
+       0
+      ]
+     }
+    ]
+   },
+   "camera": {
+    "from": [
+     "-30 deg",
+     "7 deg"
+    ],
+    "at": [
+     "560 mm",
+     "-150 mm",
+     "770 mm"
+    ],
+    "span": "2950 mm"
+   },
+   "steps": [
+    {
+     "t": "0.40 s",
+     "push": [
+      "amp",
+      "130 mm",
+      "-169 mm",
+      "58 mm"
+     ],
+     "force": [
+      0,
+      "2 N",
+      0
+     ],
+     "button": "음악 틀기",
+     "for": "0.3 s"
+    },
+    {
+     "t": "1.20 s",
+     "sound": "tune"
+    },
+    {
+     "t": "1.20 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "1.20 s",
+     "actor": "ann",
+     "pose": "groove_l"
+    },
+    {
+     "t": "1.21 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "1.27 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "1.28 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "1.50 s",
+     "actor": "cat",
+     "pose": "sit",
+     "look": "design"
+    },
+    {
+     "t": "1.80 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "1.80 s",
+     "actor": "ann",
+     "pose": "groove_r"
+    },
+    {
+     "t": "1.81 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "1.87 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "1.88 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "2.40 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "2.40 s",
+     "actor": "ann",
+     "pose": "groove_l"
+    },
+    {
+     "t": "2.41 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "2.47 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "2.48 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "3.00 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "3.00 s",
+     "actor": "ann",
+     "pose": "groove_r"
+    },
+    {
+     "t": "3.01 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "3.07 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "3.08 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "3.60 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "3.60 s",
+     "actor": "ann",
+     "pose": "up_l"
+    },
+    {
+     "t": "3.61 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "3.67 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "3.68 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "4.20 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "4.20 s",
+     "actor": "ann",
+     "pose": "up_r"
+    },
+    {
+     "t": "4.21 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "4.27 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "4.28 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "4.80 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "4.80 s",
+     "actor": "ann",
+     "pose": "up_l"
+    },
+    {
+     "t": "4.81 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "4.87 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "4.88 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "5.40 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "5.40 s",
+     "actor": "ann",
+     "pose": "up_r"
+    },
+    {
+     "t": "5.41 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "5.47 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "5.48 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "6.00 s",
+     "sound": "tune"
+    },
+    {
+     "t": "6.00 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "6.00 s",
+     "actor": "ann",
+     "pose": "groove_l"
+    },
+    {
+     "t": "6.01 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "6.07 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "6.08 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "6.60 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "6.60 s",
+     "actor": "ann",
+     "pose": "groove_r"
+    },
+    {
+     "t": "6.61 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "6.67 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "6.68 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "7.20 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "7.20 s",
+     "actor": "ann",
+     "pose": "groove_l"
+    },
+    {
+     "t": "7.21 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "7.27 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "7.28 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "7.80 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "7.80 s",
+     "actor": "ann",
+     "pose": "groove_r"
+    },
+    {
+     "t": "7.81 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "7.87 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "7.88 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "8.40 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "8.40 s",
+     "actor": "ann",
+     "pose": "up_l"
+    },
+    {
+     "t": "8.41 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "8.47 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "8.48 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "9.00 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "9.00 s",
+     "actor": "ann",
+     "pose": "up_r"
+    },
+    {
+     "t": "9.01 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "9.07 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "9.08 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "9.60 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "9.60 s",
+     "actor": "ann",
+     "pose": "up_l"
+    },
+    {
+     "t": "9.61 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "4 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "9.67 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "9.68 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "10.20 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "10.20 s",
+     "actor": "ann",
+     "pose": "up_r"
+    },
+    {
+     "t": "10.21 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "for": "0.06 s"
+    },
+    {
+     "t": "10.27 s",
+     "change": "cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "10.28 s",
+     "change": "twin_cone",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "for": "0.16 s"
+    },
+    {
+     "t": "10.80 s",
+     "actor": "ann",
+     "pose": "clap"
+    }
+   ]
+  },
+  {
+   "title": "옆에서 밀기",
+   "duration": "6 s",
+   "expect": [
+    "design may tip"
+   ],
+   "inputs": [
+    "900 mm < all.zsize < 1200 mm"
+   ],
+   "sliders": [
+    {
+     "name": "미는 힘",
+     "id": "shove",
+     "range": [
+      "10 N",
+      "100 N"
+     ],
+     "value": "45 N",
+     "step": "5 N",
+     "shownAs": "force"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "기울기",
+     "tilt": "design"
+    }
+   ],
+   "grips": {},
+   "camera": {
+    "from": [
+     "-22 deg",
+     "8 deg"
+    ],
+    "at": [
+     "150 mm",
+     0,
+     "560 mm"
+    ],
+    "span": "2100 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1 s",
+     "push": [
+      "design",
+      "left_side.xmin",
+      0,
+      "top.zmax - 60 mm"
+     ],
+     "force": [
+      "shove",
+      0,
+      0
+     ],
+     "ramp": "0.3 s",
+     "reach": "400 mm",
+     "button": "손으로 밀기"
+    }
+   ]
+  },
+  {
+   "title": "앞에서 밀기",
+   "duration": "6 s",
+   "expect": [
+    "design may tip"
+   ],
+   "inputs": [
+    "900 mm < all.zsize < 1200 mm"
+   ],
+   "sliders": [
+    {
+     "name": "미는 힘",
+     "id": "shove",
+     "range": [
+      "10 N",
+      "100 N"
+     ],
+     "value": "45 N",
+     "step": "5 N",
+     "shownAs": "force"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "기울기",
+     "tilt": "design"
+    }
+   ],
+   "grips": {},
+   "camera": {
+    "from": [
+     "62 deg",
+     "8 deg"
+    ],
+    "at": [
+     0,
+     "150 mm",
+     "560 mm"
+    ],
+    "span": "2100 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1 s",
+     "push": [
+      "design",
+      0,
+      "baffle.ymin",
+      "top.zmax - 60 mm"
+     ],
+     "force": [
+      0,
+      "shove",
+      0
+     ],
+     "ramp": "0.3 s",
+     "reach": "400 mm",
+     "button": "앞에서 밀기"
+    }
+   ]
+  }
+ ]
+}

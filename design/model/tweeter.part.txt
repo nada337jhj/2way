@@ -1,0 +1,26 @@
+partdown 3
+part "트위터 TAM" {
+  // rough: 제조사 시트에 치수가 없어 사진 비율로 잡은 모양이다. 실물을 재서 고친다.
+  material "Aluminum and plastic" (density: 2000 kg/m3)
+  color "#2b2d31"
+  bought
+  designation ""
+
+  param rim_d = 45 mm in 36..58 mm "테두리 지름 (실측)"
+  param rim_t = 3 mm in 1..6 mm "테두리 두께 (실측)"
+  param body_d = 40 mm in 28..54 mm "몸통 지름 (실측)"
+  param depth = 16 mm in 8..30 mm "매입 깊이 (실측)"
+
+  sketch body_plan on xy { body = circle(d: body_d) }
+  // 자석이 든 뒤쪽 몸통.
+  body = extrude(body_plan, depth, down: true)
+  sketch rim_plan on xy { rim = circle(d: rim_d) }
+  // 앞판 홈에 앉는 테두리.
+  rim = extrude(rim_plan, rim_t)
+  sketch bowl_half on xz { bowl = path([0, rim_t + 1 mm], line([15.5 mm, rim_t + 1 mm]), line([14 mm, rim_t - 1.5 mm]), arc([4 mm, rim_t - 5 mm], through: [9 mm, rim_t - 4.6 mm]), arc([0, rim_t - 3 mm], through: [1.8 mm, rim_t - 3.6 mm])) }
+  // M자 단면의 뒤집힌 돔.
+  dome = cut(bowl_half, axis: y)
+  color dome.walls "#8f5a48"
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

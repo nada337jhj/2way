@@ -1,0 +1,17 @@
+partdown 3
+part "윗판" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#cf9f63"
+  made by saw then coat
+  or made by cnc_router then coat
+
+  param width = 174 mm in 150..260 mm "안쪽 폭"
+  param depth = 222 mm in 180..300 mm "안쪽 깊이"
+  param t = 18 mm in 15..21 mm "판재 두께"
+
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2]) }
+  // 옆판 사이, 뒤판 앞에 끼워 붙인다.
+  panel = extrude(plan, t)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
