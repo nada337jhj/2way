@@ -51,7 +51,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   use baffle = part("baffle.part", height: face_h, width: width, t: t, woofer_z: woofer_z - face_z, tweeter_z: tweeter_z - face_z)
   use woofer = part("woofer.part")
   use tweeter = part("tweeter.part")
-  // why: 유닛은 이미 있고 네트워크를 새로 만들기로 해서, 키트의 네트워크 대신 직접 만드는 판을 쓴다.
+  // why: 새 네트워크 부품이 비싸서, 가지고 있는 키트의 네트워크에 부품 세 개만 더한 판을 쓴다.
   use network = assembly("network.asm")
   // why: 사용자는 네트워크 판을 단자판이 아니라 통 안쪽 바닥(덕트 판 윗면)에 고정하기로 했다. 단자판을 떼어도 판은 그대로 있다.
   use rear_blocks = part("board_block.part", copies: 2, t: t)
@@ -61,7 +61,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   use slot_washers = part("soft_washer.part", copies: 2)
   use wing_screws = part("wing_screw.part", copies: 2)
   use slot_screws = part("pan_screw.part", copies: 2, d: 3.5 mm, length: 16 mm)
-  // why: 사용자가 둥근 단자 컵 대신 조금 더 큰 네모난 단자판을 골랐다. 떼면 고음 조절 자리에 손이 닿는다.
+  // why: 사용자가 둥근 단자 컵 대신 조금 더 큰 네모난 단자판을 골랐다. 떼면 키트 네트워크의 고음 스위치에 손이 닿는다.
   use plate_gasket = part("plate_gasket.part", height: open_h + 45 mm, open_w: open_w + 1 mm, open_h: open_h + 1 mm, screw_y: rim_y)
   use terminal_plate = part("terminal_plate.part", height: open_h + 45 mm, screw_y: rim_y)
   use post_red = part("post_red.part")

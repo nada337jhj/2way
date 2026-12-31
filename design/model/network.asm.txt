@@ -1,85 +1,52 @@
 partdown 3
-assembly "네트워크 (직접 제작)" {
-  // rough: 부품의 실제 크기를 아직 모른다. 산 뒤 재서 아래 값을 고치면 판의 구멍도 함께 움직인다.
-  param l1_d = 60 mm in 45..62 mm "L1 지름 (실측)"
-  param l1_h = 30 mm in 15..40 mm "L1 두께 (실측)"
-  param l1_bore = 25 mm in 15..35 mm "L1 안지름 (실측)"
-  param l2_d = 40 mm in 35..44 mm "L2 지름 (실측)"
-  param l2_h = 22 mm in 15..30 mm "L2 두께 (실측)"
-  param l2_bore = 25 mm in 15..30 mm "L2 안지름 (실측)"
-  param c1_d = 22 mm in 14..24 mm "C1 지름 (실측)"
-  param c1_l = 45 mm in 25..52 mm "C1 길이 (실측)"
-  param c2_d = 26 mm in 14..28 mm "C2 지름 (실측)"
-  param c2_l = 48 mm in 25..52 mm "C2 길이 (실측)"
-  param c3_d = 17 mm in 10..24 mm "C3 지름 (실측)"
-  param c3_l = 36 mm in 20..40 mm "C3 길이 (실측)"
-  param c4_d = 28 mm in 14..30 mm "C4 지름 (실측)"
-  param c4_l = 50 mm in 25..52 mm "C4 길이 (실측)"
+assembly "네트워크 (키트 개조)" {
+  // rough: 키트 네트워크는 판매처에 적힌 크기이고, 나머지 부품은 어림한 크기다. 실물을 재서 아래 값을 고치면 판의 구멍도 함께 움직인다.
+  param kit_w = 60 mm in 55..64 mm "키트 네트워크 폭 (실측)"
+  param kit_l = 86 mm in 78..90 mm "키트 네트워크 길이 (실측)"
+  param kit_h = 29 mm in 24..34 mm "키트 네트워크 높이 (실측)"
+  param coil_d = 40 mm in 35..44 mm "코일 지름 (실측)"
+  param coil_h = 22 mm in 15..30 mm "코일 두께 (실측)"
+  param coil_bore = 25 mm in 15..30 mm "코일 안지름 (실측)"
+  param cap_d = 18 mm in 12..28 mm "콘덴서 지름 (실측)"
+  param cap_l = 38 mm in 25..52 mm "콘덴서 길이 (실측)"
   param r_l = 48 mm in 40..50 mm "저항 길이 (실측)"
   param board_t = 6 mm in 5..9 mm "판 두께"
   param standoff = 18 mm in 15..21 mm "덕트 판에서 띄우는 높이"
 
   // 세운 코일을 묶는 타이는 안쪽 구멍의 둥근 바닥 위로 지난다.
-  let l2_tie_h = l2_d / 2 - sqrt(l2_bore * l2_bore / 4 - 53 mm2)
+  let coil_tie_h = coil_d / 2 - sqrt(coil_bore * coil_bore / 4 - 53 mm2)
 
-  use board = part("network_board.part", t: board_t, standoff: standoff, l1_d: l1_d, l1_bore: l1_bore, l2_h: l2_h, l2_d: l2_d, c1_d: c1_d, c1_l: c1_l, c2_d: c2_d, c2_l: c2_l, c3_d: c3_d, c3_l: c3_l, c4_d: c4_d, c4_l: c4_l, r_l: r_l)
-  // 우퍼 쪽: L1 0.82 mH, C1 10 µF, R1 3.3 Ω과 C2 15 µF.
-  use l1 = part("coil_flat.part", d: l1_d, h: l1_h, bore: l1_bore, board_t: board_t)
-  use c1 = part("film_cap.part", uf: 10, d: c1_d, length: c1_l, board_t: board_t)
-  use r1 = part("resistor.part", ohm: 3.3, length: r_l, board_t: board_t)
-  use c2 = part("film_cap.part", uf: 15, d: c2_d, length: c2_l, board_t: board_t)
-  // 트위터 쪽: C3 3.9 µF, L2 0.22 mH, C4 22 µF, R2 4.7 Ω, R3 6.8 Ω.
-  // why: 사용자는 단자 쪽이 아니라 네트워크 판에서 고음을 바꾸기로 했다. 4극 단자대에서 짧은 선을 옮긴다. 밝게는 R2를 건너뛰고, 중간은 R2만, 부드럽게는 R2에 R3를 더한다. 그래서 R3 한쪽 다리는 그 단자대로 간다. 어느 자리에서도 트위터는 끊기지 않는다.
-  use c3 = part("film_cap.part", uf: 3.9, d: c3_d, length: c3_l, board_t: board_t)
-  use l2 = part("coil_standing.part", mh: 0.22, d: l2_d, h: l2_h, bore: l2_bore, board_t: board_t)
-  use c4 = part("film_cap.part", uf: 22, d: c4_d, length: c4_l, board_t: board_t)
-  use r2 = part("resistor.part", ohm: 4.7, length: r_l, board_t: board_t)
-  use r3 = part("resistor.part", ohm: 6.8, length: r_l, board_t: board_t)
-  // 뒤쪽 구멍을 바라보는 단자대. 앞의 여섯 극은 우퍼, 앰프, 트위터 선이고, 네 극은 고음 조절이다.
+  use board = part("network_board.part", t: board_t, standoff: standoff, kit_w: kit_w, coil_d: coil_d, coil_h: coil_h, cap_d: cap_d, cap_l: cap_l, r_l: r_l)
+  use kit = part("kit_crossover.part", width: kit_w, length: kit_l, height: kit_h)
+  use strap_rear = part("strap.part", across: kit_w, tall: kit_h, board_t: board_t)
+  use strap_front = part("strap.part", across: kit_w, tall: kit_h, board_t: board_t)
+  // why: 우퍼 쪽에만 세 부품을 더한다. 코일은 우퍼 + 선에 잇고, 저항과 콘덴서는 한 줄로 우퍼 + 와 − 사이에 잇는다. 값은 계산으로 정한 임시값이고, 키트 네트워크의 실제 회로를 본 뒤 정한다.
+  use coil = part("coil_standing.part", mh: 0.22, d: coil_d, h: coil_h, bore: coil_bore, board_t: board_t)
+  use resistor = part("resistor.part", ohm: 4.7, length: r_l, board_t: board_t)
+  use cap = part("nonpolar_cap.part", uf: 15, d: cap_d, length: cap_l, board_t: board_t)
+  // 뒤쪽 구멍을 바라보는 여섯 극. 우퍼, 앰프, 트위터 선을 물린다. 트위터 방향은 T+ 와 T− 의 선을 바꿔 고른다.
   use rail = part("strip_rail.part")
   use strip = part("terminal_strip.part")
-  use treble_block = part("treble_block.part")
-  use treble_lead = part("treble_lead.part")
   use rail_screws = part("pan_screw.part", copies: 2, d: 3.5 mm, length: 20 mm)
   use strip_screws = part("pan_screw.part", copies: 2, d: 2.5 mm, length: 16 mm)
-  use treble_screws = part("pan_screw.part", copies: 2, d: 2.5 mm, length: 16 mm)
-  use tie_c1 = part("tie.part", across: c1_d, tall: c1_d, bend_r: c1_d / 2 - 0.2 mm, board_t: board_t)
-  use tie_c2 = part("tie.part", across: c2_d, tall: c2_d, bend_r: c2_d / 2 - 0.2 mm, board_t: board_t)
-  use tie_c3 = part("tie.part", across: c3_d, tall: c3_d, bend_r: c3_d / 2 - 0.2 mm, board_t: board_t)
-  use tie_c4 = part("tie.part", across: c4_d, tall: c4_d, bend_r: c4_d / 2 - 0.2 mm, board_t: board_t)
-  use tie_l1_a = part("tie.part", across: (l1_d - l1_bore) / 2, tall: l1_h, bend_r: 1 mm, board_t: board_t)
-  use tie_l1_b = part("tie.part", across: (l1_d - l1_bore) / 2, tall: l1_h, bend_r: 1 mm, board_t: board_t)
-  use tie_l1_c = part("tie.part", across: (l1_d - l1_bore) / 2, tall: l1_h, bend_r: 1 mm, board_t: board_t)
-  use tie_l2_a = part("tie.part", across: l2_h, tall: l2_tie_h, bend_r: 1 mm, board_t: board_t)
-  use tie_l2_b = part("tie.part", across: l2_h, tall: l2_tie_h, bend_r: 1 mm, board_t: board_t)
+  use tie_cap = part("tie.part", across: cap_d, tall: cap_d, bend_r: cap_d / 2 - 0.2 mm, board_t: board_t)
+  use tie_coil_a = part("tie.part", across: coil_h, tall: coil_tie_h, bend_r: 1 mm, board_t: board_t)
+  use tie_coil_b = part("tie.part", across: coil_h, tall: coil_tie_h, bend_r: 1 mm, board_t: board_t)
 
-  joint l1_place = fixed(board.l1_seat, l1.seat, same_way: true)
-  joint l2_place = fixed(board.l2_seat, l2.seat, same_way: true)
-  joint c1_place = fixed(board.c1_seat, c1.seat, same_way: true)
-  joint c2_place = fixed(board.c2_seat, c2.seat, same_way: true)
-  joint c3_place = fixed(board.c3_seat, c3.seat, same_way: true)
-  joint c4_place = fixed(board.c4_seat, c4.seat, same_way: true)
-  joint r1_place = fixed(board.r1_seat, r1.seat, same_way: true)
-  joint r2_place = fixed(board.r2_seat, r2.seat, same_way: true)
-  joint r3_place = fixed(board.r3_seat, r3.seat, same_way: true)
+  joint kit_place = fixed(board.kit_seat, kit.seat, same_way: true)
+  joint strap_rear_place = fixed(board.strap_rear, strap_rear.seat, same_way: true)
+  joint strap_front_place = fixed(board.strap_front, strap_front.seat, same_way: true)
+  joint coil_place = fixed(board.coil_seat, coil.seat, same_way: true)
+  joint cap_place = fixed(board.cap_seat, cap.seat, same_way: true)
+  joint resistor_place = fixed(board.resistor_seat, resistor.seat, same_way: true)
   joint rail_glue = fixed(board.rail_seat, rail.seat, same_way: true)
-  joint strip_place = fixed(rail.six_seat, strip.seat, same_way: true)
-  joint treble_place = fixed(rail.four_seat, treble_block.seat, same_way: true)
-  joint lead_held = fixed(treble_block.seat, treble_lead.seat, same_way: true)
+  joint strip_place = fixed(rail.strip_seat, strip.seat, same_way: true)
   joint rail_screwed = fixed(board.rail_screws, rail_screws.head, same_way: true)
   joint strip_screwed = fixed(strip.screw_seats, strip_screws.head, same_way: true)
-  joint treble_screwed = fixed(treble_block.screw_seats, treble_screws.head, same_way: true)
-  joint tie_c1_place = fixed(board.c1_tie, tie_c1.seat, same_way: true)
-  joint tie_c2_place = fixed(board.c2_tie, tie_c2.seat, same_way: true)
-  joint tie_c3_place = fixed(board.c3_tie, tie_c3.seat, same_way: true)
-  joint tie_c4_place = fixed(board.c4_tie, tie_c4.seat, same_way: true)
-  joint tie_l1_a_place = fixed(board.l1_tie_a, tie_l1_a.seat, same_way: true)
-  joint tie_l1_b_place = fixed(board.l1_tie_b, tie_l1_b.seat, same_way: true)
-  joint tie_l1_c_place = fixed(board.l1_tie_c, tie_l1_c.seat, same_way: true)
-  joint tie_l2_a_place = fixed(board.l2_tie_a, tie_l2_a.seat, same_way: true)
-  joint tie_l2_b_place = fixed(board.l2_tie_b, tie_l2_b.seat, same_way: true)
+  joint tie_cap_place = fixed(board.cap_tie, tie_cap.seat, same_way: true)
+  joint tie_coil_a_place = fixed(board.coil_tie_a, tie_coil_a.seat, same_way: true)
+  joint tie_coil_b_place = fixed(board.coil_tie_b, tie_coil_b.seat, same_way: true)
 
   fit rail_threads = threaded(rail_screws, rail, pitch: 1.5 mm)
   fit strip_threads = threaded(strip_screws, rail, pitch: 1.1 mm)
-  fit treble_threads = threaded(treble_screws, rail, pitch: 1.1 mm)
 }

@@ -1,14 +1,14 @@
 partdown 3
-part "필름 콘덴서" {
-  // rough: 몸통 크기는 흔한 250 V 제품을 어림했다. 산 부품을 재서 네트워크 판의 치수와 함께 고친다.
-  material "Polypropylene film" (density: 1100 kg/m3)
-  color "#d9b13b"
+part "무극성 콘덴서" {
+  // rough: 몸통 크기는 흔한 무극성 전해 100 V 제품을 어림했다. 필름 콘덴서를 사면 더 굵고 길다. 산 부품을 재서 고친다.
+  material "Aluminum electrolytic capacitor" (density: 1500 kg/m3)
+  color "#34506e"
   bought
-  designation "필름 콘덴서 (MKP) {uf} µF, 250 V 이상, 오차 5 %, 다리가 양끝으로 나온 것"
+  designation "무극성 콘덴서 {uf} µF, 100 V 이상 (무극성 전해 또는 필름), 다리가 양끝으로 나온 것 (임시값, 아직 사지 않음)"
 
-  param uf: ratio = 10 in 1..47 "용량 (µF)"
-  param d = 22 mm in 10..32 mm "지름 (실측)"
-  param length = 45 mm in 20..52 mm "길이 (실측)"
+  param uf: ratio = 15 in 4..33 "용량 (µF)"
+  param d = 18 mm in 12..28 mm "지름 (실측)"
+  param length = 38 mm in 25..52 mm "길이 (실측)"
   param board_t = 6 mm in 5..9 mm "판 두께"
 
   sketch round on yz(-length / 2) { outline = circle(d: d, center: [0, d / 2]) }

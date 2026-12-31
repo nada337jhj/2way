@@ -1,0 +1,29 @@
+partdown 3
+part "벨크로 띠" {
+  // why: 고음 스위치를 바꿀 때마다 상자 뚜껑을 열어야 해서, 잘라 버리는 케이블 타이 대신 풀었다 다시 붙이는 띠로 묶는다.
+  material "Nylon" (density: 700 kg/m3)
+  color "#4b5058"
+  bought
+  designation "벨크로 케이블 타이, 폭 12 mm, 길이 250 mm (다시 쓸 수 있는 것)"
+
+  param across = 60 mm in 50..70 mm "감싸는 폭"
+  param tall = 29 mm in 20..40 mm "감싸는 높이"
+  param wide = 12 mm in 10..13 mm "띠 폭"
+  param board_t = 6 mm in 5..9 mm "판 두께"
+
+  let band = 1.8 mm
+  let play = 0.1 mm
+  let a = across / 2 + play
+  let top = tall + play
+  let foot = -board_t - play
+
+  sketch loop_plan on xz(-wide / 2) {
+    outer = rect(2 * a + 2 * band, top - foot + 2 * band, center: [0, (top + foot) / 2], corner: 2.5 mm)
+    inner = rect(2 * a, top - foot, center: [0, (top + foot) / 2], corner: 0.7 mm)
+    strap = outer - inner
+  }
+  // 상자를 감싸고 판의 두 홈을 지나는 띠. 겹쳐 붙이는 끝은 위로 온다.
+  loop = extrude(loop_plan, wide)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

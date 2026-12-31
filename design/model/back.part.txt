@@ -9,7 +9,7 @@ part "뒤판" {
   param height = 980 mm in 700..1200 mm "통 높이"
   param width = 174 mm in 172..260 mm "안쪽 폭"
   param t = 18 mm in 15..21 mm "판재 두께"
-  // why: 폭 140 mm 네트워크 판이 눕힌 채로 빠져나오고, 손이 들어가 고음 선을 옮길 수 있는 크기다.
+  // why: 폭 140 mm 네트워크 판이 눕힌 채로 빠져나오고, 손이 들어가 키트 네트워크의 뚜껑을 열 수 있는 크기다.
   param open_w = 146 mm in 146..148 mm "단자 구멍 폭"
   param open_h = 95 mm in 88..110 mm "단자 구멍 높이"
   param open_z = 70 mm in 62..90 mm "단자 구멍 아래 끝 높이"

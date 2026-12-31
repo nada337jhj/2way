@@ -4,7 +4,7 @@ part "6극 단자대" {
   material "Nylon" (density: 1300 kg/m3)
   color "#f2f0ea"
   bought
-  designation "잘라 쓰는 나사식 플라스틱 단자대 12극, 2.5 mm² 용 (6극과 4극으로 잘라 씀)"
+  designation "잘라 쓰는 나사식 플라스틱 단자대 12극, 2.5 mm² 용 (6극으로 잘라 씀)"
 
   param pole = 9.8 mm in 8..12 mm "극 간격 (실측)"
   param depth = 18 mm in 14..22 mm "폭 (실측)"

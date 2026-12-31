@@ -4,7 +4,7 @@ part "시멘트 저항" {
   material "Ceramic" (density: 2300 kg/m3)
   color "#eceae2"
   bought
-  designation "시멘트 저항 {ohm} Ω, 10 W"
+  designation "시멘트 저항 {ohm} Ω, 10 W (임시값, 아직 사지 않음)"
 
   param ohm: ratio = 6.8 in 0.5..22 "저항값 (Ω)"
   param length = 48 mm in 40..50 mm "길이 (실측)"
