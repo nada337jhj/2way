@@ -1,0 +1,18 @@
+partdown 3
+assembly "벌어진 발" {
+  param reach = 155 mm in 135..200 mm "바깥 볼트에서 고무발까지"
+  param t = 12 mm in 10..16 mm "철판 두께"
+
+  use bar = part("leg_bar.part", reach: reach, t: t)
+  use foot = part("foot.part")
+  use foot_screw = part("machine_screw.part", length: 12 mm)
+  use bolts = part("leg_bolt.part", copies: 2, length: t + 13 mm)
+
+  joint foot_mount = fixed(bar.foot_seat, foot.mount)
+  joint foot_screwed = fixed(foot.screw_seat, foot_screw.head_seat, same_way: true)
+  joint bolted = fixed(bar.bolt_seats, bolts.head, same_way: true)
+
+  fit foot_thread = threaded(foot_screw, bar)
+
+  check no_collisions(sweep: [])
+}

@@ -1,6 +1,6 @@
 partdown 3
 assembly "포칼 PS 165 FE 톨보이 스피커" {
-  param height = 980 mm in 900..1200 mm "통 높이 (받침대 위)"
+  param height = 980 mm in 900..1200 mm "통 높이 (발 위)"
   param width = 210 mm in 190..280 mm "통 폭"
   param side_depth = 240 mm in 220..320 mm "옆판 깊이"
   param t = 18 mm in 15..21 mm "판재 두께"
@@ -9,30 +9,37 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   param duct_l = 180 mm in 110..190 mm "덕트 길이"
   param woofer_z = 812 mm in 600..1000 mm "바닥에서 우퍼 중심"
   param tweeter_z = 930 mm in 700..1150 mm "바닥에서 트위터 중심"
-  // why: 넓고 무거운 철판이 키 큰 통이 넘어지는 것을 막는 쪽으로 돕는다. 셋 다 줄이지 않는 것이 좋다.
-  param plinth_w = 400 mm in 360..480 mm "받침 철판 폭"
-  param plinth_d = 420 mm in 380..500 mm "받침 철판 깊이"
-  param plinth_t = 12 mm in 10..20 mm "받침 철판 두께"
+  // why: 사용자가 스피커 아래의 판을 원하지 않아, 네 모서리에서 밖으로 뻗는 철판 발로 바꿨다. 짧게 하면 더 쉽게 넘어지니 줄이지 않는 것이 좋다.
+  param leg_reach = 155 mm in 135..200 mm "발이 뻗는 길이 (바깥 볼트에서 고무발까지)"
+  param leg_t = 12 mm in 10..16 mm "발 철판 두께"
 
   let foot_h = 10 mm
-  let z0 = foot_h + plinth_t
+  let z0 = foot_h + leg_t
   let inner = width - 2 * t
   let inner_d = side_depth - t
-  // 앞판까지 더한 통이 받침대 가운데에 오게 한다.
+  // 앞판까지 더한 통이 네 발의 가운데에 오게 한다.
   let y0 = -(side_depth + t) / 2 + t
   let y_back = y0 + side_depth
   let shelf_z = z0 + t + duct_h
   // 앞판은 덕트 천장 높이에서 시작해 덕트 판의 앞 끝면까지 덮는다.
   let face_z = shelf_z
   let face_h = z0 + height - face_z
-  let screw_y = side_depth / 2 - 49 mm
+  // 발의 바깥 볼트 자리. 고무발은 여기서 45도 바깥쪽에 놓인다.
+  let leg_x = inner / 2 - 19 mm
+  let leg_y = 73 mm
+  let foot_x = leg_x + leg_reach * sqrt(0.5)
+  let foot_y = leg_y + leg_reach * sqrt(0.5)
   // 단자 구멍의 크기. 단자판과 패킹이 이 값을 따라간다.
   let open_w = 146 mm
   let open_h = 95 mm
   let rim_y = open_h / 2 + 12 mm
 
-  use plinth = part("plinth.part", width: plinth_w, depth: plinth_d, t: plinth_t, screw_y: screw_y)
-  use bottom = part("bottom.part", width: inner, depth: inner_d, t: t, screw_front: -screw_y - y0, screw_back: screw_y - y0)
+  use bottom = part("bottom.part", width: inner, depth: inner_d, t: t, edge_y: inner_d / 2 - leg_y)
+  use tee_nuts = part("tee_nut.part", copies: 8)
+  use leg_front_left = assembly("leg.asm", reach: leg_reach, t: leg_t)
+  use leg_front_right = assembly("leg.asm", reach: leg_reach, t: leg_t)
+  use leg_back_left = assembly("leg.asm", reach: leg_reach, t: leg_t)
+  use leg_back_right = assembly("leg.asm", reach: leg_reach, t: leg_t)
   use left_side = part("side.part", height: height, depth: side_depth, t: t)
   use right_side = part("side.part", height: height, depth: side_depth, t: t)
   // why: 단자 구멍은 네트워크 판이 눕힌 채 빠져나오도록 덕트 판 바로 위에 있다.
@@ -62,16 +69,16 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   use post_nuts = part("post_nut.part", copies: 2)
   use plate_inserts = part("insert_m4.part", copies: 6)
   use plate_screws = part("plate_screw.part", copies: 6)
-  use feet = part("foot.part", copies: 4)
   use woofer_screws = part("pan_screw.part", copies: 4, d: 3.5 mm, length: 16 mm)
-  use body_screws = part("flat_screw.part", copies: 4, d: 5 mm, length: 25 mm)
-  use foot_screws = part("machine_screw.part", copies: 4, length: 12 mm)
   use mid_wool = part("wool.part", width: inner, length: 300 mm)
   // why: 단자 구멍 위 33 mm에서 시작해, 손과 네트워크 판이 드나드는 길과 저항에서 떨어진다.
   use low_wool = part("wool.part", width: inner, length: 130 mm)
   use top_wool = part("wool.part", width: inner, length: inner_d)
 
-  frame at_plinth = place(origin: [0, 0, foot_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_front_left = place(origin: [-foot_x, -foot_y, foot_h], z: [0, 0, 1], x: [-1, -1, 0])
+  frame at_front_right = place(origin: [foot_x, -foot_y, foot_h], z: [0, 0, 1], x: [1, -1, 0])
+  frame at_back_left = place(origin: [-foot_x, foot_y, foot_h], z: [0, 0, 1], x: [-1, 1, 0])
+  frame at_back_right = place(origin: [foot_x, foot_y, foot_h], z: [0, 0, 1], x: [1, 1, 0])
   frame at_bottom = place(origin: [0, y0, z0], z: [0, 0, 1], x: [1, 0, 0])
   frame at_left = place(origin: [-width / 2, y0, z0], z: [0, 0, 1], x: [1, 0, 0])
   frame at_right = place(origin: [inner / 2, y0, z0], z: [0, 0, 1], x: [1, 0, 0])
@@ -86,8 +93,12 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   frame at_low_wool = place(origin: [0, y_back - t, 220 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame at_top_wool = place(origin: [0, y0, z0 + height - t - 20 mm], z: [0, 0, 1], x: [1, 0, 0])
 
-  joint plinth_place = fixed(at_plinth, plinth.seat, same_way: true)
   joint bottom_glue = fixed(at_bottom, bottom.seat, same_way: true)
+  joint nuts_glued = fixed(bottom.nut_seats, tee_nuts.seat, same_way: true)
+  joint front_left_bolted = fixed(at_front_left, leg_front_left.bar.seat, same_way: true)
+  joint front_right_bolted = fixed(at_front_right, leg_front_right.bar.seat, same_way: true)
+  joint back_left_bolted = fixed(at_back_left, leg_back_left.bar.seat, same_way: true)
+  joint back_right_bolted = fixed(at_back_right, leg_back_right.bar.seat, same_way: true)
   joint left_glue = fixed(at_left, left_side.seat, same_way: true)
   joint right_glue = fixed(at_right, right_side.seat, same_way: true)
   joint back_glue = fixed(at_back, back.seat, same_way: true)
@@ -113,10 +124,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   joint nuts_on = fixed(terminal_plate.nut_seats, post_nuts.seat)
   joint inserts_glued = fixed(back.insert_seats, plate_inserts.seat, same_way: true)
   joint plate_screwed = fixed(terminal_plate.screw_seats, plate_screws.head_seat, same_way: true)
-  joint feet_mount = fixed(plinth.foot_seats, feet.mount)
   joint woofer_screwed = fixed(woofer.screw_seats, woofer_screws.head, same_way: true)
-  joint body_screwed = fixed(plinth.screw_seats, body_screws.head, same_way: true)
-  joint feet_screwed = fixed(feet.screw_seat, foot_screws.head_seat, same_way: true)
   joint mid_wool_glue = fixed(at_mid_wool, mid_wool.mount, same_way: true)
   joint low_wool_glue = fixed(at_low_wool, low_wool.mount, same_way: true)
   joint top_wool_glue = fixed(at_top_wool, top_wool.mount, same_way: true)
@@ -126,8 +134,10 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   fit plate_threads = threaded(plate_screws, plate_inserts)
   fit wing_threads = threaded(wing_screws, board_inserts)
   fit slot_threads = threaded(slot_screws, front_blocks, pitch: 1.5 mm)
-  fit body_threads = threaded(body_screws, bottom, pitch: 2.2 mm)
-  fit foot_threads = threaded(foot_screws, plinth)
+  fit front_left_threads = threaded(leg_front_left.bolts, tee_nuts)
+  fit front_right_threads = threaded(leg_front_right.bolts, tee_nuts)
+  fit back_left_threads = threaded(leg_back_left.bolts, tee_nuts)
+  fit back_right_threads = threaded(leg_back_right.bolts, tee_nuts)
 
   check no_collisions(sweep: [])
 }

@@ -1,0 +1,23 @@
+partdown 3
+part "M6 T너트" {
+  // why: MDF에 바로 박은 나무 나사는 발이 지렛대처럼 당기는 힘에 뽑히기 쉽다. 덕트 쪽에서 넣은 이 너트는 넓은 날개로 판을 눌러 힘을 받는다.
+  material "Zinc plated steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "발톱 T너트 M6, 날개 지름 19 mm, 몸통 길이 9 mm"
+
+  param flange_d = 19 mm in 17..20 mm "날개 지름 (실측)"
+  param length = 9 mm in 7..12 mm "몸통 길이 (실측)"
+  param sunk = 2 mm in 1.5..3 mm "윗면에서 묻히는 깊이"
+
+  sketch flange_plan on xy { flange = circle(d: flange_d) }
+  // 판을 누르는 날개. rough: 옆의 발톱은 그리지 않았다.
+  flange = extrude(flange_plan, 1.5 mm)
+  sketch barrel_plan on xy { barrel = circle(d: 7.8 mm) }
+  // 구멍 속으로 들어가는 몸통.
+  barrel = extrude(barrel_plan, length, down: true)
+  // 볼트가 물리는 나사산.
+  bore = hole(flange.top, at: [0, 0], thread: "M6")
+
+  frame seat = place(origin: [0, 0, sunk], z: [0, 0, 1], x: [1, 0, 0])
+}

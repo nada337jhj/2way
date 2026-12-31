@@ -9,7 +9,7 @@ part "고무발" {
   param height = 10 mm "높이"
 
   sketch plan on xy { disc = circle(d: d) }
-  // 받침대를 바닥에서 띄우고 미끄러짐을 줄인다.
+  // 발을 바닥에서 띄우고 미끄러짐을 줄인다.
   pad = extrude(plan, height, down: true)
   // 닿는 모서리를 부드럽게 한다.
   rim = chamfer(edges(pad.bottom), 2 mm)
