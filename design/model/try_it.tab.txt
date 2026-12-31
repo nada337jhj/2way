@@ -132,10 +132,10 @@
         "(baffle.ymin + baffle.ymax) / 2",
         "(baffle.zmin + baffle.zmax) / 2"
        ],
-       "round": "12 mm",
-       "color": "#0c0d0f",
+       "round": "6 mm",
+       "color": "#222326",
        "material": "MDF",
-       "finish": "gloss"
+       "finish": "matte"
       },
       {
        "box": [
