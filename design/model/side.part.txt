@@ -14,8 +14,6 @@ part "옆판" {
   sketch plan on yz { outline = rect(depth, height, center: [depth / 2, height / 2]) }
   // 직선 재단만 하는 판. 앞뒤판과 위아래판이 이 안쪽 면에 붙는다.
   panel = extrude(plan, t)
-  // 덕트 입구 옆으로 보이는 앞 끝면은 무광 검정으로 칠한다.
-  color panel.front "#191a1c"
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

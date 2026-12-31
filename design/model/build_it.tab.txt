@@ -1433,8 +1433,14 @@
     {
      "tool": "brush",
      "does": "coat",
-     "on": "left_side.panel.front + right_side.panel.front + bottom.panel.front",
+     "on": "left_side.panel.front + right_side.panel.front",
      "where": "z < {port_shelf.zmin}",
+     "color": "#222326"
+    },
+    {
+     "tool": "brush",
+     "does": "coat",
+     "on": "bottom.panel.front",
      "color": "#222326"
     }
    ]
