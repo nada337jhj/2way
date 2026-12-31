@@ -61,7 +61,7 @@ part "네트워크 판" {
   // 벨크로 띠가 지나는 홈 네 개. 상자 양옆에 두 개씩이다.
   sketch strap_plan on panel.top { mouths = repeat(rect(3 mm, 14 mm, corner: 1.4 mm), at: [[kit_x - strap_x, kit_y + strap_y], [kit_x + strap_x, kit_y + strap_y], [kit_x - strap_x, kit_y - strap_y], [kit_x + strap_x, kit_y - strap_y]]) }
   strap_slots = cut(strap_plan, depth: t)
-  // 키트 네트워크의 선이 뒷면으로 내려가는 구멍. 선이 어느 쪽에서 나와도 되게 앞뒤에 하나씩 둔다.
+  // 키트 네트워크의 선이 뒷면으로 내려가는 구멍. 뒤쪽은 우퍼와 트위터 선 두 가닥, 앞쪽은 앰프 선 한 가닥이다. 그래야 고음 스위치가 뒤 구멍 가까이에 온다.
   kit_wires = hole(panel.top, at: [[kit_x, 60 mm], [kit_x, -62 mm]], d: 10 mm)
   // 부품 다리가 뒷면으로 나가는 구멍.
   coil_leads = hole(panel.top, at: [[coil_x - coil_d / 3, coil_y - coil_h / 2 - 0.4 mm], [coil_x + coil_d / 3, coil_y - coil_h / 2 - 0.4 mm]], d: 2.5 mm)

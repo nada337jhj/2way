@@ -16,7 +16,7 @@ part "덕트 판" {
   panel = extrude(plan, t)
 
   // 덕트 안쪽 면은 앞판과 같은 색으로 칠한다.
-  color panel.bottom "#22342d"
+  color panel.bottom "#191a1c"
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

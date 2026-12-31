@@ -25,7 +25,8 @@ part "아랫판" {
   nut_holes = hole(panel.top, at: [[-x1, y1], [x1, y1], [-x2, y2], [x2, y2], [-x1, depth - y1], [x1, depth - y1], [-x2, depth - y2], [x2, depth - y2]], d: 8 mm, counterbore_d: 20 mm, counterbore_depth: 2 mm)
 
   // 덕트 안쪽 면은 앞판과 같은 색으로 칠한다.
-  color panel.top "#22342d"
+  color panel.top "#191a1c"
+  color panel.front "#191a1c"
 
   frame nut_seats = axis(nut_holes, at: panel.top)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

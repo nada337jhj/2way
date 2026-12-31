@@ -1,7 +1,8 @@
 partdown 3
 part "앞판" {
   material "MDF" (density: 750 kg/m3)
-  color "#2f4a40"
+  // 무광 검정 시트지의 색.
+  color "#222326"
   made by saw then router then coat then "시트지 붙이기"
   or made by cnc_router then coat then "시트지 붙이기"
   or made by saw then router then coat, material "Birch plywood" (density: 680 kg/m3)
@@ -15,12 +16,8 @@ part "앞판" {
   // why: 사용자가 우퍼 면이 앞판에서 튀어나오지 않게 깎아 달라고 했다. 우퍼 테두리 두께와 같아야 한다. 고무 엣지는 나와도 된다고 했다.
   param woofer_recess = 6.5 mm in 0..8 mm "우퍼 자리 홈 깊이"
   param tweeter_z = 862 mm in 500..1100 mm "트위터 중심 높이"
-  // rough: 트위터 치수는 제조사 시트에 없다. 아래 세 값은 실물을 재고 맞춘 뒤 뚫는다.
-  param tweeter_cut = 41 mm in 30..55 mm "트위터 타공 지름 (실측)"
-  param tweeter_rim = 46 mm in 36..60 mm "트위터 자리 홈 지름 (실측)"
-  param tweeter_recess = 3 mm in 0..6 mm "트위터 자리 홈 깊이 (실측)"
-  // why: 차량용 트위터는 얇은 판에 고정하게 되어 있어, 뒤를 파서 6 mm만 남긴다.
-  param tweeter_web = 6 mm in 3..12 mm "트위터 자리 남는 두께"
+  // why: 사용자가 트위터를 고리와 그물망이 달린 채 앞에서 끼우기로 했다. 포칼 설명서의 몸통 지름 40 mm에 꼭 맞추고, 홈과 뒷면 파내기는 없앴다.
+  param tweeter_cut = 40 mm in 39.8..40.6 mm "트위터 구멍 지름"
 
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
   // why: 사용자가 45도 사선을 없애 달라고 했다. 직선 재단과 구멍만 있어 맡기기 쉽고 마감재도 붙이기 쉽다.
@@ -30,12 +27,10 @@ part "앞판" {
   woofer_hole = hole(panel.front, at: [0, woofer_z], d: woofer_cut, counterbore_d: woofer_rim, counterbore_depth: woofer_recess)
   // 우퍼 나사 4개의 밑구멍.
   woofer_pilots = hole(woofer_hole.counterbore_floor, at: ring(center: [0, woofer_z], d: 155.5 mm, count: 4, start: 45 deg), d: 2.5 mm, depth: 10 mm)
-  // 트위터 구멍과 테두리 홈. 마지막에 실물 치수로 뚫는다.
-  tweeter_hole = hole(panel.front, at: [0, tweeter_z], d: tweeter_cut, counterbore_d: tweeter_rim, counterbore_depth: tweeter_recess)
-  // 트위터 뒤쪽을 넓게 파서 고정링과 배선 자리를 만든다.
-  tweeter_relief = hole(panel.back, at: [0, tweeter_z], d: 60 mm, depth: t - tweeter_recess - tweeter_web)
+  // 트위터 몸통이 꼭 맞게 들어가는 구멍. 52 mm 고리가 둘레를 덮는다.
+  tweeter_hole = hole(panel.front, at: [0, tweeter_z], d: tweeter_cut)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame woofer_seat = place(origin: [0, -(t - woofer_recess), woofer_z], z: [0, -1, 0], x: [1, 0, 0])
-  frame tweeter_seat = place(origin: [0, -(t - tweeter_recess), tweeter_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame tweeter_seat = place(origin: [0, -t, tweeter_z], z: [0, -1, 0], x: [1, 0, 0])
 }

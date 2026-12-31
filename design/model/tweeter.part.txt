@@ -1,26 +1,31 @@
 partdown 3
 part "트위터 TAM" {
-  // rough: 제조사 시트에 치수가 없어 사진 비율로 잡은 모양이다. 실물을 재서 고친다.
+  // 포칼 사용 설명서 그림 E의 치수: 몸통 지름 40 mm, 고리 지름 52 mm, 고리 뒤 깊이 8.5 mm.
   material "Aluminum and plastic" (density: 2000 kg/m3)
-  color "#2b2d31"
+  color "#26282c"
   bought
   designation ""
 
-  param rim_d = 45 mm in 36..58 mm "테두리 지름 (실측)"
-  param rim_t = 3 mm in 1..6 mm "테두리 두께 (실측)"
-  param body_d = 40 mm in 28..54 mm "몸통 지름 (실측)"
-  param depth = 16 mm in 8..30 mm "매입 깊이 (실측)"
+  param rim_d = 52 mm in 50..54 mm "고리 지름"
+  param body_d = 40 mm in 39..41 mm "몸통 지름"
+  param depth = 8.5 mm in 7..12 mm "고리 뒤로 들어가는 깊이"
+  // rough: 아래 값은 설명서 그림의 비율로 읽었다. 숫자로 적혀 있지는 않다.
+  param edge_t = 1.1 mm in 0.6..2 mm "고리 끝 두께"
+  param rim_t = 5.1 mm in 4..6.5 mm "고리 높이"
+  param rim_top = 43.6 mm in 42..46 mm "고리 위쪽 지름"
+  param out = 10.2 mm in 9..11.5 mm "앞으로 나오는 높이"
+  param grille_flat = 24.5 mm in 20..30 mm "그물망 가운데 평평한 지름"
 
   sketch body_plan on xy { body = circle(d: body_d) }
-  // 자석이 든 뒤쪽 몸통.
+  // 앞판 구멍에 꼭 맞게 들어가는 몸통. 둘레의 배선 틈은 그리지 않았다.
   body = extrude(body_plan, depth, down: true)
-  sketch rim_plan on xy { rim = circle(d: rim_d) }
-  // 앞판 홈에 앉는 테두리.
-  rim = extrude(rim_plan, rim_t)
-  sketch bowl_half on xz { bowl = path([0, rim_t + 1 mm], line([15.5 mm, rim_t + 1 mm]), line([14 mm, rim_t - 1.5 mm]), arc([4 mm, rim_t - 5 mm], through: [9 mm, rim_t - 4.6 mm]), arc([0, rim_t - 3 mm], through: [1.8 mm, rim_t - 3.6 mm])) }
-  // M자 단면의 뒤집힌 돔.
-  dome = cut(bowl_half, axis: y)
-  color dome.walls "#8f5a48"
+  sketch rim_half on xz { rim = path([0, 0], line([rim_d / 2, 0]), line([rim_d / 2, edge_t]), line([rim_top / 2, rim_t]), line([0, rim_t])) }
+  // 앞판 겉면에 얹히는 고리. 구멍 둘레를 덮는다.
+  rim = revolve(rim_half, axis: y)
+  sketch grille_half on xz { grille = path([0, rim_t], line([rim_top / 2, rim_t]), line([grille_flat / 2, out]), line([0, out])) }
+  // 진동판을 지키는 그물망.
+  grille = revolve(grille_half, axis: y)
+  color grille.sides "#5a5e64"
 
   frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

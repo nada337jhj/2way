@@ -1,7 +1,7 @@
 partdown 3
 part "벌어진 발 (평철)" {
   material "1018 steel"
-  color "#2f4a40"
+  color "#222326"
   made by saw then drill then grind then coat
   or made by laser then drill then grind then coat
   or made by waterjet then drill then grind then coat

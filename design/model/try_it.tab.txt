@@ -118,7 +118,7 @@
         "(back.ymax + baffle.ymax) / 2",
         "(left_side.zmin + left_side.zmax) / 2"
        ],
-       "color": "#cf9f63",
+       "color": "#7b5836",
        "material": "MDF"
       },
       {
@@ -133,7 +133,7 @@
         "(baffle.zmin + baffle.zmax) / 2"
        ],
        "round": "6 mm",
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "MDF",
        "finish": "matte"
       },
@@ -169,7 +169,7 @@
         0,
         "45 deg"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -183,7 +183,7 @@
         "-(leg_fy)",
         "leg_mz"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -215,7 +215,7 @@
         0,
         "-45 deg"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -229,7 +229,7 @@
         "-(leg_fy)",
         "leg_mz"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -261,7 +261,7 @@
         0,
         "-45 deg"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -275,7 +275,7 @@
         "leg_fy",
         "leg_mz"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -307,7 +307,7 @@
         0,
         "45 deg"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -321,7 +321,7 @@
         "leg_fy",
         "leg_mz"
        ],
-       "color": "#2f4a40",
+       "color": "#222326",
        "material": "steel",
        "finish": "matte"
       },
@@ -383,9 +383,27 @@
        "ghost": true
       },
       {
-       "cylinder": [
-        "45 mm",
-        "3 mm"
+       "lathe": [
+        [
+         0,
+         "-1 mm"
+        ],
+        [
+         "26 mm",
+         "-1 mm"
+        ],
+        [
+         "26 mm",
+         "1.1 mm"
+        ],
+        [
+         "21.8 mm",
+         "5.1 mm"
+        ],
+        [
+         0,
+         "5.1 mm"
+        ]
        ],
        "at": [
         0,
@@ -397,18 +415,32 @@
         0,
         0
        ],
-       "color": "#2b2d31",
+       "color": "#26282c",
        "material": "aluminum",
        "ghost": true
       },
       {
-       "cylinder": [
-        "28 mm",
-        "4 mm"
+       "lathe": [
+        [
+         0,
+         "5 mm"
+        ],
+        [
+         "21.8 mm",
+         "5.1 mm"
+        ],
+        [
+         "12.25 mm",
+         "10.2 mm"
+        ],
+        [
+         0,
+         "10.2 mm"
+        ]
        ],
        "at": [
         0,
-        "baffle.ymin - 0.4 mm",
+        "baffle.ymin",
         "tweeter.zmin + tweeter.zsize / 2"
        ],
        "turn": [
@@ -416,8 +448,8 @@
         0,
         0
        ],
-       "color": "#8f5a48",
-       "material": "copper",
+       "color": "#5a5e64",
+       "material": "aluminum",
        "ghost": true
       }
      ],

@@ -1,6 +1,7 @@
 partdown 3
 part "키트 네트워크" {
-  // rough: 크기는 판매처에 적힌 값(60 x 86 x 29 mm, 선까지 약 124 mm)이고 실물을 재지 않았다. 단자, 나사, 스위치, 선이 나오는 곳을 몰라 그리지 않았다. 무게도 어림한 값이다.
+  // rough: 크기는 판매처에 적힌 값(60 x 86 x 29 mm, 선까지 약 124 mm)이고 실물을 재지 않았다. 스위치와 선은 그리지 않았다. 무게도 어림한 값이다.
+  // 포칼 설명서 그림: 뚜껑은 나사 없이 눌러서 연다. 한쪽 끝에 앰프 선 한 가닥, 반대쪽 끝에 우퍼와 트위터 선 두 가닥이 달려 있다. 고음 스위치(0 / -3 dB)는 두 가닥 쪽 가까이에 있다.
   // why: 새 네트워크 부품이 비싸서, 가지고 있는 키트의 네트워크를 그대로 쓰고 부품 세 개만 더한다.
   material "ABS" (density: 1000 kg/m3)
   color "#2b2d31"
@@ -15,7 +16,7 @@ part "키트 네트워크" {
   // 뚜껑이 위로 오게 놓는 검은 플라스틱 상자.
   body = extrude(plan, height)
   soft = fillet(edges(body.top), 1.5 mm)
-  // rough: 뚜껑이 갈라지는 선의 높이는 어림이다. 고음 스위치는 이 뚜껑 안에 있다.
+  // rough: 뚜껑이 갈라지는 선의 높이는 어림이다. 고음 스위치는 이 뚜껑 안, 뒤쪽 구멍에 가까운 끝에 오게 놓는다.
   sketch lid_plan on xy(height - 8 mm) { ring = rect(width + 2 mm, length + 2 mm) - rect(width - 1 mm, length - 1 mm, corner: 2.5 mm) }
   lid_line = cut(lid_plan, depth: 0.8 mm)
   color lid_line.floor "#0f1012"
