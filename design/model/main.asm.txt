@@ -7,11 +7,11 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   // why: 진공관 앰프는 출력 저항이 커서 60~80 Hz를 부풀린다. 덕트를 낮춰 저음 공진을 약 41 Hz로 내려 그 부풀음을 줄인다. 통 부피와 덕트 높이, 길이가 함께 이 값을 정한다.
   param duct_h = 28 mm in 20..45 mm "덕트 높이"
   param duct_l = 180 mm in 110..190 mm "덕트 길이"
-  param woofer_z = 812 mm in 600..1000 mm "바닥에서 우퍼 중심"
-  param tweeter_z = 930 mm in 700..1150 mm "바닥에서 트위터 중심"
-  // why: 사용자가 스피커 아래의 판을 원하지 않아, 네 모서리에서 밖으로 뻗는 철판 발로 바꿨다. 짧게 하면 더 쉽게 넘어지니 줄이지 않는 것이 좋다.
+  param woofer_z = 809 mm in 600..1000 mm "바닥에서 우퍼 중심"
+  param tweeter_z = 927 mm in 700..1150 mm "바닥에서 트위터 중심"
+  // why: 사용자가 스피커 아래의 판을 원하지 않아, 네 모서리에서 밖으로 뻗는 발로 바꿨다. 철물점에서 파는 평철을 잘라 만든다. 짧게 하면 더 쉽게 넘어지니 줄이지 않는 것이 좋다.
   param leg_reach = 155 mm in 135..200 mm "발이 뻗는 길이 (바깥 볼트에서 고무발까지)"
-  param leg_t = 12 mm in 10..16 mm "발 철판 두께"
+  param leg_t = 9 mm in 9..12 mm "발 평철 두께"
 
   let foot_h = 10 mm
   let z0 = foot_h + leg_t
@@ -43,7 +43,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   use left_side = part("side.part", height: height, depth: side_depth, t: t)
   use right_side = part("side.part", height: height, depth: side_depth, t: t)
   // why: 단자 구멍은 네트워크 판이 눕힌 채 빠져나오도록 덕트 판 바로 위에 있다.
-  use back = part("back.part", height: height, width: inner, t: t, open_w: open_w, open_h: open_h, open_z: 92 mm - z0)
+  use back = part("back.part", height: height, width: inner, t: t, open_w: open_w, open_h: open_h, open_z: 70 mm)
   use top = part("top.part", width: inner, depth: inner_d, t: t)
   use port_shelf = part("port_shelf.part", width: inner, length: duct_l, t: t)
   use front_brace = part("brace.part", width: inner, t: t)
@@ -86,11 +86,11 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   frame at_top = place(origin: [0, y0, z0 + height - t], z: [0, 0, 1], x: [1, 0, 0])
   frame at_shelf = place(origin: [0, y0, shelf_z], z: [0, 0, 1], x: [1, 0, 0])
   frame at_board = place(origin: [0, y0 + 93 mm, shelf_z + t], z: [0, 0, 1], x: [1, 0, 0])
-  frame at_front_brace = place(origin: [0, y0, 640 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame at_back_brace = place(origin: [0, y_back - t - 100 mm, 360 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_front_brace = place(origin: [0, y0, z0 + 618 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_back_brace = place(origin: [0, y_back - t - 100 mm, z0 + 338 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame at_baffle = place(origin: [0, y0, face_z], z: [0, 0, 1], x: [1, 0, 0])
-  frame at_mid_wool = place(origin: [0, y_back - t, 395 mm], z: [0, -1, 0], x: [1, 0, 0])
-  frame at_low_wool = place(origin: [0, y_back - t, 220 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame at_mid_wool = place(origin: [0, y_back - t, z0 + 373 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame at_low_wool = place(origin: [0, y_back - t, z0 + 198 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame at_top_wool = place(origin: [0, y0, z0 + height - t - 20 mm], z: [0, 0, 1], x: [1, 0, 0])
 
   joint bottom_glue = fixed(at_bottom, bottom.seat, same_way: true)

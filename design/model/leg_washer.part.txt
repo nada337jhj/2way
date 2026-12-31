@@ -1,0 +1,16 @@
+partdown 3
+part "M6 평와셔" {
+  // why: 볼트 머리의 힘을 7 mm 구멍 둘레에 고르게 나누고, 조일 때 페인트가 벗겨지지 않게 한다.
+  material "Zinc plated steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "평와셔 M6 (지름 12 mm, 두께 1.6 mm)"
+
+  param t = 1.6 mm in 1..2 mm "두께"
+
+  sketch plan on xy { ring = circle(d: 12 mm) - circle(d: 6.4 mm) }
+  ring = extrude(plan, t)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+}

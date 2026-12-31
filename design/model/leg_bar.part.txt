@@ -1,30 +1,37 @@
 partdown 3
-part "벌어진 발 (철판)" {
+part "벌어진 발 (평철)" {
   material "1018 steel"
   color "#2f4a40"
-  made by laser then drill then thread then grind then coat
-  or made by saw then drill then thread then grind then coat
-  or made by waterjet then drill then thread then grind then coat
+  made by saw then drill then grind then coat
+  or made by laser then drill then grind then coat
+  or made by waterjet then drill then grind then coat
 
-  // why: 스피커 아래에 판을 두지 않기로 해서, 모서리마다 밖으로 뻗는 발이 넘어지지 않게 돕는다. 짧게 하면 그만큼 쉽게 넘어진다.
+  // why: 스피커 아래에 판을 두지 않기로 해서, 모서리마다 밖으로 뻗는 발이 넘어지지 않게 돕는다. 철물점에서 파는 폭 50, 두께 9 평철을 잘라 만든다. 짧게 하면 그만큼 쉽게 넘어지고, 두께 6은 휘기 쉬워 쓰지 않는다.
   param reach = 155 mm in 135..200 mm "바깥 볼트에서 고무발까지"
   param pitch = 48.08326 mm in 40..56 mm "볼트 두 개의 간격"
-  param width = 40 mm in 36..50 mm "발의 폭"
-  param t = 12 mm in 10..16 mm "철판 두께"
+  param width = 50 mm in 44..50 mm "평철 폭"
+  param t = 9 mm in 9..12 mm "평철 두께"
+  param length = 240 mm in 215..290 mm "자르는 길이"
+  param clip = 15 mm in 10..16 mm "바깥 두 귀를 자르는 크기"
 
-  // 고무발 가운데가 원점이고, 통 쪽이 -X다. 바깥 끝은 고무발과 같은 둥근 모양이다.
-  sketch plan on xy { outline = slot(from: [-(reach + pitch), 0], to: [0, 0], width: width) - rect(2 * width, 2 * width, center: [-(reach + pitch + 14 mm + width), 0]) }
-  // 네 모서리에 똑같이 쓰는 철판 막대.
+  // 고무발 가운데가 원점이고, 통 쪽이 -X다.
+  let inner = -(reach + pitch + 14 mm)
+  let outer = inner + length
+  let half = width / 2
+  // 바깥 끝은 발에 걸리지 않게 두 귀를 비스듬히 자른다.
+  sketch plan on xy { outline = polygon([[inner, -half], [outer - clip, -half], [outer, -half + clip], [outer, half - clip], [outer - clip, half], [inner, half]]) }
+  // 네 모서리에 똑같이 쓰는 평철 막대.
   bar = extrude(plan, t)
-  // 발가락이나 청소기가 닿는 윗모서리를 둥글린다.
-  soft = fillet(edges(bar.top), 3 mm)
+  // 발가락이나 걸레가 닿는 모서리를 줄로 갈아 날을 없앤다.
+  soft = chamfer(edges(bar.top), 1 mm)
   under = chamfer(edges(bar.bottom), 1 mm)
-  // 아래에서 통을 조이는 접시머리 볼트 자리.
-  bolt_holes = hole(bar.bottom, at: [[-reach, 0], [-(reach + pitch), 0]], d: 6.6 mm, countersink_d: 12.6 mm)
-  // 고무발을 조이는 M5 나사산.
-  foot_tap = hole(bar.bottom, at: [0, 0], thread: "M5")
+  // 아래에서 통을 조이는 M6 볼트가 지나는 구멍.
+  bolt_holes = hole(bar.bottom, at: [[-reach, 0], [-(reach + pitch), 0]], d: 7 mm)
+  // 고무발을 조이는 M5 나사가 지나는 구멍.
+  foot_hole = hole(bar.bottom, at: [0, 0], d: 5.5 mm)
 
   frame bolt_seats = axis(bolt_holes, at: bar.bottom)
-  frame foot_seat = axis(foot_tap, at: bar.bottom)
+  frame foot_seat = axis(foot_hole, at: bar.bottom)
+  frame nut_seat = axis(foot_hole, at: bar.top)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

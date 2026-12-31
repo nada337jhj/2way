@@ -1,0 +1,15 @@
+partdown 3
+part "M5 나일론 너트" {
+  // why: 음악의 떨림에도 고무발 나사가 풀리지 않게 한다.
+  material "Zinc plated steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "나일론 너트 M5 (풀림 방지)"
+
+  sketch plan on xy { hex = ngon(6, across: 8 mm) }
+  // 8 mm 스패너로 잡는다.
+  nut = extrude(plan, 5 mm)
+  bore = hole(nut.top, at: [0, 0], thread: "M5")
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

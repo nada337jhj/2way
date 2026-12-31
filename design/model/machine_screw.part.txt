@@ -5,7 +5,7 @@ part "고무발 나사" {
   bought
   designation "둥근머리 기계 나사 M5 x {length:mm}"
 
-  param length = 12 mm in 8..20 mm "길이"
+  param length = 20 mm in 8..25 mm "길이"
 
   sketch head_plan on xy { head = circle(d: 9.5 mm) }
   head = extrude(head_plan, 3.5 mm)

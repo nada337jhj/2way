@@ -3,16 +3,16 @@ part "발 볼트" {
   material "Zinc plated steel" (density: 7850 kg/m3)
   color "#b9bdc2"
   bought
-  designation "접시머리 육각홈 볼트 M6 x {length:mm}"
+  designation "육각머리 볼트 M6 x {length:mm}"
 
-  param length = 25 mm in 20..30 mm "전체 길이"
+  param length = 25 mm in 20..30 mm "머리 아래 길이"
 
-  sketch half on xz { outline = polygon([[0, -0.3 mm], [6 mm, -0.3 mm], [3 mm, -3.3 mm], [3 mm, -length + 0.6 mm], [2.4 mm, -length], [0, -length]]) }
+  sketch head_plan on xy { hex = ngon(6, across: 10 mm) }
+  // 10 mm 스패너로 잡는 머리.
+  hex_head = extrude(head_plan, 4 mm)
+  sketch shank_plan on xy { shank = circle(d: 6 mm) }
   // 나사산은 그리지 않은 겉모양.
-  body = revolve(half, axis: y)
-  sketch drive_plan on xy(-0.3 mm) { hex = circle(d: 4.4 mm) }
-  // rough: 4 mm 육각 렌치 홈을 둥글게 그렸다.
-  drive = cut(drive_plan, depth: 2 mm)
+  shank = extrude(shank_plan, length, down: true)
 
-  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

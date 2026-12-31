@@ -1,18 +1,26 @@
 partdown 3
 assembly "벌어진 발" {
   param reach = 155 mm in 135..200 mm "바깥 볼트에서 고무발까지"
-  param t = 12 mm in 10..16 mm "철판 두께"
+  param t = 9 mm in 9..12 mm "평철 두께"
 
-  use bar = part("leg_bar.part", reach: reach, t: t)
+  // 파는 길이(5 mm 단위)에 맞춘다. 9 mm면 M6 x 25와 M5 x 20, 12 mm면 M6 x 30과 M5 x 25가 된다.
+  let bolt_l = 5 mm * ceil((t + 14.5 mm) / 5 mm)
+  let foot_l = 5 mm * ceil((t + 10 mm) / 5 mm)
+
+  use bar = part("leg_bar.part", reach: reach, t: t, length: reach + 85 mm)
   use foot = part("foot.part")
-  use foot_screw = part("machine_screw.part", length: 12 mm)
-  use bolts = part("leg_bolt.part", copies: 2, length: t + 13 mm)
+  use foot_screw = part("machine_screw.part", length: foot_l)
+  use foot_nut = part("lock_nut.part")
+  use washers = part("leg_washer.part", copies: 2)
+  use bolts = part("leg_bolt.part", copies: 2, length: bolt_l)
 
   joint foot_mount = fixed(bar.foot_seat, foot.mount)
   joint foot_screwed = fixed(foot.screw_seat, foot_screw.head_seat, same_way: true)
-  joint bolted = fixed(bar.bolt_seats, bolts.head, same_way: true)
+  joint foot_locked = fixed(bar.nut_seat, foot_nut.seat, same_way: true)
+  joint washers_on = fixed(bar.bolt_seats, washers.seat, same_way: true)
+  joint bolted = fixed(washers.front, bolts.under_head, same_way: true)
 
-  fit foot_thread = threaded(foot_screw, bar)
+  fit foot_thread = threaded(foot_screw, foot_nut)
 
   check no_collisions(sweep: [])
 }

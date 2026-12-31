@@ -12,8 +12,8 @@
   "fb": "343 m/s / 6.2832 * sqrt(duct_area / (air * duct_long))",
   "leg_fx": "(leg_back_right.foot.xmin + leg_back_right.foot.xmax) / 2",
   "leg_fy": "(leg_back_right.foot.ymin + leg_back_right.foot.ymax) / 2",
-  "leg_ix": "leg_back_right.bar.xmin + 14 mm",
-  "leg_iy": "leg_back_right.bar.ymin + 14 mm",
+  "leg_ix": "leg_back_right.bar.xmin + 17.7 mm",
+  "leg_iy": "leg_back_right.bar.ymin + 17.7 mm",
   "leg_mz": "(leg_back_right.bar.zmin + leg_back_right.bar.zmax) / 2"
  },
  "props": {
@@ -156,7 +156,7 @@
       {
        "box": [
         "(leg_fx - leg_ix) * 1.4142",
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [
@@ -175,7 +175,7 @@
       },
       {
        "cylinder": [
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [
@@ -202,7 +202,7 @@
       {
        "box": [
         "(leg_fx - leg_ix) * 1.4142",
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [
@@ -221,7 +221,7 @@
       },
       {
        "cylinder": [
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [
@@ -248,7 +248,7 @@
       {
        "box": [
         "(leg_fx - leg_ix) * 1.4142",
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [
@@ -267,7 +267,7 @@
       },
       {
        "cylinder": [
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [
@@ -294,7 +294,7 @@
       {
        "box": [
         "(leg_fx - leg_ix) * 1.4142",
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [
@@ -313,7 +313,7 @@
       },
       {
        "cylinder": [
-        "leg_back_right.foot.xsize",
+        "50 mm",
         "leg_back_right.bar.zsize"
        ],
        "at": [

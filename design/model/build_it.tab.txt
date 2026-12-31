@@ -6,7 +6,7 @@
  "buy": [
   {
    "name": "MDF {main.t / 1 mm:0} mm, 1220 × 2440 mm",
-   "note": "이 재단도는 스피커 두 통(한 쌍)과 앞판 여벌 두 장 분량입니다. 가벼운 LDF 말고 MDF로, 포름알데히드가 적은 E0 등급을 고르세요. 발 철판, 볼트, T너트, 나사, 고무발, 바인딩 포스트, 인서트, 코일, 콘덴서, 저항, 단자대, 타이의 개수는 한 통 기준이니 한 쌍이면 두 배로 준비하세요. 우퍼와 트위터는 가지고 있는 것을 씁니다.",
+   "note": "이 재단도는 스피커 두 통(한 쌍)과 앞판 여벌 두 장 분량입니다. 가벼운 LDF 말고 MDF로, 포름알데히드가 적은 E0 등급을 고르세요. 평철, 볼트, 와셔, T너트, 나사, 너트, 고무발, 바인딩 포스트, 인서트, 코일, 콘덴서, 저항, 단자대, 타이의 개수는 한 통 기준이니 한 쌍이면 두 배로 준비하세요. 우퍼와 트위터는 가지고 있는 것을 씁니다.",
    "size": [
     "2440 mm",
     "1220 mm",
@@ -111,12 +111,12 @@
    }
   },
   {
-   "name": "벌어진 발 철판 {leg_bar.t as length (mm)}, {leg_bar.width as length (mm)} × {leg_bar.reach + leg_bar.pitch + leg_bar.width / 2 + 14 mm as length (mm)}, 레이저 가공품",
+   "name": "평철 폭 {leg_bar.width / 1 mm:0} mm, 두께 {leg_bar.t / 1 mm:0} mm (50 × 9T), 길이 {leg_bar.length as length (mm)}로 자른 것",
    "parts": [
     "leg_bar.part"
    ],
    "count": 4,
-   "note": "한 통에 네 개, 한 쌍이면 여덟 개이고 모두 같은 모양입니다. 네 개를 합쳐 약 {leg_bar.mass as mass}입니다. 일반 구조용 강판이면 됩니다. 금속 레이저 가공 업체에 절단, 접시 구멍, M5 탭, 모서리 갈기, 녹색 분체도장까지 한 번에 맡깁니다.\n가까운 철공소에서 폭 {leg_bar.width as length (mm)}, 두께 {leg_bar.t as length (mm)} 평철을 잘라 만들어도 됩니다."
+   "note": "벌어진 발이 되는 납작한 쇠 막대입니다. 한 통에 네 개, 한 쌍이면 여덟 개입니다.\n철물점이나 철재상에 이렇게 말합니다. \"평철 50에 9티, 240밀리로 여덟 개 잘라 주세요.\" 2 m 한 토막에서 여덟 개가 나옵니다. 구멍도 뚫어 주는지 함께 물어보세요.\n6티는 얇아서 휠 수 있으니 사지 않습니다. 9티가 없으면 12티도 되는데, 그때는 볼트를 M6 × 30, 고무발 나사를 M5 × 25로 바꿉니다."
   },
   {
    "name": "얇은 자작합판 {network_board.t as length (mm)}, 400 × 300 mm",
@@ -393,11 +393,21 @@
   },
   {
    "name": "수성 페인트, 짙은 녹색 500 ml",
-   "note": "앞판, 덕트 안쪽, 단자판에 바릅니다. 발 철판의 도장 색과 맞추세요."
+   "note": "앞판, 덕트 안쪽, 단자판에 바릅니다."
   },
   {
    "name": "수성 프라이머 (젯소) 500 ml",
    "note": "앞판과 덕트 안쪽에 페인트보다 먼저 바릅니다."
+  },
+  {
+   "name": "철부용 방청 프라이머 스프레이",
+   "count": 1,
+   "note": "평철이 녹슬지 않게 페인트보다 먼저 뿌립니다. 한 쌍에 한 통이면 됩니다."
+  },
+  {
+   "name": "락카 스프레이, 짙은 녹색 (또는 검정)",
+   "count": 1,
+   "note": "벌어진 발에 뿌립니다. 한 쌍에 한 통이면 됩니다."
   },
   {
    "name": "사포 120방, 220방",
@@ -461,7 +471,9 @@
  "tools": [
   "버니어 캘리퍼스, 줄자, 직각자, 연필",
   "충전 드릴, 비트 2 / 2.5 / 3 / 4.5 / 6.5 / 8 mm, 20 mm 포스너 비트",
-  "4 mm 육각 렌치, 고무망치",
+  "금속용 비트 3 / 5.5 / 7 mm, 센터 펀치와 망치 (구멍을 가게에서 뚫어 주면 필요 없음)",
+  "쇠톱, 쇠줄, 바이스 (또는 튼튼한 클램프)",
+  "10 mm 스패너, 8 mm 스패너, 고무망치",
   "트리머와 집진 노즐, 6 mm 초경 일자 비트 (날 길이 20 mm 이상)",
   "클램프 400 mm 이상 6개",
   "십자 드라이버 (굵은 것, 가는 것), 압착기, 가위",
@@ -472,15 +484,15 @@
   "납땜 인두 60 W급과 받침대",
   "측정용 USB 마이크와 REW 프로그램 (무료)",
   "샌딩 블록, 붓, 롤러, 플라스틱 헤라, 커터칼, 쇠자, 면 헝겊",
-  "청소기, 보안경, 1급 방진 마스크 (또는 KF94), 귀마개"
+  "청소기, 보안경, 1급 방진 마스크 (또는 KF94), 스프레이용 방독 마스크 (유기가스용), 귀마개"
  ],
  "inputs": [
   "17 mm <= main.t <= 19 mm",
   "970 mm <= main.height <= 1000 mm",
   "24 mm <= main.duct_h <= 38 mm",
   "160 mm <= main.duct_l <= 185 mm",
-  "150 mm <= main.leg_reach <= 200 mm",
-  "main.leg_t = 12 mm",
+  "150 mm <= main.leg_reach <= 160 mm",
+  "main.leg_t = 9 mm",
   "18 mm <= bottom.edge_x <= 20 mm",
   "36 mm <= bottom.edge_y <= 40 mm",
   "36 mm <= baffle.tweeter_cut <= 50 mm",
@@ -757,7 +769,7 @@
    "steps": [
     {
      "title": "아랫판에 T너트 구멍 여덟 개 뚫기",
-     "note": "윗면(덕트 쪽)에 자리를 표시합니다. 옆 끝에서 {bottom.edge_x as length (mm)}, 앞뒤 끝에서 {bottom.edge_y as length (mm)}인 네 곳과, 옆 끝에서 {bottom.edge_x + bottom.diag as length (mm)}, 앞뒤 끝에서 {bottom.edge_y + bottom.diag as length (mm)}인 네 곳입니다.\n발 철판을 대 보아 두 구멍 간격이 맞는지 확인합니다.\n아래에 버릴 판을 깔고 클램프로 고정합니다. 20 mm 포스너 비트로 2 mm만 먼저 파고, 같은 중심을 8 mm 비트로 끝까지 뚫습니다. 순서를 바꾸면 포스너 비트의 중심을 잡을 수 없습니다.\n1급 마스크와 보안경을 쓰고, 가루를 빨아들입니다.",
+     "note": "윗면(덕트 쪽)에 자리를 표시합니다. 옆 끝에서 {bottom.edge_x as length (mm)}, 앞뒤 끝에서 {bottom.edge_y as length (mm)}인 네 곳과, 옆 끝에서 {bottom.edge_x + bottom.diag as length (mm)}, 앞뒤 끝에서 {bottom.edge_y + bottom.diag as length (mm)}인 네 곳입니다.\n구멍을 뚫은 평철이 있으면 대 보아 두 구멍 간격이 맞는지 확인합니다.\n아래에 버릴 판을 깔고 클램프로 고정합니다. 20 mm 포스너 비트로 2 mm만 먼저 파고, 같은 중심을 8 mm 비트로 끝까지 뚫습니다. 순서를 바꾸면 포스너 비트의 중심을 잡을 수 없습니다.\n1급 마스크와 보안경을 쓰고, 가루를 빨아들입니다.",
      "do": {
       "tool": "drill",
       "in": "scrap_board",
@@ -783,56 +795,56 @@
     "leg_bar.part"
    ],
    "inputs": [
-    "method = laser"
+    "method = Saw"
    ],
    "mark": false,
    "steps": [
     {
-     "title": "발 철판 절단을 맡기기",
-     "outsourced": true,
-     "note": "다운로드의 STEP 파일과 이 도면을 업체에 보냅니다. 두께 {leg_bar.t as length (mm)}, 한 쌍에 여덟 개입니다.\n한쪽 끝은 둥글고 다른 쪽은 반듯합니다. 반듯한 끝이 통 밑으로 들어갑니다.",
+     "title": "평철 자르고 바깥 두 귀 자르기",
+     "note": "가게에서 {leg_bar.length as length (mm)}로 잘라 오면 두 귀만 자르면 됩니다. 한 쌍에 여덟 개이고 모두 같은 모양입니다.\n한쪽 끝의 두 귀를 {leg_bar.clip as length (mm)}씩 비스듬히 자릅니다. 이쪽이 통 밖으로 나와 발가락이나 청소기가 닿는 쪽입니다.\n평철을 바이스나 클램프로 단단히 물리고 쇠톱으로 천천히 자릅니다. 보안경을 쓰고, 막 자른 끝은 뜨겁고 날카로우니 맨손으로 만지지 않습니다.",
      "do": {
-      "tool": "laser_cutter",
+      "tool": "hacksaw",
+      "in": "vise",
       "on": "bar.sides"
      }
     },
     {
-     "title": "볼트 구멍과 M5 탭도 함께 맡기기",
-     "outsourced": true,
-     "note": "밑면 쪽입니다. 볼트 구멍 두 개는 지름 6.6 mm 관통에 12.6 mm 접시 자리(90도), 둥근 끝의 하나는 M5 탭입니다.\n둥근 끝의 가운데에서 첫 볼트까지 {leg_bar.reach as length (mm)}, 두 볼트 사이가 {leg_bar.pitch as length (mm)}입니다. 이 간격은 정확해야 합니다.",
-     "do": [
-      {
-       "tool": "drill",
-       "up": "-z",
-       "on": "bolt_holes + foot_tap"
-      },
-      {
-       "tool": "countersink",
-       "up": "-z",
-       "on": "bolt_holes.countersink"
-      },
-      {
-       "tool": "tap",
-       "up": "-z",
-       "on": "foot_tap"
-      }
-     ]
+     "title": "구멍 자리 찍기",
+     "note": "폭의 한가운데({leg_bar.width / 2 as length (mm)})에 길이 방향으로 줄을 긋습니다.\n반듯한 끝에서 14 mm가 안쪽 볼트, 거기서 {leg_bar.pitch as length (mm):1}가 바깥 볼트, 거기서 다시 {leg_bar.reach as length (mm)}가 고무발 자리입니다.\n두 볼트 구멍의 간격이 아랫판과 맞아야 합니다. 센터 펀치로 콕 찍어 두면 비트가 미끄러지지 않습니다.",
+     "do": {
+      "tool": "center_punch",
+      "up": "-z",
+      "on": "bolt_holes + foot_hole"
+     }
     },
     {
-     "title": "모서리 갈기와 분체도장도 맡기기",
-     "outsourced": true,
-     "note": "윗모서리는 3 mm 둥글게, 아랫모서리는 1 mm 깎아 달라고 합니다. 발이 통 밖으로 나와 있어 날카로우면 발가락이 다칠 수 있습니다.\n분체도장 색은 앞판 페인트와 맞춥니다. 탭 구멍은 막고 칠해 달라고 하세요. 윗면에 보이는 M5 구멍은 나중에 퍼티로 메우고 같은 색을 찍어 바르면 깔끔합니다(선택).",
-     "do": [
-      {
-       "tool": "angle_grinder",
-       "on": "soft + under"
-      },
-      {
-       "tool": "spray_gun",
-       "does": "coat",
-       "on": "all"
-      }
-     ]
+     "title": "구멍 세 개 뚫기",
+     "note": "모두 끝까지 뚫는 민구멍입니다. 볼트 구멍 두 개는 7 mm, 고무발 구멍 하나는 5.5 mm입니다. 나사산은 내지 않습니다.\n금속용 3 mm 비트로 먼저 뚫고 크기를 키웁니다. 기름을 한 방울 치고 느리게 돌립니다.\n평철을 손으로 잡고 뚫지 않습니다. 비트가 걸리면 쇠가 휙 돌아 손을 다칩니다. 바이스에 물리고, 보안경을 쓰고, 도는 비트에 감길 수 있으니 장갑은 끼지 않습니다.\n첫 개를 다 뚫으면 M6 볼트 두 개를 끼워 아랫판 구멍에 대 봅니다. 맞으면 나머지에 그대로 옮겨 찍습니다.",
+     "do": {
+      "tool": "drill",
+      "in": "vise",
+      "using": "twist_bit",
+      "up": "-z",
+      "on": "bolt_holes + foot_hole"
+     }
+    },
+    {
+     "title": "줄로 날 없애기",
+     "note": "모든 모서리와 구멍 둘레를 쇠줄로 1 mm쯤 갈아 손으로 쓸어도 걸리지 않게 합니다. 바깥 끝은 더 둥글게 갈아도 됩니다.\n통에 닿을 윗면은 구멍 둘레가 솟아 있지 않아야 빈틈없이 붙습니다.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "soft + under"
+     }
+    },
+    {
+     "title": "녹 막고 색칠하기",
+     "note": "새 평철에는 기름과 검은 껍질이 있습니다. 120방 사포로 문지르고, 알코올을 묻힌 헝겊으로 닦아 완전히 말립니다.\n바람이 통하는 밖에서, 불씨가 없는 곳에서 방독 마스크를 쓰고 뿌립니다. 방청 프라이머를 얇게 두 번, 마르면 락카를 얇게 두세 번입니다. 한 면이 마르면 뒤집어 반대쪽도 칠합니다.\n하루 말린 뒤에 조립합니다. 덜 마르면 고무발과 와셔에 눌려 벗겨집니다.",
+     "do": {
+      "tool": "spray_can",
+      "does": "coat",
+      "on": "all"
+     }
     }
    ]
   },
@@ -1081,7 +1093,7 @@
   },
   {
    "title": "아랫판에 T너트 여덟 개 붙이기",
-   "note": "벌어진 발을 잡는 너트입니다. 통을 붙인 뒤에는 덕트 안으로 손이 들어가지 않으니 지금 꼭 확인합니다.\n칠한 면을 위로 놓고, 날개 밑에 에폭시를 얇게 바른 T너트를 고무망치로 톡톡 쳐서 넣습니다. 날개가 윗면보다 튀어나오면 안 됩니다. 나사산에는 에폭시가 묻지 않게 합니다.\n굳기 전에 발 철판 네 개를 아래에 대고 M6 볼트 여덟 개를 끝까지 돌려 봅니다. 모두 부드럽게 들어가면 풀고, 포장에 적힌 시간만큼 굳힙니다.\n마른 뒤 자리마다 알루미늄 테이프를 붙여 꼭 누르고, 그 위만 녹색으로 덧칠합니다. 틈이 남으면 덕트의 공기가 샙니다.",
+   "note": "벌어진 발을 잡는 너트입니다. 통을 붙인 뒤에는 덕트 안으로 손이 들어가지 않으니 지금 꼭 확인합니다.\n칠한 면을 위로 놓고, 날개 밑에 에폭시를 얇게 바른 T너트를 고무망치로 톡톡 쳐서 넣습니다. 날개가 윗면보다 튀어나오면 안 됩니다. 나사산에는 에폭시가 묻지 않게 합니다.\n굳기 전에 구멍을 뚫은 평철 네 개를 아래에 대고, 와셔를 끼운 M6 볼트 여덟 개를 끝까지 돌려 봅니다. 모두 부드럽게 들어가면 풀고, 포장에 적힌 시간만큼 굳힙니다.\n마른 뒤 자리마다 알루미늄 테이프를 붙여 꼭 누르고, 그 위만 녹색으로 덧칠합니다. 틈이 남으면 덕트의 공기가 샙니다.",
    "moves": [
     {
      "on": "bottom",
@@ -1435,8 +1447,8 @@
    ]
   },
   {
-   "title": "고무발을 발 철판 네 개에 달기",
-   "note": "발 철판을 뒤집어 놓고, 둥근 끝의 M5 구멍에 고무발을 하나씩 조입니다. 고무가 살짝 눌릴 만큼만 조이세요.",
+   "title": "고무발을 평철 네 개에 달기",
+   "note": "귀를 자른 쪽 구멍입니다. M5 × {leg_front_left.foot_screw.length / 1 mm:0} 둥근머리 나사를 고무발과 평철에 아래에서 끼우고, 위에서 나일론 너트로 조입니다.\n너트를 8 mm 스패너로 잡고 드라이버를 돌립니다. 고무가 살짝 눌릴 만큼만 조이세요. 나일론 너트는 원래 뻑뻑하게 돌아갑니다.",
    "moves": [
     {
      "add": "leg_front_left.foot",
@@ -1447,9 +1459,15 @@
     {
      "add": "leg_front_left.foot_screw",
      "on": "leg_front_left.foot",
-     "from": "-z",
+     "from": "-z"
+    },
+    {
+     "add": "leg_front_left.foot_nut",
+     "on": "leg_front_left.bar",
+     "from": "+z",
+     "up": "+z",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "wrench"
     },
     {
      "add": "leg_front_right.foot",
@@ -1460,9 +1478,15 @@
     {
      "add": "leg_front_right.foot_screw",
      "on": "leg_front_right.foot",
-     "from": "-z",
+     "from": "-z"
+    },
+    {
+     "add": "leg_front_right.foot_nut",
+     "on": "leg_front_right.bar",
+     "from": "+z",
+     "up": "+z",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "wrench"
     },
     {
      "add": "leg_back_left.foot",
@@ -1473,9 +1497,15 @@
     {
      "add": "leg_back_left.foot_screw",
      "on": "leg_back_left.foot",
-     "from": "-z",
+     "from": "-z"
+    },
+    {
+     "add": "leg_back_left.foot_nut",
+     "on": "leg_back_left.bar",
+     "from": "+z",
+     "up": "+z",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "wrench"
     },
     {
      "add": "leg_back_right.foot",
@@ -1486,15 +1516,21 @@
     {
      "add": "leg_back_right.foot_screw",
      "on": "leg_back_right.foot",
-     "from": "-z",
+     "from": "-z"
+    },
+    {
+     "add": "leg_back_right.foot_nut",
+     "on": "leg_back_right.bar",
+     "from": "+z",
+     "up": "+z",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "wrench"
     }
    ]
   },
   {
    "title": "통을 눕혀 벌어진 발 조이기",
-   "note": "발을 달기 전에는 통을 세워 두지 마세요. 아주 쉽게 넘어집니다.\n통을 뒤판이 아래로 가게 눕히고, 높이 {leg_back_left.bar.ymax - back.ymax + 15 mm as length (mm):0} 넘는 받침목 두 개로 받칩니다. 뒤쪽 발이 그만큼 뒤로 나오기 때문입니다.\n발 하나를 모서리에 45도로 대고 M6 × 25 볼트 두 개를 손으로 먼저 돌려 넣습니다. 볼트는 25 mm짜리만 씁니다. 더 길면 덕트 안쪽의 테이프를 뚫습니다.\n4 mm 육각 렌치로 번갈아 조입니다. 철판이 통에 빈틈없이 붙으면 조금만 더 조이고 멈춥니다. 볼트 머리는 철판보다 튀어나오지 않아야 합니다.\n네 발을 모두 달고, 하나씩 잡아 흔들어 봅니다. 헛도는 볼트가 하나라도 있으면 세우지 않습니다. MDF는 시간이 지나면 조금 눌리니 한 달 뒤에 한 번 더 조입니다.",
+   "note": "발을 달기 전에는 통을 세워 두지 마세요. 아주 쉽게 넘어집니다.\n통을 뒤판이 아래로 가게 눕히고, 높이 {leg_back_left.bar.ymax - back.ymax + 15 mm as length (mm):0} 넘는 받침목 두 개로 받칩니다. 뒤쪽 발이 그만큼 뒤로 나오기 때문입니다.\n발 하나를 모서리에 45도로 대고, 와셔를 끼운 M6 × {leg_front_left.bolts.length / 1 mm:0} 볼트 두 개를 손으로 먼저 돌려 넣습니다. 이 길이만 씁니다. 더 길면 덕트 안쪽의 테이프를 뚫고, 짧으면 T너트에 덜 물립니다.\n10 mm 스패너로 번갈아 조입니다. 평철이 통에 빈틈없이 붙으면 조금만 더 조이고 멈춥니다. 세우면 볼트 머리는 바닥에서 4 mm쯤 떠 있습니다.\n네 발을 모두 달고, 하나씩 잡아 흔들어 봅니다. 헛도는 볼트가 하나라도 있으면 세우지 않습니다. MDF는 시간이 지나면 조금 눌리니 한 달 뒤에 한 번 더 조입니다.",
    "moves": [
     {
      "add": [
@@ -1508,32 +1544,52 @@
      "up": "-y"
     },
     {
+     "add": "leg_front_left.washers",
+     "on": "leg_front_left.bar",
+     "from": "-z"
+    },
+    {
      "add": "leg_front_left.bolts",
      "on": "leg_front_left.bar",
      "from": "-z",
      "by": "screw",
-     "with": "hex_key"
+     "with": "wrench"
+    },
+    {
+     "add": "leg_front_right.washers",
+     "on": "leg_front_right.bar",
+     "from": "-z"
     },
     {
      "add": "leg_front_right.bolts",
      "on": "leg_front_right.bar",
      "from": "-z",
      "by": "screw",
-     "with": "hex_key"
+     "with": "wrench"
+    },
+    {
+     "add": "leg_back_left.washers",
+     "on": "leg_back_left.bar",
+     "from": "-z"
     },
     {
      "add": "leg_back_left.bolts",
      "on": "leg_back_left.bar",
      "from": "-z",
      "by": "screw",
-     "with": "hex_key"
+     "with": "wrench"
+    },
+    {
+     "add": "leg_back_right.washers",
+     "on": "leg_back_right.bar",
+     "from": "-z"
     },
     {
      "add": "leg_back_right.bolts",
      "on": "leg_back_right.bar",
      "from": "-z",
      "by": "screw",
-     "with": "hex_key"
+     "with": "wrench"
     }
    ]
   },
