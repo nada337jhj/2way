@@ -1,10 +1,10 @@
 partdown 3
 part "앞판" {
   material "MDF" (density: 750 kg/m3)
-  // 무광 검정 시트지의 색.
-  color "#222326"
-  made by saw then router then coat then "시트지 붙이기"
-  or made by cnc_router then coat then "시트지 붙이기"
+  // 유광 검정 도색의 색.
+  color "#0c0d0f"
+  made by saw then router then coat
+  or made by cnc_router then coat
   or made by saw then router then coat, material "Birch plywood" (density: 680 kg/m3)
 
   param height = 934 mm in 650..1150 mm "앞판 높이"
@@ -18,9 +18,11 @@ part "앞판" {
   param tweeter_z = 862 mm in 500..1100 mm "트위터 중심 높이"
   // why: 사용자가 트위터를 고리와 그물망이 달린 채 앞에서 끼우기로 했다. 포칼 설명서의 몸통 지름 40 mm에 꼭 맞추고, 홈과 뒷면 파내기는 없앴다.
   param tweeter_cut = 40 mm in 39.8..40.6 mm "트위터 구멍 지름"
+  // why: 사용자가 앞판을 유광 검정으로 도색하고 네 변을 모두 둥글리라고 했다. 우퍼 홈까지 평평한 자리가 남는 크기다.
+  param edge_r = 12 mm in 3..14 mm "앞면 네 변의 둥글림"
 
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
-  // why: 사용자가 45도 사선을 없애 달라고 했다. 직선 재단과 구멍만 있어 맡기기 쉽고 마감재도 붙이기 쉽다.
+  // why: 사용자가 45도 사선을 없애 달라고 했다. 직선 재단과 구멍만 있어 맡기기 쉽다.
   // 통의 앞을 덮는 판. 아래 끝은 덕트 천장과 같은 높이다.
   panel = extrude(plan, t)
   // 우퍼 바스켓이 지나가는 구멍과, 테두리를 앞판과 같은 면으로 맞추는 홈.
@@ -29,6 +31,11 @@ part "앞판" {
   woofer_pilots = hole(woofer_hole.counterbore_floor, at: ring(center: [0, woofer_z], d: 155.5 mm, count: 4, start: 45 deg), d: 2.5 mm, depth: 10 mm)
   // 트위터 몸통이 꼭 맞게 들어가는 구멍. 52 mm 고리가 둘레를 덮는다.
   tweeter_hole = hole(panel.front, at: [0, tweeter_z], d: tweeter_cut)
+
+  // 앞면의 네 변을 둥글린다. 뒤쪽 6 mm는 곧은 면으로 남아 통과 맞는다.
+  soft_edges = fillet(edges(panel.front, panel.sides), edge_r)
+  // 뒷면은 본드가 붙도록 칠하지 않는다.
+  color panel.back "#b5936a"
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame woofer_seat = place(origin: [0, -(t - woofer_recess), woofer_z], z: [0, -1, 0], x: [1, 0, 0])

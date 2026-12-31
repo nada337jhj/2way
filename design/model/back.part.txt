@@ -21,6 +21,8 @@ part "뒤판" {
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
   // 두 옆판 사이에 끼워 붙이는 뒤판.
   panel = extrude(plan, t)
+  // 통 안쪽이나 본드 자리라 마감하지 않는 면.
+  color panel.front "#b5936a"
   sketch opening_plan on panel.back { window = rect(open_w, open_h, center: [0, open_z + open_h / 2], corner: 3 mm) }
   // 네모난 단자판이 덮는 구멍. 여기로 네트워크 판에 손이 닿는다.
   opening = cut(opening_plan, depth: t)

@@ -24,7 +24,7 @@ part "아랫판" {
   // 벌어진 발을 잡는 T너트 자리. 덕트 쪽에서 넣고 날개까지 묻어 바람길을 막지 않는다.
   nut_holes = hole(panel.top, at: [[-x1, y1], [x1, y1], [-x2, y2], [x2, y2], [-x1, depth - y1], [x1, depth - y1], [-x2, depth - y2], [x2, depth - y2]], d: 8 mm, counterbore_d: 20 mm, counterbore_depth: 2 mm)
 
-  // 덕트 안쪽 면은 앞판과 같은 색으로 칠한다.
+  // 덕트 안쪽 면은 무광 검정으로 칠한다.
   color panel.top "#191a1c"
   color panel.front "#191a1c"
 
