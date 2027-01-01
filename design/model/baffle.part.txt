@@ -20,6 +20,13 @@ part "앞판" {
   param tweeter_cut = 40 mm in 39.8..40.6 mm "트위터 구멍 지름"
   // why: 사용자가 앞판을 간단하게 무광 검정 시트지로 마감하기로 했다. 시트지가 한 방향으로만 휘게 좌우 두 변만 둥글린다.
   param edge_r = 12 mm in 3..14 mm "앞면 좌우 변의 둥글림"
+  // why: 사용자가 나중에 상처가 나거나 색을 바꿀 때 앞판만 떼려고 본드 대신 볼트를 골랐다. 머리는 앞면에서 튀어나오지 않게 해 달라고 했다.
+  param bolt_x = 76 mm in 70..78 mm "가운데에서 볼트까지"
+  param bolt_z1 = 70 mm in 60..120 mm "볼트 높이 1 (맨 아래)"
+  param bolt_z2 = 341 mm in 200..450 mm "볼트 높이 2"
+  param bolt_z3 = 612 mm in 500..620 mm "볼트 높이 3"
+  param bolt_z4 = 894 mm in 600..1120 mm "볼트 높이 4 (맨 위)"
+  param bolt_sink = 6.5 mm in 6..7.5 mm "볼트 머리 자리 깊이"
 
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
   // why: 사용자가 45도 사선을 없애 달라고 했다. 직선 재단과 구멍만 있어 맡기기 쉽고 마감재도 붙이기 쉽다.
@@ -32,10 +39,15 @@ part "앞판" {
   // 트위터 몸통이 꼭 맞게 들어가는 구멍. 52 mm 고리가 둘레를 덮는다.
   tweeter_hole = hole(panel.front, at: [0, tweeter_z], d: tweeter_cut)
 
+  // 앞판을 통에 조이는 볼트 구멍 8개. 머리와 와셔가 앞면보다 0.5 mm 낮게 앉는다.
+  bolt_holes = hole(panel.front, at: [[-bolt_x, bolt_z1], [bolt_x, bolt_z1], [-bolt_x, bolt_z2], [bolt_x, bolt_z2], [-bolt_x, bolt_z3], [bolt_x, bolt_z3], [-bolt_x, bolt_z4], [bolt_x, bolt_z4]], d: 5.5 mm, counterbore_d: 12 mm, counterbore_depth: bolt_sink)
+
   // 앞면의 좌우 두 변을 둥글린다. 뒤쪽 6 mm는 곧은 면으로 남아 통과 맞는다.
   soft_edges = fillet(edges(panel.front, panel.left) + edges(panel.front, panel.right), edge_r)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame washer_seats = axis(bolt_holes, at: bolt_holes.counterbore_floor)
+  frame pad_seats = axis(bolt_holes, at: panel.back)
   frame woofer_seat = place(origin: [0, -(t - woofer_recess), woofer_z], z: [0, -1, 0], x: [1, 0, 0])
   frame tweeter_seat = place(origin: [0, -t, tweeter_z], z: [0, -1, 0], x: [1, 0, 0])
 }

@@ -1,0 +1,16 @@
+partdown 3
+part "앞판 와셔" {
+  // why: 머리의 힘을 나눠 MDF가 눌려 꺼지지 않게 한다.
+  material "Steel" (density: 7850 kg/m3)
+  color "#17181a"
+  bought
+  designation "평와셔 M5 (지름 10 mm, 두께 1 mm), 흑색"
+
+  param t = 1 mm in 0.8..1.2 mm "두께"
+
+  sketch plan on xy { ring = circle(d: 10 mm) - circle(d: 5.3 mm) }
+  ring = extrude(plan, t)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+}

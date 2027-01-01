@@ -1,0 +1,19 @@
+partdown 3
+part "볼트 받침 패킹" {
+  // why: 볼트 둘레로 공기가 새지 않게 하고, 앞판이 받침 쪽으로 휘지 않게 둘레 패킹과 같은 두께로 받친다.
+  material "EPDM sponge" (density: 150 kg/m3)
+  color "#3a3d42"
+  made by cut
+
+  param width = 15 mm in 12..20 mm "테이프 폭"
+  param height = 44 mm in 36..60 mm "길이"
+  param t = 1 mm in 0.5..2 mm "눌린 두께"
+
+  sketch plan on xy { outline = rect(width, height) }
+  pad = extrude(plan, t)
+  // 볼트가 뚫고 지나는 자리.
+  bore = hole(pad.top, at: [0, 0], d: 5.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+}

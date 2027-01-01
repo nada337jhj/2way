@@ -1,0 +1,22 @@
+partdown 3
+part "앞판 볼트" {
+  // why: 사용자가 앞판을 떼어 낼 수 있게 검정 육각 볼트로 고정하고, 머리는 튀어나오지 않게 해 달라고 했다.
+  material "Steel" (density: 7850 kg/m3)
+  color "#17181a"
+  bought
+  designation "육각렌치 볼트 (둥근기둥 머리) M5 x {length:mm}, 흑색"
+
+  param length = 35 mm in 30..40 mm "머리 아래 길이"
+
+  sketch head_plan on xy { head = circle(d: 8.5 mm) }
+  // 앞판의 자리 속에 잠기는 머리.
+  head = extrude(head_plan, 5 mm)
+  sketch shank_plan on xy { shank = circle(d: 5 mm) }
+  // 나사산은 그리지 않은 겉모양.
+  shank = extrude(shank_plan, length, down: true)
+  sketch drive_plan on head.top { hex = ngon(6, across: 4 mm) }
+  // 4 mm 육각렌치가 들어가는 홈.
+  drive = cut(drive_plan, depth: 2.5 mm)
+
+  frame head_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

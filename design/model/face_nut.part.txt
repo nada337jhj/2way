@@ -1,0 +1,21 @@
+partdown 3
+part "M5 T너트" {
+  material "Zinc plated steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "발톱 T너트 M5, 날개 지름 17 mm, 몸통 길이 8 mm"
+
+  param flange_d = 17 mm in 14..18 mm "날개 지름 (실측)"
+  param length = 8 mm in 6..12 mm "몸통 길이 (실측)"
+
+  sketch flange_plan on xy { flange = circle(d: flange_d) }
+  // 받침 뒷면을 앞으로 누르는 날개. rough: 옆의 발톱은 그리지 않았다.
+  flange = extrude(flange_plan, 1.5 mm)
+  sketch barrel_plan on xy { barrel = circle(d: 6.4 mm) }
+  // 구멍 속으로 들어가는 몸통.
+  barrel = extrude(barrel_plan, length, down: true)
+  // 볼트가 물리는 나사산.
+  bore = hole(flange.top, at: [0, 0], thread: "M5")
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

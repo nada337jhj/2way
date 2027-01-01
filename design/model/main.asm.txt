@@ -12,6 +12,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   // why: 사용자가 스피커 아래의 판을 원하지 않아, 네 모서리에서 밖으로 뻗는 발로 바꿨다. 철물점에서 파는 평철을 잘라 만든다. 짧게 하면 더 쉽게 넘어지니 줄이지 않는 것이 좋다.
   param leg_reach = 155 mm in 135..200 mm "발이 뻗는 길이 (바깥 볼트에서 고무발까지)"
   param leg_t = 9 mm in 9..12 mm "발 평철 두께"
+  param seal_t = 1 mm in 0.5..2 mm "앞판 패킹의 눌린 두께"
 
   let foot_h = 10 mm
   let z0 = foot_h + leg_t
@@ -24,6 +25,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   // 앞판은 덕트 천장 높이에서 시작해 덕트 판의 앞 끝면까지 덮는다.
   let face_z = shelf_z
   let face_h = z0 + height - face_z
+  let brace_top = z0 + 618 mm + t - face_z
   // 발의 바깥 볼트 자리. 고무발은 여기서 45도 바깥쪽에 놓인다.
   let leg_x = inner / 2 - 19 mm
   let leg_y = 73 mm
@@ -48,7 +50,14 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   use port_shelf = part("port_shelf.part", width: inner, length: duct_l, t: t)
   use front_brace = part("brace.part", width: inner, t: t)
   use back_brace = part("brace.part", width: inner, t: t)
-  use baffle = part("baffle.part", height: face_h, width: width, t: t, woofer_z: woofer_z - face_z, tweeter_z: tweeter_z - face_z)
+  // why: 사용자가 앞판을 떼었다 달 수 있게 해 달라고 했다. 아래 받침은 네트워크 판의 나사 머리 위에, 셋째 받침은 앞 보강대 위에, 맨 위 받침은 윗판 밑에 붙는다.
+  use baffle = part("baffle.part", height: face_h, width: width, t: t, woofer_z: woofer_z - face_z, tweeter_z: tweeter_z - face_z, bolt_x: inner / 2 - 11 mm, bolt_z1: 70 mm, bolt_z2: (70 mm + brace_top + 22 mm) / 2, bolt_z3: brace_top + 22 mm, bolt_z4: face_h - t - 22 mm)
+  use face_gasket = part("face_gasket.part", width: width, height: face_h, t: seal_t, brace_z: brace_top - t / 2)
+  use bolt_pads = part("bolt_pad.part", copies: 8, t: seal_t)
+  use bolt_blocks = part("bolt_block.part", copies: 8, t: t)
+  use face_nuts = part("face_nut.part", copies: 8)
+  use face_washers = part("face_washer.part", copies: 8)
+  use face_bolts = part("face_bolt.part", copies: 8)
   use woofer = part("woofer.part")
   use tweeter = part("tweeter.part")
   // why: 새 네트워크 부품이 비싸서, 가지고 있는 키트의 네트워크에 부품 세 개만 더한 판을 쓴다.
@@ -73,7 +82,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   use mid_wool = part("wool.part", width: inner, length: 300 mm)
   // why: 단자 구멍 위 33 mm에서 시작해, 손과 네트워크 판이 드나드는 길과 저항에서 떨어진다.
   use low_wool = part("wool.part", width: inner, length: 130 mm)
-  use top_wool = part("wool.part", width: inner, length: inner_d)
+  use top_wool = part("wool.part", width: inner, length: inner_d - 24 mm)
 
   frame at_front_left = place(origin: [-foot_x, -foot_y, foot_h], z: [0, 0, 1], x: [-1, -1, 0])
   frame at_front_right = place(origin: [foot_x, -foot_y, foot_h], z: [0, 0, 1], x: [1, -1, 0])
@@ -88,10 +97,11 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   frame at_board = place(origin: [0, y0 + 93 mm, shelf_z + t], z: [0, 0, 1], x: [1, 0, 0])
   frame at_front_brace = place(origin: [0, y0, z0 + 618 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame at_back_brace = place(origin: [0, y_back - t - 100 mm, z0 + 338 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame at_baffle = place(origin: [0, y0, face_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_face = place(origin: [0, y0, face_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_baffle = place(origin: [0, y0 - seal_t, face_z], z: [0, 0, 1], x: [1, 0, 0])
   frame at_mid_wool = place(origin: [0, y_back - t, z0 + 373 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame at_low_wool = place(origin: [0, y_back - t, z0 + 198 mm], z: [0, -1, 0], x: [1, 0, 0])
-  frame at_top_wool = place(origin: [0, y0, z0 + height - t - 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_top_wool = place(origin: [0, y0 + 24 mm, z0 + height - t - 20 mm], z: [0, 0, 1], x: [1, 0, 0])
 
   joint bottom_glue = fixed(at_bottom, bottom.seat, same_way: true)
   joint nuts_glued = fixed(bottom.nut_seats, tee_nuts.seat, same_way: true)
@@ -106,7 +116,13 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   joint shelf_glue = fixed(at_shelf, port_shelf.seat, same_way: true)
   joint front_brace_glue = fixed(at_front_brace, front_brace.seat, same_way: true)
   joint back_brace_glue = fixed(at_back_brace, back_brace.seat, same_way: true)
-  joint baffle_glue = fixed(at_baffle, baffle.seat, same_way: true)
+  joint gasket_stuck = fixed(at_face, face_gasket.seat, same_way: true)
+  joint baffle_bolted = fixed(at_baffle, baffle.seat, same_way: true)
+  joint pads_stuck = fixed(baffle.pad_seats, bolt_pads.front)
+  joint bolt_blocks_glue = fixed(bolt_pads.seat, bolt_blocks.seat, same_way: true)
+  joint face_nuts_in = fixed(bolt_blocks.nut_seat, face_nuts.seat, same_way: true)
+  joint face_washers_on = fixed(baffle.washer_seats, face_washers.seat, same_way: true)
+  joint face_bolts_in = fixed(face_washers.front, face_bolts.head_seat, same_way: true)
   joint woofer_mount = fixed(baffle.woofer_seat, woofer.mount, same_way: true)
   joint tweeter_mount = fixed(baffle.tweeter_seat, tweeter.mount, same_way: true)
   joint board_rest = fixed(at_board, network.board.mount, same_way: true)
@@ -134,6 +150,7 @@ assembly "포칼 PS 165 FE 톨보이 스피커" {
   fit plate_threads = threaded(plate_screws, plate_inserts)
   fit wing_threads = threaded(wing_screws, board_inserts)
   fit slot_threads = threaded(slot_screws, front_blocks, pitch: 1.5 mm)
+  fit face_threads = threaded(face_bolts, face_nuts)
   fit front_left_threads = threaded(leg_front_left.bolts, tee_nuts)
   fit front_right_threads = threaded(leg_front_right.bolts, tee_nuts)
   fit back_left_threads = threaded(leg_back_left.bolts, tee_nuts)

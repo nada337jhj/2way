@@ -1,0 +1,24 @@
+partdown 3
+part "앞판 패킹" {
+  // why: 앞판을 본드로 붙이지 않으므로, 통의 앞 끝면을 빙 두른 이 스펀지가 공기 새는 틈을 막는다. 통에 붙어 있어 앞판을 떼었다 달아도 그대로 쓴다.
+  material "EPDM sponge" (density: 150 kg/m3)
+  color "#26282b"
+  made by cut
+
+  param width = 210 mm in 190..300 mm "통 폭"
+  param height = 934 mm in 650..1150 mm "앞판 높이"
+  param tape = 15 mm in 10..16 mm "테이프 폭"
+  param inset = 1.5 mm in 1..3 mm "바깥 모서리에서 들인 거리"
+  param brace_z = 581 mm in 300..900 mm "앞 보강대 가운데 높이"
+  // 2 mm 테이프가 볼트에 눌린 뒤의 두께다.
+  param t = 1 mm in 0.5..2 mm "눌린 두께"
+
+  let out_w = width - 2 * inset
+  let out_h = height - 2 * inset
+
+  sketch plan on xz { outline = rect(out_w, out_h, center: [0, height / 2]) - rect(out_w - 2 * tape, out_h - 2 * tape, center: [0, height / 2]) + rect(out_w - tape, tape, center: [0, brace_z]) }
+  // 통의 앞 끝면을 두르는 네모 고리와, 앞 보강대를 지나는 한 줄.
+  ring = extrude(plan, t)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
